@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 5.6.0.4 =
+
+* Improves how Date/Timeslots controls build and render their time slots, creating them with DOM APIs instead of HTML strings, and only accepting valid time ranges when slots are set from a calculated field. This process enhaces the plugin security. Special thanks to UKO - Korea univ and Wordfence team.
+* Updated the Maps widget to support accessing the user's GPS coordinates.
+* Enabled dependencies to modify the behavior of data-cff-field attributes.
+
 = 5.6.0.3 =
 
 * Enhances form accessibility by adding ARIA attributes to improve screen reader support and guide web-based AI agents through form completion and submission.

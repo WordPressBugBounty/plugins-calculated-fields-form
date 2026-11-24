@@ -1,4 +1,4 @@
-	$.fbuilder['version'] = '5.6.0.3';
+	$.fbuilder['version'] = '5.6.0.4';
 	$.fbuilder['controls'] = $.fbuilder['controls'] || {};
 	$.fbuilder['forms'] = $.fbuilder['forms'] || {};
 	$.fbuilder['css'] = $.fbuilder['css'] || {};
@@ -1850,7 +1850,7 @@
 		} catch( err ) { console.log(err); }
 	};
 
-	$(document).on('change keyup', '#fbuilder :input[name*="fieldname"]', function(){
+	$(document).on('change keyup add-ignore remove-ignore', '#fbuilder :input[name*="fieldname"]', function(){
 		var me = this;
 		setTimeout( function(){assign_data_cff_field_content(me);}, 50);
 	});

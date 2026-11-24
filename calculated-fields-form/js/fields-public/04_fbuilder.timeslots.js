@@ -417,8 +417,9 @@
 			show_timeslots:function()
 				{
 					let me = this,
-						output = '',
-						_aux = function(v) { return ! isNaN(v) && v < 10 ? '0'+v : v; };
+						_container = $('.' + me.name + ' .timeslots-component');
+
+					_container.empty();
 
 					if( me.timeslots.length ) {
 						let timeslots = [],
@@ -432,33 +433,53 @@
 								let _timeslot = timeslots[i],
 									_active    = me._validate_slot(d, _timeslot['slot']) ? 1 : 0,
 									_selected  = _active && me._is_slotSelected( d, _timeslot['slot'] ) ? 1 : 0,
-									_style 	   = '';
+									_style     = _active
+													? (_selected ? me.getCSSComponent('selectedtimeslot') : me.getCSSComponent('activetimeslot'))
+													: me.getCSSComponent('disabledtimeslot');
 
-								if ( ! _active ) _style='style="'+cff_esc_attr(me.getCSSComponent('disabledtimeslot'))+'"';
-								else if ( ! _selected ) _style='style="'+cff_esc_attr(me.getCSSComponent('activetimeslot'))+'"';
-								else _style='style="'+cff_esc_attr(me.getCSSComponent('selectedtimeslot'))+'"';
-
-								output += '<span class="cff-timeslot" role="option" aria-selected="'+(_selected?'true':'false')+'" aria-disabled="'+(_active?'false':'true')+'" data-active="' + _active + '" data-selected="' + _selected + '" data-day="' + d.valueOf() + '" data-slot="' + _timeslot['slot'] + '" ' + _style + ' tabindex="0">' + _timeslot['slot'] + '</span>';
+								$('<span/>')
+									.addClass('cff-timeslot')
+									.attr({
+										role: 'option',
+										'aria-selected': (_selected?'true':'false'),
+										'aria-disabled': (_active?'false':'true'),
+										'data-active': _active,
+										'data-selected': _selected,
+										'data-day': d.valueOf(),
+										'data-slot': _timeslot['slot'],
+										style: _style,
+										tabindex: 0
+									})
+									.text(_timeslot['slot'])
+									.appendTo(_container);
 							}
 						}
 					}
-
-					$( '.' + me.name + ' .timeslots-component' ).html( output );
 				},
 			show_timeslotsSelected:function()
 				{
-					let me 		= this,
-						slots 	= me._get_slotsSelected(),
-						output 	= '',
-						_style	='style="'+cff_esc_attr(me.getCSSComponent('selectedtimeslot'))+'"';
+					let me = this,
+						slots = me._get_slotsSelected(),
+						_container = $('.' + me.name + ' .timeslots-selected-component');
+
+					_container.empty();
 
 					for ( let i in slots ) {
 						try {
-							output += '<span class="cff-timeslot-selected" role="button" data-day="' + i.split('|')[0] + '" data-slot="' + i.split('|')[1] + '" ' + _style + ' tabindex="0">' + slots[i] + '</span>';
+							let _parts = String(i).split('|');
+							$('<span/>')
+								.addClass('cff-timeslot-selected')
+								.attr({
+									role: 'button',
+									'data-day': _parts[0],
+									'data-slot': _parts[1],
+									style: me.getCSSComponent('selectedtimeslot'),
+									tabindex: 0
+								})
+								.text(slots[i])
+								.appendTo(_container);
 						} catch (err) { console.log(err); }
 					}
-
-					$( '.' + me.name + ' .timeslots-selected-component' ).html( output );
 				},
 			set_date:function(d) {
 				let me = this;
@@ -667,15 +688,20 @@
 					me.set_fieldVal();
 				},
 			set_timeslots:function( slots_array, weekday ){
+				if ( ! Array.isArray(slots_array) ) return;
+				let me = this,
+					_slots = slots_array.filter( function(s){ return s && typeof s == 'object' && me._validate_slotText( String(s['slot'] || '').trim() ); } );
+				if ( _slots.length != slots_array.length ) console.warn('[CFF - ftimeslots] set_timeslots(): discarded ' + (slots_array.length - _slots.length) + ' invalid slot(s).');
+				slots_array = _slots;
 				if ( weekday && ! isNaN( weekday ) ) {
 					weekday = Math.max(0, Math.min(parseInt(weekday), 6));
-					this.timeslots[weekday] = slots_array;
+					me.timeslots[weekday] = slots_array;
 				} else {
-					for ( let i in this.timeslots ) {
-						this.timeslots[i] = slots_array;
+					for ( let i in me.timeslots ) {
+						me.timeslots[i] = slots_array;
 					}
 				}
-				this.show_timeslots();
+				me.show_timeslots();
 			},
 			addSlot:function(slot,nochange)
 				{
