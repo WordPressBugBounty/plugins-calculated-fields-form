@@ -28,6 +28,7 @@
 					var l 		 = this.choices.length,
 						str 	 = "",
 						classDep = "",
+						optionTextPrefix = 'cff-choice-text-' + this.name.replace(/^fieldname/, ''),
 						n 	 	 = this.name.match(/fieldname\d+/)[0];
 
 					if (typeof this.choicesDep == "undefined" || this.choicesDep == null)
@@ -46,9 +47,10 @@
 
 					for (var i=0;i<l;i++)
 					{
-						str += '<div class="'+this.layout+'"><label for="'+this.name+'_rb'+i+'" '+(!this.tooltipIcon && this.userhelpTooltip && this.userhelp && this.userhelp.length ? 'uh="'+cff_esc_attr(this.userhelp)+'"' : '')+'><input aria-labelledby="'+this.name+'_rb'+i+'_text" name="'+this.name+'" id="'+this.name+'_rb'+i+'" class="field '+classDep+' group '+((this.required)?' required':'')+'"'+((this.required)?' aria-required="true"':'')+' value="'+cff_esc_attr(this.choicesVal[i])+'" vt="'+cff_esc_attr((this.toSubmit=='text') ? this.choices[i] : this.choicesVal[i])+'" type="radio" '+(this.readonly ? ' onclick="return false;" ' : '')+((this.choices[i]+' - '+this.choicesVal[i]==this.choiceSelected)?"checked":"")+'/> '+
+						let optionTextId = optionTextPrefix + '-' + i;
+						str += '<div class="'+this.layout+'"><label for="'+this.name+'_rb'+i+'" '+(!this.tooltipIcon && this.userhelpTooltip && this.userhelp && this.userhelp.length ? 'uh="'+cff_esc_attr(this.userhelp)+'"' : '')+'><input aria-labelledby="'+optionTextId+'" name="'+this.name+'" id="'+this.name+'_rb'+i+'" class="field '+classDep+' group '+((this.required)?' required':'')+'"'+((this.required)?' aria-required="true"':'')+' value="'+cff_esc_attr(this.choicesVal[i])+'" vt="'+cff_esc_attr((this.toSubmit=='text') ? this.choices[i] : this.choicesVal[i])+'" type="radio" '+(this.readonly ? ' onclick="return false;" ' : '')+((this.choices[i]+' - '+this.choicesVal[i]==this.choiceSelected)?"checked":"")+'/> '+
                         (this.onoff ? '<span class="cff-switch"></span>': '') +
-                        '<span id="'+this.name+'_rb'+i+'_text">'+cff_html_decode(this.choices[i])+'</span></label></div>';
+                        '<span id="'+optionTextId+'">'+cff_html_decode(this.choices[i])+'</span></label></div>';
 					}
 
 					return '<div class="fields '+cff_esc_attr(this.csslayout)+(this.onoff ? ' cff-switch-container' : '')+' '+this.name+' cff-radiobutton-field" id="field'+this.form_identifier+'-'+this.index+'" style="'+cff_esc_attr(this.getCSSComponent('container'))+'"><label style="'+cff_esc_attr(this.getCSSComponent('label'))+'">'+cff_sanitize(this.title, true)+''+((this.required)?"<span class='r'>*</span>":"")+'</label><div class="dfield">'+str+'<div class="clearer"></div>'+(!this.userhelpTooltip ? '<span class="uh" style="'+cff_esc_attr(this.getCSSComponent('help'))+'">'+cff_sanitize(this.userhelp, true)+'</span>' : '')+'</div><div class="clearer"></div></div>';

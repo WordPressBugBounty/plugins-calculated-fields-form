@@ -33,6 +33,7 @@
 					var str = "",
                         classDep,
 						n 	= this.name.match(/fieldname\d+/)[0],
+						optionTextPrefix = 'cff-choice-text-' + this.name.replace(/^fieldname/, ''),
 						required_flag = this.required || 0 < this.min;
 
 					if (typeof this.choiceSelected == "undefined" || this.choiceSelected == null)
@@ -47,13 +48,14 @@
 						else
 							this.choicesDep[i] = [];
 
+						let optionTextId = optionTextPrefix + '-' + i;
 						classDep = (this.choicesDep[i].length) ? 'depItem': '';
-						str += '<div class="'+this.layout+(this.quantity_when_ticked ? ' cff-quantity-when-ticked' : '')+'"><label for="'+this.name+'_cb'+i+'" '+(!this.tooltipIcon && this.userhelpTooltip && this.userhelp && this.userhelp.length ? 'uh="'+cff_esc_attr(this.userhelp)+'"' : '')+'><input aria-labelledby="'+this.name+'_cb'+i+'_text" name="'+this.name+'[]" id="'+this.name+'_cb'+i+'" class="field '+classDep+' group '+((required_flag)?' required':'')+'"'+((required_flag)?' aria-required="true"':'')+' value="'+cff_esc_attr(this.choicesVal[i])+'" vt="'+cff_esc_attr((this.toSubmit == 'text') ? this.choices[i] : this.choicesVal[i])+'" type="checkbox" '+(this.readonly ? ' onclick="return false;" ' : '')+((this.choiceSelected[i])?"checked":"")+'/> '+
+						str += '<div class="'+this.layout+(this.quantity_when_ticked ? ' cff-quantity-when-ticked' : '')+'"><label for="'+this.name+'_cb'+i+'" '+(!this.tooltipIcon && this.userhelpTooltip && this.userhelp && this.userhelp.length ? 'uh="'+cff_esc_attr(this.userhelp)+'"' : '')+'><input aria-labelledby="'+optionTextId+'" name="'+this.name+'[]" id="'+this.name+'_cb'+i+'" class="field '+classDep+' group '+((required_flag)?' required':'')+'"'+((required_flag)?' aria-required="true"':'')+' value="'+cff_esc_attr(this.choicesVal[i])+'" vt="'+cff_esc_attr((this.toSubmit == 'text') ? this.choices[i] : this.choicesVal[i])+'" type="checkbox" '+(this.readonly ? ' onclick="return false;" ' : '')+((this.choiceSelected[i])?"checked":"")+'/> '+
                         (this.onoff ? '<span class="cff-switch"></span>': '') +
-                        '<span id="'+this.name+'_cb'+i+'_text">'+cff_html_decode(this.choices[i])+'</span>'+
+                        '<span id="'+optionTextId+'">'+cff_html_decode(this.choices[i])+'</span>'+
 						(
 						    this.quantity ?
-                                '<span class="cff-checkbox-field-quantity"><input type="number" aria-labelledby="'+this.name+'_cb'+i+'_text" min="' + cff_esc_attr(Math.max(1, this.minQuantity)) + '" ' + ((this.maxQuantity > 0) ? 'max="' + cff_esc_attr(Math.max(1, this.minQuantity, this.maxQuantity)) + '"' : '') + ' value="' + cff_esc_attr(Math.max(1, this.minQuantity)) +'" id="'+this.name+'_cb'+i+'_quantity" /></span>' : ''
+                                '<span class="cff-checkbox-field-quantity"><input type="number" aria-labelledby="'+optionTextId+'" min="' + cff_esc_attr(Math.max(1, this.minQuantity)) + '" ' + ((this.maxQuantity > 0) ? 'max="' + cff_esc_attr(Math.max(1, this.minQuantity, this.maxQuantity)) + '"' : '') + ' value="' + cff_esc_attr(Math.max(1, this.minQuantity)) +'" id="'+this.name+'_cb'+i+'_quantity" /></span>' : ''
 						) +
 						'</label></div>';
 					}

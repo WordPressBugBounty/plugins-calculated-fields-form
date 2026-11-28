@@ -59,16 +59,18 @@
 						}
 					}
 					if(op_o) str += '</optgroup>';
-					return '<div class="fields '+cff_esc_attr(this.csslayout)+' '+this.name+' cff-dropdown-field" id="field'+this.form_identifier+'-'+this.index+'" style="'+cff_esc_attr(this.getCSSComponent('container'))+'"><label id="'+this.name+'_label" for="'+this.name+'" style="'+cff_esc_attr(this.getCSSComponent('label'))+'">'+cff_sanitize(this.title, true)+''+((this.required)?"<span class='r'>*</span>":"")+'</label>'+
+					return '<div class="fields '+cff_esc_attr(this.csslayout)+' '+this.name+' cff-dropdown-field" id="field'+this.form_identifier+'-'+this.index+'" style="'+cff_esc_attr(this.getCSSComponent('container'))+'"><label for="'+this.name+'" style="'+cff_esc_attr(this.getCSSComponent('label'))+'">'+cff_sanitize(this.title, true)+''+((this.required)?"<span class='r'>*</span>":"")+'</label>'+
 					'<div class="dfield"><select aria-label="'+cff_esc_attr(this.title)+'" id="'+this.name+'" name="'+this.name+((this.multiple)? '[]':'')+'" class="field '+((classDep != '') ? ' depItemSel ' : '')+cff_esc_attr(this.size)+((this.required)?' required':'')+'"'+((this.required)?' aria-required="true"':'')+((this.multiple == true)?' multiple="multiple" size="'+((this.vChoices) ? cff_esc_attr(this.vChoices) : 1)+'"':'')+' style="'+cff_esc_attr(this.getCSSComponent('dropdown'))+'">'+str+'</select><span class="uh" style="'+cff_esc_attr(this.getCSSComponent('help'))+'">'+cff_sanitize(this.userhelp, true)+'</span></div><div class="clearer"></div></div>';
 				},
 			_setSelect2AccessibleName: function () {
-					const select2 = $('#' + this.name).data('select2');
+					const field = $('#' + this.name);
+					const select2 = field.data('select2');
 					if (!select2 || !select2.$selection) return;
 
-					const labelId = this.name + '_label';
-					select2.$selection.attr('aria-labelledby', labelId);
-					select2.$selection.find('.select2-search__field').attr('aria-labelledby', labelId);
+					const accessibleName = field.attr('aria-label');
+					select2.$selection.removeAttr('aria-labelledby').attr('aria-label', accessibleName);
+					select2.$selection.find('.select2-search__field')
+						.removeAttr('aria-labelledby').attr('aria-label', accessibleName);
 				},
             after_show:function()
                 {

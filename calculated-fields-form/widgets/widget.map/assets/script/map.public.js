@@ -110,6 +110,7 @@ $.extend(
 
 		_initMap: function () {
 			let me = this;
+			me._mapReady = false;
 			var mapContainer = document.getElementById(me.name);
 			if (!mapContainer) return;
 
@@ -122,7 +123,8 @@ $.extend(
 				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 			}).addTo(me._map);
 
-			var userMarker = null;
+			me._userMarker = null;
+			me._userPinIcon = null;
 
 			if (me.latitude != 0 || me.longitude != 0) {
 				me._setCenterMarker(me.latitude, me.longitude);
@@ -133,18 +135,11 @@ $.extend(
 			}
 
 			if (me.allow_user_pin) {
-				var userPinIcon = L.divIcon({
-					className: 'cff-user-pin-icon',
-					html: '<div style="background-color:' + me.user_pin_color + ';width:24px;height:24px;border-radius:50%;border:2px solid white;box-shadow:0 0 5px rgba(0,0,0,0.5);"></div>',
-					iconSize: [24, 24],
-					iconAnchor: [12, 12]
-				});
+				me._userPinIcon = me._createUserPinIcon();
 
 				me._map.on('click', function (e) {
 					if (me.radius > 0 && me._map.distance(e.latlng, [me.latitude, me.longitude]) > me.radius) return;
-					if (userMarker) me._map.removeLayer(userMarker);
-					userMarker = L.marker(e.latlng, { icon: userPinIcon, draggable: true }).addTo(me._map);
-					userMarker.on('dragend', function (ev) { me._handleMarkerDrag(ev.target.getLatLng()); });
+					me._placeUserMarker(e.latlng.lat, e.latlng.lng);
 					me._handleMarkerClick(e.latlng);
 				});
 
@@ -157,9 +152,7 @@ $.extend(
 							if (addr && addr.trim()) {
 								me._geocodeAddress(addr, function (lat, lng) {
 									if (lat && lng) {
-										if (userMarker) me._map.removeLayer(userMarker);
-										userMarker = L.marker([lat, lng], { icon: userPinIcon, draggable: true }).addTo(me._map);
-										userMarker.on('dragend', function (ev) { me._handleMarkerDrag(ev.target.getLatLng()); });
+										me._placeUserMarker(lat, lng);
 										me._map.setView([lat, lng], me.zoom);
 										me._setPin(lat, lng, 'address', addr);
 										me._emitPin();
@@ -183,6 +176,9 @@ $.extend(
 				var observer = new MutationObserver(checkAndInvalidate);
 				observer.observe(document.body, { childList: true, subtree: true, attributes: true });
 			}
+
+			me._mapReady = true;
+			$(document).trigger('cff-map-ready', [me]);
 		},
 
 		_handleMarkerClick: function (latlng, source) {
@@ -228,6 +224,14 @@ $.extend(
 				return null;
 			}
 			return $.extend({}, this.pin);
+		},
+
+		/**
+		 * Tells whether the map has finished initializing.
+		 * The 'cff-map-ready' event is fired at that same moment.
+		 */
+		isMapReady: function () {
+			return (this._mapReady === true);
 		},
 
 		/**
@@ -308,6 +312,72 @@ $.extend(
 				me._map.setZoom(zoom);
 			}
 			return true;
+		},
+
+		/**
+		 * Places the user pin at the given coordinates.
+		 * Respects the bounding radius and the 'allow user pin' setting.
+		 * Returns false when the pin cannot be placed.
+		 */
+		setUserPin: function (lat, lng) {
+			let me = this;
+			lat = parseFloat(lat);
+			lng = parseFloat(lng);
+			if (isNaN(lat) || lat < -90 || lat > 90) return false;
+			if (isNaN(lng) || lng < -180 || lng > 180) return false;
+			if (!me.allow_user_pin) return false;
+			if (!me._map) return false;
+			if (me.radius > 0 && me._map.distance([lat, lng], [me.latitude, me.longitude]) > me.radius) return false;
+
+			me._placeUserMarker(lat, lng);
+			me._setPin(lat, lng, 'programmatic', '');
+
+			me._reverseGeocode(lat, lng, function (address) {
+				// The pin may have moved while the address was being resolved.
+				if (!me.pin || me.pin.lat !== lat || me.pin.lng !== lng) return;
+				if (address) {
+					me.pin.address = address;
+					if (me.associated_address_field) {
+						var addrField = getField(me.associated_address_field, me.form_identifier);
+						if (addrField) {
+							me.triggeredByMap = true;
+							addrField.setVal(address);
+							me.triggeredByMap = false;
+						}
+					}
+				}
+				me._emitPin();
+			});
+			return true;
+		},
+
+		/**
+		 * Creates the user pin when it does not exist yet, or moves it.
+		 */
+		_placeUserMarker: function (lat, lng) {
+			let me = this;
+			if (!me._userPinIcon) {
+				me._userPinIcon = me._createUserPinIcon();
+			}
+			if (me._userMarker) {
+				me._userMarker.setLatLng([lat, lng]);
+				return me._userMarker;
+			}
+			me._userMarker = L.marker([lat, lng], { icon: me._userPinIcon, draggable: true }).addTo(me._map);
+			me._userMarker.on('dragend', function (ev) { me._handleMarkerDrag(ev.target.getLatLng()); });
+			return me._userMarker;
+		},
+
+		/**
+		 * Icon of the user pin.
+		 */
+		_createUserPinIcon: function () {
+			return L.divIcon({
+				className: 'cff-user-pin-icon',
+				html: '<div style="background-color:' + this.user_pin_color + ';width:24px;height:24px;border-radius:50%;border:2px solid white;box-shadow:0 0 5px rgba(0,0,0,0.5);"></div>',
+				iconSize: [24, 24],
+				iconAnchor: [12, 12]
+			});
 		},
 
 		/**

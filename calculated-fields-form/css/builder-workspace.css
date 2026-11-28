@@ -73,7 +73,7 @@
 .cff-palette-search .dashicons {font-size: 17px; width: 17px; height: 17px;}
 .cff-workspace-ready #tabs #cff-field-search {width: 100%; border: 0; background: transparent; box-shadow: none; font-size: 13px; height: 42px; margin: 0; padding: 0; min-width: 0;}
 .cff-workspace-ready #tabs #cff-field-search:focus-visible {outline: none;}
-.cff-palette-search kbd {border: 1px solid var(--cff-line); background: white; padding: 0 5px; border-radius: 3px; font: 11px/19px monospace;}
+.cff-palette-search kbd {border: 1px solid var(--cff-line); background: white; padding: 0 5px; border-radius: 3px; font: 11px/19px monospace; cursor: pointer;}
 .cff-palette-search:focus-within {outline: 2px solid var(--cff-accent); outline-offset: 2px;}
 .cff-palette-category {--cff-category-accent: var(--cff-accent); --cff-category-tint: var(--cff-tint); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-bottom: 28px;}
 .cff-workspace-ready .cff-palette-category[data-category="10"] {--cff-category-accent: #6d28d9; --cff-category-tint: #f3edfc;}
