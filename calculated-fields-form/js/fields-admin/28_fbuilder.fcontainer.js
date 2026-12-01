@@ -60,8 +60,17 @@
 						}
 					}
 				},
-			addItem: function( newField, afterField )
+			addItem: function( newField, afterField, beforeField )
 				{
+					if( typeof beforeField != 'undefined' )
+					{
+						var index = this.fields.indexOf( beforeField );
+						if( index !== -1 )
+						{
+							this.fields.splice( index, 0, newField );
+							return;
+						}
+					}
 					if( typeof afterField != 'undefined' )
 					{
 						for( var i = 0, h = this.fields.length; i < h; i++ )
@@ -158,10 +167,10 @@
                 s += '</div>';
                 return s;
             },
-        acceptedChild: function (childType)
+        acceptedChild: function (childType, silent)
             {
                 let accepted = childType !== 'fPageBreak';
-                if (!accepted) this.alertInvalidChild();
+                if (!accepted && !silent) this.alertInvalidChild();
                 return accepted;
             },
         alertInvalidChild: function ()

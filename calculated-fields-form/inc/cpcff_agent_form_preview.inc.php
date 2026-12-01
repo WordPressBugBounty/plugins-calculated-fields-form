@@ -9,9 +9,23 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 
 		const SAVE_ACTION  = 'cff_agent_save';
 		const PREVIEW_SLUG = 'cff-agent-preview';
+		const VIEW_ACTION  = 'cff_agent_view_preview';
+		const PUBLIC_QUERY = 'cff_agent_preview';
+		const EMBED_QUERY  = 'cff_agent_preview_embed';
+
+		public static function public_preview_url( $token ) {
+			return add_query_arg(
+				array( self::PUBLIC_QUERY => '1', 'token' => $token ),
+				home_url( '/' )
+			);
+		}
+
+		private static function can_edit() {
+			return current_user_can( apply_filters( 'cpcff_forms_edition_capability', 'manage_options' ) );
+		}
 
 		private static function require_capability() {
-			if ( ! current_user_can( apply_filters( 'cpcff_forms_edition_capability', 'manage_options' ) ) ) {
+			if ( ! self::can_edit() ) {
 				status_header( 403 );
 				wp_die( esc_html__( 'You do not have permission to use this feature.', 'calculated-fields-form' ), '', array( 'response' => 403 ) );
 			}
@@ -19,11 +33,14 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 
 		private static function load_from_transient( $token ) {
 			$token = is_string( $token ) ? strtolower( $token ) : $token;
-			if ( ! is_string( $token ) || ! preg_match( '/^[a-z0-9]{32}$/', $token ) ) {
+			if ( ! is_string( $token ) || ! preg_match( '/\A[a-z0-9]{32}\z/', $token ) ) {
 				return null;
 			}
 			$data = get_transient( CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY::TRANSIENT_PREFIX . $token );
 			if ( ! is_array( $data ) || empty( $data['structure'] ) ) {
+				return null;
+			}
+			if ( isset( $data['expires_at'] ) && time() >= $data['expires_at'] ) {
 				return null;
 			}
 			return $data;
@@ -53,15 +70,16 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 		}
 
-		public static function build_preview_html( $structure, $form_name, $token ) {
-			$json_structure = wp_json_encode( $structure );
-			try {
-				$preview_html = '<style>#codepeople-review-banner{display:none !important}</style>' . CPCFF_MAIN::instance()->no_form_preview( $json_structure );
-			} catch ( Exception $err ) {
-				status_header( 400 );
-				wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
+		public static function build_preview_html( $structure, $form_name, $token, $embedded = false ) {
+			$is_approval = null !== $token;
+			if ( ! $is_approval ) {
+				try {
+					$preview_html = '<style>#codepeople-review-banner{display:none !important}</style>' . CPCFF_MAIN::instance()->no_form_preview( wp_json_encode( $structure ) );
+				} catch ( Exception $err ) {
+					status_header( 400 );
+					wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
+				}
 			}
-			$cancel_url     = admin_url( 'admin.php?page=cp_calculated_fields_form' );
 
 			ob_start();
 			?>
@@ -74,6 +92,8 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 				<style>
 					html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 					body.cff-agent-preview { background: #f0f0f1; }
+					body.cff-agent-preview-approval { height: 100vh; display: flex; flex-direction: column; }
+					.cff-agent-preview-iframe { display: block; flex: 1; min-height: 0; width: 100%; border: 0; }
 					.cff-agent-preview-wrapper {
 						margin-left: 5%;
 						width: 90%;
@@ -81,6 +101,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 						margin-bottom: 20px;
 						overflow-x: auto;
 					}
+					.cff-agent-preview-embedded .cff-agent-preview-wrapper { margin-top: 20px; }
 					.cff-agent-preview-content {
 						padding: 20px;
 						background: #fff;
@@ -88,9 +109,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 						box-shadow: 0 1px 3px rgba(0,0,0,0.05);
 					}
 					.cff-agent-frame {
-						position: fixed;
-						top: 0; left: 0; right: 0;
-						z-index: 99999;
+						margin: 0;
 						background: #1d2327;
 						color: #fff;
 						padding: 12px 20px;
@@ -104,12 +123,8 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 					.cff-agent-frame-actions { display: flex; gap: 8px; }
 				</style>
 			</head>
-			<body class="cff-agent-preview">
-				<div class="cff-agent-preview-wrapper">
-					<div class="cff-agent-preview-content">
-						<?php echo $preview_html; ?>
-					</div>
-				</div>
+			<body class="cff-agent-preview<?php if ( $is_approval ) echo ' cff-agent-preview-approval'; ?><?php if ( $embedded ) echo ' cff-agent-preview-embedded'; ?>">
+				<?php if ( $is_approval ) : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="cff-agent-frame">
 					<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_ACTION ); ?>">
 					<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
@@ -119,18 +134,83 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 						<span><?php esc_html_e( 'Preview from external agent', 'calculated-fields-form' ); ?></span>
 					</div>
 					<div class="wp-core-ui cff-agent-frame-actions">
-						<a href="<?php echo esc_url( $cancel_url ); ?>" class="button-secondary" style="color: white; border-color: white;"><?php esc_html_e( 'Cancel', 'calculated-fields-form' ); ?></a>
+						<a href="<?php echo esc_url( admin_url( 'admin.php?page=cp_calculated_fields_form' ) ); ?>" class="button-secondary" style="color: white; border-color: white;"><?php esc_html_e( 'Cancel', 'calculated-fields-form' ); ?></a>
 						<button type="submit" class="button-primary"><?php esc_html_e( 'Use this form', 'calculated-fields-form' ); ?></button>
 					</div>
 				</form>
+				<iframe
+					class="cff-agent-preview-iframe"
+					src="<?php echo esc_url( add_query_arg( self::EMBED_QUERY, '1', self::public_preview_url( $token ) ) ); ?>"
+					title="<?php esc_attr_e( 'CFF Form Preview', 'calculated-fields-form' ); ?>"
+					sandbox="allow-scripts"
+				></iframe>
+				<?php else : ?>
+				<div class="cff-agent-preview-wrapper">
+					<div class="cff-agent-preview-content">
+						<?php echo $preview_html; ?>
+					</div>
+				</div>
+				<?php endif; ?>
 			</body>
 			</html>
 			<?php
 			return ob_get_clean();
 		}
 
+		public static function render_agent_view() {
+			$legacy_ajax = wp_doing_ajax();
+			if ( ! $legacy_ajax && '1' !== ( $_GET[ self::PUBLIC_QUERY ] ?? '' ) ) {
+				return;
+			}
+
+			nocache_headers();
+			header( 'Cache-Control: private, no-store, max-age=0' );
+			header( 'Referrer-Policy: no-referrer' );
+			header( 'X-Robots-Tag: noindex, nofollow' );
+
+			if ( 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+				header( 'Allow: GET' );
+				wp_die( esc_html__( 'Method not allowed.', 'calculated-fields-form' ), '', array( 'response' => 405 ) );
+			}
+
+			$token = wp_unslash( $_GET['token'] ?? '' );
+			$data  = self::load_from_transient( $token );
+			$embedded    = ! $legacy_ajax && '1' === ( $_GET[ self::EMBED_QUERY ] ?? '' );
+			$can_approve = is_user_logged_in() && self::can_edit();
+			// Drafts issued before public previews were enabled remain private to editors.
+			if ( null === $data || ( ! isset( $data['expires_at'] ) && ( ! $embedded || ! $can_approve ) ) ) {
+				wp_die( esc_html__( 'Preview not found or expired.', 'calculated-fields-form' ), '', array( 'response' => 404 ) );
+			}
+
+			if ( $legacy_ajax ) {
+				wp_safe_redirect( self::public_preview_url( $token ) );
+				exit;
+			}
+
+			if ( ! $embedded && $can_approve ) {
+				wp_safe_redirect( add_query_arg(
+					array( 'page' => self::PREVIEW_SLUG, 'token' => $token ),
+					admin_url( 'admin.php' )
+				) );
+				exit;
+			}
+
+			header( 'Content-Security-Policy: sandbox allow-scripts', false );
+			wp_set_current_user( 0 );
+			$structure = self::read_structure_from_transient_data( $data );
+			if ( null === $structure ) {
+				wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
+			}
+
+			self::ensure_formtemplate( $structure );
+			echo self::build_preview_html( $structure, $data['form_name'], null, $embedded );
+			exit;
+		}
+
 		public static function render_preview() {
 			self::require_capability();
+			nocache_headers();
+			header( 'Referrer-Policy: no-referrer' );
 
 			if ( empty( $_GET['token'] ) ) {
 				status_header( 400 );
@@ -149,22 +229,13 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 				wp_die( esc_html__( 'Preview not found or expired. Ask your agent to issue a fresh one.', 'calculated-fields-form' ), '', array( 'response' => 404 ) );
 			}
 
-			// Renew the TTL while the admin is reviewing the preview so the token
-			// does not expire underneath them. save_form() will delete it on use.
-			$ttl = (int) apply_filters( 'cpcff_agent_form_preview_ttl', CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY::DEFAULT_TTL );
-			set_transient( CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY::TRANSIENT_PREFIX . $token, $data, $ttl );
-
-			$structure = self::read_structure_from_transient_data( $data );
-			if ( null === $structure ) {
+			if ( null === self::read_structure_from_transient_data( $data ) ) {
 				status_header( 400 );
 				wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
 			}
 
-			$structure = CPCFF_FORM::sanitize_structure( $structure );
-			self::ensure_formtemplate( $structure );
-
 			status_header( 200 );
-			echo self::build_preview_html( $structure, $data['form_name'], $token );
+			echo self::build_preview_html( null, $data['form_name'], $token );
 			exit;
 		}
 
@@ -258,3 +329,6 @@ add_action( 'admin_init', function () {
 }, 1 );
 
 add_action( 'admin_post_' . CPCFF_AGENT_FORM_PREVIEW::SAVE_ACTION, array( 'CPCFF_AGENT_FORM_PREVIEW', 'save_form' ) );
+add_action( 'template_redirect', array( 'CPCFF_AGENT_FORM_PREVIEW', 'render_agent_view' ), 0 );
+add_action( 'wp_ajax_' . CPCFF_AGENT_FORM_PREVIEW::VIEW_ACTION, array( 'CPCFF_AGENT_FORM_PREVIEW', 'render_agent_view' ) );
+add_action( 'wp_ajax_nopriv_' . CPCFF_AGENT_FORM_PREVIEW::VIEW_ACTION, array( 'CPCFF_AGENT_FORM_PREVIEW', 'render_agent_view' ) );

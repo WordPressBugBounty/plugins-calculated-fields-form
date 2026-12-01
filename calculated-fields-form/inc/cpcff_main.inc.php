@@ -610,18 +610,21 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 			// Constant defined to protect the "inc/cpcff_public_int.inc.php" file against direct accesses.
 			if ( !defined('CP_AUTH_INCLUDE') ) define('CP_AUTH_INCLUDE', true);
 
-			add_filter( 'cpcff_admin_get_option', function( $value, $field, $id ) use ( $form_structure ) {
-				if ( $field == 'form_structure' ) {
+			$option_filter = is_admin() ? 'cpcff_admin_get_option' : 'cpcff_get_option';
+			$draft_structure_filter = function( $value, $field, $id ) use ( $form_structure ) {
+				if ( 'form_structure' === $field && 0 === $id ) {
 					$value = $form_structure;
 				}
 				return $value;
-			}, 99, 3 );
+			};
+			add_filter( $option_filter, $draft_structure_filter, 99, 3 );
 
 			ob_start();
 			try {
 
 				self::$form_counter = 1;
-				$this->_public_resources(0);
+				$id = 0;
+				$this->_public_resources( $id );
 
 				/* TO-DO: This method should be analyzed after moving other functions to the main class . */
 				$button_label = $this->get_form(0)->get_option('vs_text_submitbtn', 'Submit');
@@ -654,6 +657,7 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 				error_log( $err->getMessage() );
 				throw $exception;
 			} finally {
+				remove_filter( $option_filter, $draft_structure_filter, 99 );
 				ob_end_clean();
 			}
 

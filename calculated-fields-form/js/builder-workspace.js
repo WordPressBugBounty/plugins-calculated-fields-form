@@ -17,6 +17,270 @@
             window.location.replace(window.cffBuilderWorkspace.fallbackUrl);
         } else if (window.cffBuilderReveal) window.cffBuilderReveal();
     }
+    function installFieldInserter(canvas, shell, palette, search, empty, label) {
+        var fieldList = canvas.querySelector('#fieldlist');
+        var builder = window.cff_form && window.cff_form.fBuild;
+        if (!fieldList || !builder) return;
+
+        // Keep the buttons outside the sortable lists so their child indexes stay intact.
+        var layer = document.createElement('div');
+        layer.className = 'cff-insertion-points';
+        canvas.appendChild(layer);
+
+        var popup = document.createElement('div');
+        popup.className = 'cff-field-inserter';
+        popup.id = 'cff-field-inserter';
+        popup.setAttribute('role', 'dialog');
+        popup.setAttribute('aria-label', label);
+        popup.hidden = true;
+        shell.appendChild(popup);
+
+        var query = document.createElement('input');
+        query.type = 'search';
+        query.placeholder = search.placeholder;
+        query.setAttribute('aria-label', search.getAttribute('aria-label'));
+        popup.appendChild(query);
+        var choices = document.createElement('div');
+        choices.className = 'cff-inserter-choices';
+        popup.appendChild(choices);
+        var noMatches = document.createElement('p');
+        noMatches.setAttribute('role', 'status');
+        noMatches.textContent = empty.textContent;
+        choices.appendChild(noMatches);
+
+        var points = [], activePoint, refreshFrame;
+        function closePopup(restoreFocus) {
+            if (!activePoint) return;
+            var button = activePoint.button;
+            activePoint = null;
+            button.setAttribute('aria-expanded', 'false');
+            popup.hidden = true;
+            if (restoreFocus && !button.hidden) button.focus({preventScroll: true});
+        }
+
+        function positionPopup() {
+            if (!activePoint) return;
+            var point = activePoint.button.getBoundingClientRect();
+            var viewportWidth = document.documentElement.clientWidth;
+            var viewportHeight = document.documentElement.clientHeight;
+            var canvasBounds = canvas.getBoundingClientRect();
+            var x = (point.left + point.right) / 2;
+            var y = (point.top + point.bottom) / 2;
+            if (activePoint.button.hidden || x < Math.max(0, canvasBounds.left) ||
+                x > Math.min(viewportWidth, canvasBounds.right) || y < Math.max(0, canvasBounds.top) ||
+                y > Math.min(viewportHeight, canvasBounds.bottom)) {
+                closePopup(false);
+                return;
+            }
+            var spaceAbove = y - 28, spaceBelow = viewportHeight - y - 28;
+            popup.style.removeProperty('--cff-inserter-height');
+            var below = popup.offsetHeight <= spaceBelow || spaceBelow >= spaceAbove;
+            popup.style.setProperty('--cff-inserter-height', (below ? spaceBelow : spaceAbove) + 'px');
+            var top = below ? y + 20 : y - popup.offsetHeight - 20;
+            var left = Math.max(8, Math.min(x - popup.offsetWidth / 2, viewportWidth - popup.offsetWidth - 8));
+            popup.style.top = top + 'px';
+            popup.style.left = left + 'px';
+        }
+
+        function filterChoices() {
+            var term = query.value.trim().toLocaleLowerCase();
+            var visible = false;
+            choices.querySelectorAll('section').forEach(function (section) {
+                var matches = false;
+                section.querySelectorAll('button').forEach(function (button) {
+                    button.hidden = !button.textContent.toLocaleLowerCase().includes(term);
+                    if (!button.hidden) matches = true;
+                });
+                section.hidden = !matches;
+                if (matches) visible = true;
+            });
+            noMatches.hidden = visible;
+            choices.scrollTop = 0;
+            positionPopup();
+        }
+
+        function openPopup(point) {
+            if (point === activePoint) { closePopup(true); return; }
+            closePopup(false);
+            var index = builder.getFieldsIndex();
+            var container = builder.getItems()[index[point.position.parent]];
+            choices.replaceChildren();
+            palette.querySelectorAll('.cff-palette-category').forEach(function (group) {
+                var section = document.createElement('section');
+                var groupStyle = window.getComputedStyle(group);
+                section.style.setProperty('--cff-category-accent', groupStyle.getPropertyValue('--cff-category-accent'));
+                section.style.setProperty('--cff-category-tint', groupStyle.getPropertyValue('--cff-category-tint'));
+                var title = document.createElement('h3');
+                title.textContent = group.dataset.title || group.querySelector('h3').textContent;
+                section.appendChild(title);
+                group.querySelectorAll('.itemForm[id]').forEach(function (control) {
+                    var type = $.fbuilder.controls[control.id];
+                    if (control.matches('[disabled], [aria-disabled="true"]') || !type) return;
+                    if (container && container.acceptedChild && !container.acceptedChild(type.prototype.ftype || control.id, true)) return;
+                    var option = document.createElement('button');
+                    option.type = 'button';
+                    option.dataset.control = control.id;
+                    option.textContent = control.getAttribute('aria-label') || control.textContent.trim();
+
+                    var sourceIcon = window.getComputedStyle(control, '::before');
+                    if (!['none', 'normal', '""'].includes(sourceIcon.content)) {
+                        var icon = document.createElement('span');
+                        icon.className = 'cff-inserter-option-icon';
+                        icon.setAttribute('aria-hidden', 'true');
+                        icon.style.setProperty('--cff-inserter-icon-content', sourceIcon.content);
+                        icon.style.fontFamily = sourceIcon.fontFamily;
+                        icon.style.fontSize = sourceIcon.fontSize;
+                        icon.style.fontStyle = sourceIcon.fontStyle;
+                        icon.style.fontWeight = sourceIcon.fontWeight;
+                        icon.style.letterSpacing = sourceIcon.letterSpacing;
+                        var image = control.style.getPropertyValue('--cff-palette-icon-image');
+                        if (image) {
+                            icon.classList.add('cff-palette-icon-centered');
+                            icon.style.setProperty('--cff-palette-icon-image', image);
+                        }
+                        option.prepend(icon);
+                    }
+
+                    section.appendChild(option);
+                });
+                if (title.nextElementSibling) choices.appendChild(section);
+            });
+            choices.appendChild(noMatches);
+            activePoint = point;
+            point.button.setAttribute('aria-expanded', 'true');
+            query.value = '';
+            popup.hidden = false;
+            filterChoices();
+            if (activePoint) query.focus({preventScroll: true});
+        }
+
+        query.addEventListener('input', filterChoices);
+        choices.addEventListener('click', function (event) {
+            var option = event.target.closest('button[data-control]');
+            if (!option || !activePoint) return;
+            var added = builder.addItem(option.dataset.control, undefined, activePoint.position);
+            if (!added) return;
+            closePopup(false);
+            if (!event.detail) {
+                requestAnimationFrame(function () {
+                    var field = fieldList.querySelector('.' + added.name);
+                    if (!field) return;
+                    field.setAttribute('tabindex', '-1');
+                    field.focus({preventScroll: true});
+                });
+            }
+        });
+        popup.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' || (event.key === 'Enter' && event.target === query)) {
+                event.preventDefault();
+                if (event.key === 'Escape') closePopup(true);
+            }
+        });
+        document.addEventListener('pointerdown', function (event) {
+            if (activePoint && !popup.contains(event.target) && !layer.contains(event.target)) closePopup(false);
+        });
+        document.addEventListener('focusin', function (event) {
+            if (activePoint && !popup.contains(event.target) && !activePoint.button.contains(event.target)) closePopup(false);
+        });
+        document.addEventListener('scroll', positionPopup, true);
+
+        function layoutPoints() {
+            var origin = canvas.getBoundingClientRect();
+            var offsetX = origin.left + canvas.clientLeft - canvas.scrollLeft;
+            var offsetY = origin.top + canvas.clientTop - canvas.scrollTop;
+            var bounds = new Map();
+            function rect(node) {
+                if (!bounds.has(node)) bounds.set(node, node.getBoundingClientRect());
+                return bounds.get(node);
+            }
+            var positions = points.map(function (point) {
+                var list = rect(point.list);
+                if (!list.width || !list.height) return null;
+                var a = point.after && rect(point.after), b = point.before && rect(point.before);
+                if ((a && (!a.width || !a.height)) || (b && (!b.width || !b.height))) return null;
+
+                if (!a || !b) {
+                    var edge;
+                    if (a || b) {
+                        edge = point.fields.reduce(function (current, field) {
+                            var box = rect(field);
+                            if (!box.width || !box.height) return current;
+                            return a ? Math.max(current, box.bottom) : Math.min(current, box.top);
+                        }, a ? a.bottom : b.top) + (a ? 8 : -8);
+                    } else {
+                        edge = point.list === fieldList ? list.bottom - 24 : (list.top + list.bottom) / 2 + 15;
+                    }
+                    return {left: (list.left + list.right) / 2 - offsetX, top: edge - offsetY,
+                        vertical: false, length: a || b ? Math.max(26, list.width - 28) : 26};
+                }
+
+                var overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                var vertical = overlapX < 1 && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
+                var left = vertical ? (Math.min(a.right, b.right) + Math.max(a.left, b.left)) / 2 :
+                    overlapX > 0 ? (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2 : (list.left + list.right) / 2;
+                var top = vertical ? (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2 : (a.bottom + b.top) / 2;
+                var length = overlapX > 0 ? overlapX : list.width;
+                if (vertical) length = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                return {left: left - offsetX, top: top - offsetY, vertical: vertical, length: Math.max(26, length - 12)};
+            });
+            points.forEach(function (point, index) {
+                var position = positions[index], button = point.button;
+                button.hidden = !position;
+                if (!position) return;
+                button.classList.toggle('cff-insertion-point-vertical', position.vertical);
+                button.style.left = position.left + 'px';
+                button.style.top = position.top + 'px';
+                button.style.setProperty('--cff-insertion-length', position.length + 'px');
+            });
+            positionPopup();
+        }
+
+        var resize = new ResizeObserver(layoutPoints);
+        function refreshPoints() {
+            refreshFrame = 0;
+            closePopup(false);
+            resize.disconnect();
+            resize.observe(canvas);
+            var items = builder.getItems();
+            points = [];
+            var fragment = document.createDocumentFragment();
+            function itemForNode(node) {
+                if (!node) return;
+                var item = items[Number(node.id.slice(node.id.lastIndexOf('-') + 1))];
+                return item && node.classList.contains(item.name) ? item : undefined;
+            }
+            [fieldList].concat(Array.from(fieldList.querySelectorAll('.fieldscontainer'))).forEach(function (list) {
+                var container = itemForNode(list.closest('.fields[id]'));
+                if (list !== fieldList && (!container || !Array.isArray(container.fields))) return;
+                var parent = container ? container.name : '';
+                resize.observe(list);
+                var fields = Array.from(list.children).filter(function (node) { return node.matches('.fields[id]'); });
+                fields.concat(null).forEach(function (before, index) {
+                    var after = fields[index - 1], first = itemForNode(after), second = itemForNode(before);
+                    if ((after && (!first || first.parent !== parent)) || (before && (!second || second.parent !== parent))) return;
+                    var button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'cff-insertion-point';
+                    if (!after && !before) button.classList.add('cff-insertion-point-empty');
+                    button.setAttribute('aria-label', label);
+                    button.setAttribute('aria-controls', popup.id);
+                    button.setAttribute('aria-expanded', 'false');
+                    button.setAttribute('aria-haspopup', 'dialog');
+                    var point = {button: button, list: list, fields: fields, after: after, before: before,
+                        position: {parent: parent, after: first && first.name, before: second && second.name}};
+                    button.addEventListener('click', function () { openPopup(point); });
+                    points.push(point);
+                    fragment.appendChild(button);
+                });
+            });
+            layer.replaceChildren(fragment);
+            layoutPoints();
+        }
+        $(document).on('cff_reloadItems.cffinserter', function () {
+            if (!refreshFrame) refreshFrame = requestAnimationFrame(refreshPoints);
+        });
+        refreshPoints();
+    }
     function initWorkspace() {
         var root = document.querySelector('.cff-form-builder-backend');
         if (!root) { failBuilder(); return; }
@@ -704,7 +968,7 @@
                 // Select2 commits user selections through synthetic change events.
                 $(form).on('select2:select.cffworkspace select2:unselect.cffworkspace select2:clear.cffworkspace', 'select[name]', markChanged);
 				form.addEventListener('input', function (event) {
-					if (event.target.id !== 'cff-field-search' && !event.target.closest('.cff-editor-tools, .select2-search')) markChanged();
+					if (event.target.id !== 'cff-field-search' && !event.target.closest('.cff-editor-tools, .cff-field-inserter, .select2-search')) markChanged();
 				});
 				form.addEventListener('invalid', function (event) {
 					var panel = event.target.closest('.cff-editor-settings-panel');
@@ -800,6 +1064,7 @@
 				} catch (error) {}
 				showSection(remembered && (panels[remembered] || remembered === 'appearance') ? remembered : 'fields');
 				if (location.hash && location.hash !== '#cpformconf') openTarget(location.hash);
+                installFieldInserter(canvas, shell, palette, search, empty, labels.addFields);
                 window.cffBuilderModernReady = true;
 			} catch (error) {
                 root.classList.remove('cff-workspace-ready');

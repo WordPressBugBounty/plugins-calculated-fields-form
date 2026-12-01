@@ -1514,27 +1514,50 @@
                 for (var i in fieldsIndex) if (/fieldname/.test(i)) n = Math.max(parseInt(i.replace(/fieldname/g, "")), n);
                 return n;
             },
-		    addItem: function(id, _selected)
+		    addItem: function(id, _selected, position)
 			{
 			    var obj = new $.fbuilder.controls[id](),
 					fBuild = this,
 					n = this.getLastFieldNameNumber()+1;
 
-                selected = _selected || selected;
+                if (!position) selected = _selected || selected;
 				obj = $.extend(true, {}, obj);
                 obj.init();
 
 				obj.fBuild = fBuild;
 			    $.extend(obj,{name:"fieldname"+n});
 
-                if( selected >= 0 )
+                function insertField(index) {
+                    items.splice(index, 0, obj);
+                    for (var i = index; i < items.length; i++) fieldsIndex[items[i].name] = i;
+                }
+
+                if (position) {
+                    var container, siblings;
+                    if (position.parent) {
+                        container = items[fieldsIndex[position.parent]];
+                        if (!container || !Array.isArray(container.fields) || typeof container.addItem !== 'function') return;
+                        siblings = container.fields;
+                    } else {
+                        siblings = items.filter(function (item) { return item.parent === ''; })
+                            .map(function (item) { return item.name; });
+                    }
+
+                    var offset = position.after ? siblings.indexOf(position.after) + 1 : 0;
+                    if ((position.after && !offset) || siblings[offset] !== position.before) return;
+                    if (container && container.acceptedChild && !container.acceptedChild(obj.ftype)) return;
+
+                    // A container's child order can differ from the order of the fields in the form.
+                    if (container && position.after) selected = fieldsIndex[position.after] + 1;
+                    else if (position.before) selected = fieldsIndex[position.before];
+                    else selected = container ? fieldsIndex[container.name] + 1 : items.length;
+                    insertField(selected);
+                    if (container) container.addItem(obj.name, position.after, position.before);
+                } else if( selected >= 0 )
                 {
                     function addFieldToForm() {
-                        n = (selected) * 1 + 1;
-                        items.splice(n, 0, obj);
-                        fieldsIndex[obj.name] = n;
-                        for (var i = n, h = items.length; i < h; i++) fieldsIndex[items[i].name] = i;
-                    };
+                        insertField((selected) * 1 + 1);
+                    }
 
 					if( typeof items[ selected ][ 'addItem' ] != 'undefined' )
 					{

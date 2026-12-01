@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.0.5
+Stable tag: 5.6.0.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.0.6 =
+
+* Modern Form Builder: Introduced inter-control + insertion triggers to streamline adding controls at specific positions within a form layout.
+* MCP: Upgraded form generation handling for external agent integrations.
+
 = 5.6.0.5 =
 
 * Resolved a conflict caused by duplicate or colliding tag IDs during the automated ARIA attribute injection process.
@@ -503,8 +508,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Improves the modern form builder by providing clearer visual feedback when saving changes.
 * Updates country-specific phone number length validation using the latest data from phone number service providers.
 * Expands the supported styling options for HTML Content controls connected to Data Sources.
-
-= 5.6.0.1 =
-= 5.6.0.0 =
-
-* Introduces a modern form builder with a more intuitive layout, better organized settings, and less scrolling. Users can switch between the modern and classic editors at any time.

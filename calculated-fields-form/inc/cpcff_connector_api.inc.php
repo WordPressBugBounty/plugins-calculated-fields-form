@@ -425,10 +425,9 @@ class CPCFF_ABILITY_API {
 		/**
 		 * Register the "calculated-fields-form/ai-form-bootstrap" ability.
 		 *
-		 * Returns the prompt template, the endpoint URL where the agent POSTs
-		 * the generated form structure, and the usage instructions. The endpoint
-		 * validates the structure, renders a preview for admin confirmation, and
-		 * saves the form on confirmation. All authorization is via the standard
+		 * Returns the prompt template, the schema URL, and usage instructions.
+		 * Providing field_types also returns the matching part of the schema.
+		 * All authorization is via the standard
 		 * cpcff_forms_edition_capability capability filter (default manage_options),
 		 * matching the existing cff/get-entries pattern.
 		 *
@@ -440,21 +439,28 @@ class CPCFF_ABILITY_API {
 			$args = array(
 				'label'       => __( 'Create WordPress form via CFF plugin', 'calculated-fields-form' ),
 				'description' => __(
-					'Creates a new form inside the user\'s WordPress site using the '
-					. 'Calculated Fields Form plugin. Call this when the user asks to '
-					. 'create a new form for their site: it returns the prompt template, '
-					. 'the endpoint URL where the agent POSTs the generated structure, '
-					. 'and the usage instructions. The endpoint validates the structure '
-					. 'against js/schema.min.json and renders a preview for admin '
-					. 'confirmation before saving. Do NOT generate a standalone HTML '
-					. 'file instead — this tool is the canonical way to create a form '
-					. 'inside the WordPress site.',
+					'Returns the prompt, schema URL and instructions for creating a Calculated Fields Form. '
+					. 'Provide field_types with exact CFF field identifiers to receive their schema definitions '
+					. 'and the form settings directly. Submit the draft to cff/issue-preview-url.',
 					'calculated-fields-form'
 				),
 				'category'    => self::ABILITY_NAMESPACE,
 
 				'input_schema'  => array(
-					'type' => 'object',
+					'type'       => 'object',
+					'properties' => array(
+						'field_types' => array(
+							'type'        => 'array',
+							'description' => __( 'Optional list of exact, case-sensitive CFF field type identifiers.', 'calculated-fields-form' ),
+							'minItems'    => 1,
+							'maxItems'    => CPCFF_AGENT_FORM_BOOTSTRAP_ABILITY::MAX_FIELD_TYPES,
+							'items'       => array(
+								'type'      => 'string',
+								'maxLength' => 64,
+								'pattern'   => '^[A-Za-z][A-Za-z0-9_]*$',
+							),
+						),
+					),
 				),
 
 				'output_schema' => array(
@@ -463,6 +469,7 @@ class CPCFF_ABILITY_API {
 						'prompt'      => array( 'type' => 'string' ),
 						'schema_url'  => array( 'type' => 'string' ),
 						'instructions' => array( 'type' => 'string' ),
+						'schema'       => array( 'type' => 'object' ),
 					),
 				),
 
@@ -488,9 +495,7 @@ class CPCFF_ABILITY_API {
 	 * Register the "calculated-fields-form/issue-preview-url" ability.
 	 *
 	 * Stores the agent-generated form structure in a transient and returns
-	 * a short preview URL with a one-time token. The user opens the URL
-	 * in their own browser (already authenticated to WordPress via cookies)
-	 * to see the preview and click "Use this form" to confirm and save.
+	 * one preview URL for the agent and the user. The draft expires after 30 minutes.
 	 *
 	 * @return void
 	 */
@@ -500,11 +505,10 @@ class CPCFF_ABILITY_API {
 		$args = array(
 			'label'       => __( 'Issue CFF form preview URL', 'calculated-fields-form' ),
 			'description' => __(
-				'Stores the agent-generated form structure in a transient and returns a short '
-				. 'preview URL with a one-time token. The user opens the URL in their own browser '
-				. '(already authenticated to WordPress via cookies) to see the preview and click '
-				. '"Use this form" to confirm and save. The structure is sent as input; the '
-				. 'returned preview_url is short (token-based) and clickable.',
+				'Checks the draft format before storing it and returns one preview_url. '
+				. 'Open it without signing in to inspect the draft, '
+				. 'or open it in a signed-in WordPress browser with form editing permissions to review and save it. '
+				. 'The same link can be opened repeatedly for 30 minutes from creation, or until the draft is saved.',
 				'calculated-fields-form'
 			),
 			'category'    => self::ABILITY_NAMESPACE,
@@ -530,7 +534,7 @@ class CPCFF_ABILITY_API {
 				'properties'           => array(
 					'preview_url' => array(
 						'type'        => 'string',
-						'description' => __( 'Short URL the user clicks to open the preview in their browser.', 'calculated-fields-form' ),
+						'description' => __( 'Shared draft preview URL for the agent and the user.', 'calculated-fields-form' ),
 					),
 					'expires_in'  => array(
 						'type'        => 'integer',

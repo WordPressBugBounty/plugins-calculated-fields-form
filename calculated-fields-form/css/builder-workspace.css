@@ -86,10 +86,13 @@
 .cff-palette-category-title {grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 0 0 6px; color: var(--cff-muted); text-transform: uppercase; letter-spacing: .6px; font-size: 11px; line-height: 1.5; font-weight: 700;}
 .cff-palette-category-title::after {content: ''; flex: 1; min-width: 12px; border-top: 1px solid var(--cff-line);}
 .cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm {display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; padding: 0 9px; margin: 0; height: 46px; line-height: 1.3; text-align: left; white-space: normal; overflow-wrap: anywhere; float: none; font-size: 13px; font-weight: 500; background: white; border: 1px solid var(--cff-line); color: var(--cff-ink); border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px #1d232708;}
-.cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm::before {display: grid; place-items: center; float: none; flex: 0 0 26px; width: 26px; height: 28px; margin: 0; font-size: 17px; line-height: 28px; color: var(--cff-category-accent, var(--cff-accent)); background: var(--cff-category-tint, var(--cff-tint)); border-radius: 4px;}
-.cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm.cff-palette-icon-centered::before {color: transparent; text-shadow: none; background-image: var(--cff-palette-icon-image); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;}
+.cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm::before,
+.cff-inserter-option-icon {display: grid; place-items: center; float: none; flex: 0 0 26px; width: 26px; height: 28px; margin: 0; font-size: 17px; line-height: 28px; color: var(--cff-category-accent, var(--cff-accent)); background: var(--cff-category-tint, var(--cff-tint)); border-radius: 4px;}
+.cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm.cff-palette-icon-centered::before,
+.cff-inserter-option-icon.cff-palette-icon-centered {color: transparent; text-shadow: none; background-image: var(--cff-palette-icon-image); background-size: 100% 100%; background-position: center; background-repeat: no-repeat;}
 @media (forced-colors: active) {
-    .cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm.cff-palette-icon-centered::before {color: ButtonText; background-image: none;}
+    .cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm.cff-palette-icon-centered::before,
+    .cff-inserter-option-icon.cff-palette-icon-centered {color: ButtonText; background-image: none;}
 }
 .cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm:hover {background: var(--cff-tint); border-color: var(--cff-accent); color: var(--cff-accent); transform: none; box-shadow: 0 0 0 1px var(--cff-accent);}
 .cff-workspace-ready #metabox_form_structure .ctrlsColumn #fCalculated {background: #fff9e8; border-color: #e5c77b;}
@@ -99,17 +102,72 @@
 .cff-workspace-ready .cff-palette-empty[hidden] {display: none !important;}
 .cff-canvas-caption {grid-column: 2; grid-row: 1; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; color: var(--cff-muted); font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--cff-line); background: #f4f6f8;}
 .cff-canvas-caption > span:last-child {background: #dce2e9; color: #3c434a; min-width: 24px; text-align: center; padding: 1px 7px; border-radius: 10px; font-variant-numeric: tabular-nums;}
-.cff-workspace-ready #fbuilder {grid-column: 2; grid-row: 2; float: none; width: 100% !important; height: 100% !important; min-width: 0; min-height: 0; margin: 0; padding: 24px 28px 40px; overflow: auto; background: var(--cff-surface); scrollbar-width: thin; scrollbar-color: #aeb8c4 transparent;}
+.cff-workspace-ready #fbuilder {position: relative; grid-column: 2; grid-row: 2; float: none; width: 100% !important; height: 100% !important; min-width: 0; min-height: 0; margin: 0; padding: 24px 28px 40px; overflow: auto; background: var(--cff-surface); scrollbar-width: thin; scrollbar-color: #aeb8c4 transparent;}
 .cff-workspace-ready #fbuilder #formheader {flex-shrink: 0; width: 100%; max-width: 880px; margin: 0 auto; background: white; padding: 24px 28px 16px; border: 1px solid #cfd6df; border-bottom: 0; border-radius: 10px 10px 0 0;}
 .cff-workspace-ready #fbuilder #formheader h2 {font-size: 24px; line-height: 1.3; letter-spacing: -.4px; margin: 0 0 8px;}
 .cff-workspace-ready #fbuilder #fieldlist {flex-shrink: 0; width: 100%; max-width: 880px; margin: 0 auto; background: white; padding: 0 20px 24px; border: 1px solid #cfd6df; border-top: 0; border-radius: 0 0 10px 10px; min-height: 180px; box-shadow: 0 8px 24px #1d23270d;}
 .cff-workspace-ready #fbuilder .fields {padding: 10px 12px 12px; margin-top: 6px; margin-bottom: 6px; border-radius: 6px; border-color: transparent;}
 .cff-workspace-ready #fbuilder .fields:hover {border-color: var(--cff-accent-border);}
 .cff-workspace-ready #fbuilder .fields::before {padding: 2px 6px; margin: 0 0 8px; border: 0; border-radius: 4px; font-size: 10px; line-height: 1.5; text-shadow: none; color: #47515d;}
-.cff-workspace-ready #fbuilder #fieldlist:empty {display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 16px 20px 24px;}
+.cff-workspace-ready #fbuilder #fieldlist:empty {display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 16px 20px 46px;}
+.cff-workspace-ready #fbuilder .fieldscontainer:empty::before {transform: translateY(-15px);}
 .cff-workspace-ready #fbuilder #fieldlist:empty::before {position: static; display: block; flex: 0 0 auto; width: 100%; max-width: 100%; height: auto; min-height: 0; margin: 0; transform: none; padding: 0; box-sizing: border-box; color: var(--cff-muted); font-size: 18px; line-height: 1.5; background: none;}
 .cff-workspace-ready #fbuilder #fieldlist:empty::after {content: ''; display: block; flex: 0 1 180px; width: min(320px, 100%); min-height: 0; background: url(no-fields.svg) center / contain no-repeat;}
 .cff-workspace-ready #fbuilder .fields.ui-selected {outline: 2px solid var(--cff-accent); outline-offset: -1px; box-shadow: none; background: var(--cff-tint); border-radius: 6px;}
+
+.cff-insertion-points {position: absolute; inset: 0; z-index: 4; pointer-events: none;}
+.cff-editor-appearance .cff-insertion-points,
+body:has(.cff-button-drag, #fbuilder .ui-sortable-helper) .cff-insertion-points {visibility: hidden;}
+.cff-insertion-point {
+    position: absolute; display: grid; place-items: center; width: var(--cff-insertion-length); height: 12px;
+    padding: 0; border: 0; border-radius: 0; background: transparent; transform: translate(-50%, -50%);
+    outline: none; cursor: pointer; pointer-events: auto; color: var(--cff-accent);
+}
+.cff-insertion-point-vertical {width: 12px; height: var(--cff-insertion-length);}
+.cff-insertion-point::before, .cff-insertion-point::after {position: absolute; opacity: 0;}
+.cff-insertion-point::before {content: ''; width: 100%; height: 1px; background: currentColor;}
+.cff-insertion-point-vertical::before {width: 1px; height: 100%;}
+.cff-insertion-point::after {
+    content: ''; box-sizing: border-box; width: 26px; height: 26px; border: 1px solid currentColor; border-radius: 5px;
+    background: linear-gradient(currentColor, currentColor) center / 12px 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 12px no-repeat, #fff;
+    box-shadow: 0 2px 6px #1d23271a;
+}
+.cff-insertion-point:is(:hover, :focus-visible, [aria-expanded="true"]) {z-index: 1;}
+.cff-insertion-point:is(:hover, :focus-visible, [aria-expanded="true"])::before,
+.cff-insertion-point:is(:hover, :focus-visible, [aria-expanded="true"])::after {opacity: 1;}
+.cff-insertion-point:focus-visible::after {outline: 2px solid currentColor; outline-offset: 2px;}
+.cff-insertion-point-empty {height: 26px;}
+.cff-insertion-point-empty::before {display: none;}
+.cff-insertion-point-empty::after {opacity: 1;}
+.cff-field-inserter {
+    position: fixed; z-index: 1004; display: flex; flex-direction: column; gap: 10px;
+    box-sizing: border-box; width: min(340px, calc(100vw - 16px)); max-height: min(410px, var(--cff-inserter-height, calc(100dvh - 16px)));
+    padding: 12px; background: white; border: 1px solid var(--cff-line); border-radius: 10px;
+    color: var(--cff-ink); box-shadow: 0 10px 32px #1d232729;
+}
+.cff-field-inserter[hidden], .cff-insertion-point[hidden], .cff-inserter-choices [hidden] {display: none;}
+.cff-field-inserter input[type="search"] {box-sizing: border-box; width: 100%; min-height: 36px; margin: 0;}
+.cff-inserter-choices {overflow: auto; overscroll-behavior: contain; min-height: 0;}
+.cff-inserter-choices section {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;}
+.cff-inserter-choices section + section {margin-top: 10px;}
+.cff-inserter-choices h3 {
+    grid-column: 1 / -1; margin: 0; padding: 4px 6px; font-size: 11px; line-height: 1.4; color: var(--cff-muted);
+}
+.cff-inserter-option-icon::before {content: var(--cff-inserter-icon-content);}
+.cff-inserter-choices button {
+    display: flex; align-items: center; gap: 7px; min-width: 0; min-height: 34px;
+    margin: 0; padding: 4px 6px; border: 1px solid transparent; border-radius: 5px;
+    background: white; color: inherit; text-align: start; font: inherit; overflow-wrap: anywhere; cursor: pointer;
+}
+.cff-inserter-choices button:is(:hover, :focus-visible) {border-color: var(--cff-accent); background: var(--cff-tint); outline-offset: -2px;}
+.cff-inserter-choices p {margin: 4px 0; color: var(--cff-muted);}
+@media (hover: none) {
+    .cff-insertion-point::after {opacity: 1;}
+}
+@media (forced-colors: active) {
+    .cff-insertion-point::after {content: '+'; display: grid; place-items: center; font-size: 19px; background: ButtonFace;}
+}
 .cff-workspace-ready #fbuilder .fields > .cff-field-controls {border-color: var(--cff-accent-border); box-shadow: 0 2px 7px #00000015;}
 .cff-workspace-ready .cff-save-controls-floating-popup .cff-popup-icon > a {color: var(--cff-accent);}
 .cff-workspace-ready .cff-save-controls-floating-popup .cff-popup-icon svg {display: block; width: 24px; height: 24px;}

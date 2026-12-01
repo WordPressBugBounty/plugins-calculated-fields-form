@@ -93,18 +93,18 @@
 				);
 			},
 
-			acceptedChild: function( childType )
+			acceptedChild: function( childType, silent )
 			{
 				childType = String( childType ).toLowerCase();
 
 				let containers = [ 'fdiv', 'ffieldset', 'fpopup', 'frepeater' ];
 				if ( containers.indexOf( childType ) !== -1 ) {
-					this.alertInvalidChild( 'container' );
+					if ( ! silent ) this.alertInvalidChild( 'container' );
 					return false;
 				}
 				let invalid = [ 'fpagebreak', 'fmap_widget', 'formimporter_widget', 'ffieldssync' ];
 				if ( invalid.indexOf( childType ) !== -1 ) {
-					this.alertInvalidChild( childType );
+					if ( ! silent ) this.alertInvalidChild( childType );
 					return false;
 				}
 				var dsTypes = [];
@@ -113,12 +113,12 @@
 					&& $.fbuilder.categoryList[ 20 ].typeList ) {
 					$.each( $.fbuilder.categoryList[ 20 ].typeList, function( _, t ) {
 						if (t in $.fbuilder.typeList) {
-							dsTypes.push($.fbuilder.typeList[t].id);
+							dsTypes.push(String($.fbuilder.typeList[t].id).toLowerCase());
 						}
 					} );
 				}
 				if ( dsTypes.indexOf( childType ) !== -1 ) {
-					this.alertInvalidChild( 'datasource' );
+					if ( ! silent ) this.alertInvalidChild( 'datasource' );
 					return false;
 				}
 				return true;
