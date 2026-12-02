@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 5.6.0.7 =
+
+* MCP: Fixed a conflict with WooCommerce ajax requests.
+
 = 5.6.0.6 =
 
 * Modern Form Builder: Introduced inter-control + insertion triggers to streamline adding controls at specific positions within a form layout.

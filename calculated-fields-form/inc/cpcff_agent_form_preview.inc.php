@@ -158,7 +158,12 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 		}
 
 		public static function render_agent_view() {
-			$legacy_ajax = wp_doing_ajax();
+			// WooCommerce also sets DOING_AJAX on front-end requests.
+			$legacy_ajax = in_array(
+				current_action(),
+				array( 'wp_ajax_' . self::VIEW_ACTION, 'wp_ajax_nopriv_' . self::VIEW_ACTION ),
+				true
+			);
 			if ( ! $legacy_ajax && '1' !== ( $_GET[ self::PUBLIC_QUERY ] ?? '' ) ) {
 				return;
 			}
