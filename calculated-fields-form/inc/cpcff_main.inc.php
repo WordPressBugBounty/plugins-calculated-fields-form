@@ -627,8 +627,8 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 				$this->_public_resources( $id );
 
 				/* TO-DO: This method should be analyzed after moving other functions to the main class . */
-				$button_label = $this->get_form(0)->get_option('vs_text_submitbtn', 'Submit');
-				$button_label = ($button_label==''?'Submit':$button_label);
+				$button_label = $this->get_form(0)->get_option('vs_text_submitbtn', CP_CALCULATEDFIELDSF_DEFAULT_vs_text_submit_button);
+				$button_label = ($button_label==''?CP_CALCULATEDFIELDSF_DEFAULT_vs_text_submit_button:$button_label);
 				include CP_CALCULATEDFIELDSF_BASE_PATH . '/inc/cpcff_public_int.inc.php';
 
 				if(!empty($wp_styles))  $wp_styles->do_items();
@@ -1173,10 +1173,10 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 		 */
 		private function _get_form_configuration( $formid ) {
 			$form_obj       = $this->get_form( $formid );
-			$previous_label = $form_obj->get_option( 'vs_text_previousbtn', 'Previous' );
-			$previous_label = ( '' == $previous_label ? 'Previous' : $previous_label );
-			$next_label     = $form_obj->get_option( 'vs_text_nextbtn', 'Next' );
-			$next_label     = ( '' == $next_label ? 'Next' : $next_label );
+			$previous_label = $form_obj->get_option( 'vs_text_previousbtn', CP_CALCULATEDFIELDSF_DEFAULT_vs_text_previous_page_button );
+			$previous_label = ( '' == $previous_label ? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_previous_page_button : $previous_label );
+			$next_label     = $form_obj->get_option( 'vs_text_nextbtn', CP_CALCULATEDFIELDSF_DEFAULT_vs_text_next_page_button );
+			$next_label     = ( '' == $next_label ? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_next_page_button : $next_label );
 
 			$cpcff_texts_array = $form_obj->get_option('vs_all_texts', []);
 
@@ -1210,7 +1210,7 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 					'incorrect_captcha_text'  	=> $cpcff_texts_array['incorrect_captcha_text']['text'],
 					),
 			);
-				return json_encode( $obj );
+				return wp_json_encode( $obj, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 		} // End _get_form_configuration.
 
 		/**

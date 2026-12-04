@@ -190,7 +190,7 @@ if ( !empty($form_settings['direction']) ) {
 		<div class="fields" id="field-c0" style="display:<?php
 			print (($pay_later_enabled && $paypal_enabled) || $paypal_enabled == 2) ? 'block' : 'none';
 		?>">
-			<label><?php echo( $cpcff_texts_array[ 'payment_options_text' ][ 'text' ] ); ?></label>
+			<label><?php echo wp_kses_post( $cpcff_texts_array[ 'payment_options_text' ][ 'text' ] ); ?></label>
 			<div class="dfield">
 				<?php if ($paypal_enabled) { ?><div><label><input type="radio" name="bccf_payment_option_paypal" vt="1" value="1" checked class="required"> <?php _e( $form_obj->get_option('enable_paypal_option_yes',CP_CALCULATEDFIELDSF_PAYPAL_OPTION_YES), 'calculated-fields-form') ; ?></label></div><?php } ?>
 				<!--addons-payment-options-->

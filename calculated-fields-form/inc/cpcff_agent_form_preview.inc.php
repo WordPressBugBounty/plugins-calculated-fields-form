@@ -47,10 +47,25 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 		}
 
 		private static function read_structure_from_transient_data( $data ) {
-			$structure = json_decode( $data['structure'], true );
-			if ( ! is_array( $structure ) || empty( $structure[0] ) || ! is_array( $structure[0] ) || empty( $structure[1][0] ) ) {
+			$structure = json_decode( $data['structure'] );
+			if (
+				! is_array( $structure ) ||
+				! is_array( $structure[0] ?? null ) ||
+				empty( $structure[0] ) ||
+				! is_array( $structure[1] ?? null ) ||
+				! is_object( $structure[1][0] ?? null ) ||
+				! get_object_vars( $structure[1][0] )
+			) {
 				return null;
 			}
+
+			// The agent schema describes top-level page breaks without a parent property.
+			foreach ( $structure[0] as $field ) {
+				if ( 'fPageBreak' === ( $field->ftype ?? null ) && ! property_exists( $field, 'parent' ) ) {
+					$field->parent = '';
+				}
+			}
+
 			return $structure;
 		}
 
@@ -70,11 +85,31 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 		}
 
-		public static function build_preview_html( $structure, $form_name, $token, $embedded = false ) {
+		public static function build_preview_html( $structure, $form_name, $token, $embedded = false, $text_options = array() ) {
 			$is_approval = null !== $token;
 			if ( ! $is_approval ) {
+				$preserve_symbols = static function ( $unfiltered_html, $property ) {
+					return in_array( $property, array( 'eq', 'customstyles' ), true ) ? true : $unfiltered_html;
+				};
+
+				$text_filter = static function ( $value, $option, $form_id ) use ( $text_options ) {
+					if ( 0 !== $form_id || ! isset( $text_options[ $option ] ) ) {
+						return $value;
+					}
+					return 'vs_all_texts' === $option ? array_replace_recursive( $value, $text_options[ $option ] ) : $text_options[ $option ];
+				};
+				$option_filter = is_admin() ? 'cpcff_admin_get_option' : 'cpcff_get_option';
+
 				try {
-					$preview_html = '<style>#codepeople-review-banner{display:none !important}</style>' . CPCFF_MAIN::instance()->no_form_preview( wp_json_encode( $structure ) );
+					$main = CPCFF_MAIN::instance();
+					add_filter( 'cpcff_symbols_replacement', $preserve_symbols, 10, 2 );
+					add_filter( $option_filter, $text_filter, 99, 3 );
+					try {
+						$preview_html = '<style>#codepeople-review-banner{display:none !important}</style>' . $main->no_form_preview( wp_json_encode( $structure ) );
+					} finally {
+						remove_filter( $option_filter, $text_filter, 99 );
+						remove_filter( 'cpcff_symbols_replacement', $preserve_symbols, 10 );
+					}
 				} catch ( Exception $err ) {
 					status_header( 400 );
 					wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
@@ -208,7 +243,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 
 			self::ensure_formtemplate( $structure );
-			echo self::build_preview_html( $structure, $data['form_name'], null, $embedded );
+			echo self::build_preview_html( $structure, $data['form_name'], null, $embedded, $data['text_options'] ?? array() );
 			exit;
 		}
 
@@ -261,7 +296,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 
 			$structure = self::read_structure_from_transient_data( $data );
-			if ( null === $structure || ! isset( $structure[0], $structure[1] ) || ! is_array( $structure[0] ) || ! is_array( $structure[1] ) ) {
+			if ( null === $structure ) {
 				status_header( 400 );
 				wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
 			}
@@ -271,13 +306,11 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			$structure = CPCFF_FORM::sanitize_structure( $structure );
 			self::ensure_formtemplate( $structure );
 
-			$json_structure = wp_json_encode( $structure );
-
 			// Create the form directly so the redirect lands on a real form_id the
 			// form builder can edit. ai=1 / ftpl=ai-generator triggered the AI
 			// generator UI instead of the form fields — we need a real form in the
 			// database so the form builder shows the agent's structure for review.
-			$created = CPCFF_FORM::create_default( $form_name, '', $json_structure );
+			$created = CPCFF_FORM::create_default( $form_name, '', $structure, $data['text_options'] ?? array() );
 			if ( ! $created ) {
 				status_header( 500 );
 				wp_die( esc_html__( 'Failed to create the form.', 'calculated-fields-form' ), '', array( 'response' => 500 ) );

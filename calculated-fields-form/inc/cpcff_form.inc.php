@@ -152,11 +152,11 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 		 *
 		 * @param string $form_name The form's name displayed in the settings page of the plugin.
 		 * @param string $category_name form category.
-		 * @param number $form_template template id.
+		 * @param number|string|array $form_template Template ID, serialized template or decoded form structure.
 		 *
 		 * @return object.
 		 */
-		public static function create_default( $form_name, $category_name = '', $form_template = 0 ) {
+		public static function create_default( $form_name, $category_name = '', $form_template = 0, array $text_options = array() ) {
 			global $wpdb, $cpcff_default_texts_array;
 
 			$_form_structure = CP_CALCULATEDFIELDSF_DEFAULT_form_structure_blank;
@@ -196,6 +196,12 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 						}
 					}
 					$_form_structure = CPCFF_AUXILIARY::apply_default_visual_template( $_form_structure );
+				} else if ( is_array( $form_template ) && isset( $form_template[0], $form_template[1] ) ) {
+					$json_structure = wp_json_encode( $form_template );
+					if ( false === $json_structure ) {
+						return false;
+					}
+					$_form_structure = $json_structure;
 				} else if ( is_string( $form_template ) ) {
 					$decoded = json_decode( $form_template, true );
 					if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
@@ -237,15 +243,15 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 
 						// Activate validation and validation's texts.
 						'vs_use_validation'           => CP_CALCULATEDFIELDSF_DEFAULT_vs_use_validation,
-						'vs_text_is_required'         => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_is_required,
-						'vs_text_is_email'            => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_is_email,
-						'vs_text_datemmddyyyy'        => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_datemmddyyyy,
-						'vs_text_dateddmmyyyy'        => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_dateddmmyyyy,
-						'vs_text_number'              => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_number,
-						'vs_text_digits'              => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_digits,
-						'vs_text_max'                 => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_max,
-						'vs_text_min'                 => CP_CALCULATEDFIELDSF_DEFAULT_vs_text_min,
-						'vs_all_texts'                => serialize( $cpcff_default_texts_array ),
+						'vs_text_is_required'         => $text_options['vs_text_is_required'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_is_required,
+						'vs_text_is_email'            => $text_options['vs_text_is_email'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_is_email,
+						'vs_text_datemmddyyyy'        => $text_options['vs_text_datemmddyyyy'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_datemmddyyyy,
+						'vs_text_dateddmmyyyy'        => $text_options['vs_text_dateddmmyyyy'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_dateddmmyyyy,
+						'vs_text_number'              => $text_options['vs_text_number'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_number,
+						'vs_text_digits'              => $text_options['vs_text_digits'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_digits,
+						'vs_text_max'                 => $text_options['vs_text_max'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_max,
+						'vs_text_min'                 => $text_options['vs_text_min'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_min,
+						'vs_all_texts'                => serialize( array_replace_recursive( $cpcff_default_texts_array, $text_options['vs_all_texts'] ?? array() ) ),
 
 						// Paypal settings.
 						'enable_paypal' 			  => CP_CALCULATEDFIELDSF_DEFAULT_ENABLE_PAYPAL,
@@ -267,15 +273,21 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 						'cv_noise_length'             => CP_CALCULATEDFIELDSF_DEFAULT_cv_noise_length,
 						'cv_background'               => CP_CALCULATEDFIELDSF_DEFAULT_cv_background,
 						'cv_border'                   => CP_CALCULATEDFIELDSF_DEFAULT_cv_border,
-						'cv_text_enter_valid_captcha' => CP_CALCULATEDFIELDSF_DEFAULT_cv_text_enter_valid_captcha,
+						'cv_text_enter_valid_captcha' => $text_options['cv_text_enter_valid_captcha'] ?? CP_CALCULATEDFIELDSF_DEFAULT_cv_text_enter_valid_captcha,
 
 						'enable_submit'               => CP_CALCULATEDFIELDSF_DEFAULT_display_submit_button,
 						'category'                    => $category_name,
 
 						'cu_user_email_bcc_field'     => '',
 						'extra'                       => json_encode( array( 'check_request_cost' => 2, 'request_cost_equation' => '', 'is_cost_equation_valid' => false ) ),
+						'vs_text_submitbtn'   => $text_options['vs_text_submitbtn'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_submit_button,
+						'vs_text_previousbtn' => $text_options['vs_text_previousbtn'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_previous_page_button,
+						'vs_text_nextbtn'     => $text_options['vs_text_nextbtn'] ?? CP_CALCULATEDFIELDSF_DEFAULT_vs_text_next_page_button,
 					),
 					array(
+						'%s',
+						'%s',
+						'%s',
 						'%s',
 						'%s',
 						'%s',
@@ -349,11 +361,12 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 				} elseif ( is_string( $v )  ) {
 					$v = preg_replace( '/(\b)_style\s*=/i', '$1style=', $v);
 					$i_l = strtolower( $i );
+					$unfiltered_html_cap = apply_filters( 'cpcff_symbols_replacement', current_user_can( 'unfiltered_html' ), $i_l );
 					if (
-						! current_user_can( 'unfiltered_html' ) ||
+						! $unfiltered_html_cap ||
 						! in_array( $i_l, array( 'eq', 'fcontent', 'customstyles', 'rule', 'sonclick', 'sonmousedown' ) )
 					) {
-						if ( current_user_can( 'unfiltered_html' ) ) { // The plugin accepts advanced tags for users with total control over the website.
+						if ( $unfiltered_html_cap ) { // The plugin accepts advanced tags for users with total control over the website.
 							$v = str_replace( '&', 'cff___amp', $v );
 							$v = CPCFF_AUXILIARY::sanitize( wp_slash($v), true, true );
 							$v = str_ireplace( ['&lt;', '&gt;'], ['<', '>'], $v );
@@ -698,9 +711,9 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 				'vs_text_digits'              => ( isset( $params['vs_text_digits'] ) ) ? $params['vs_text_digits'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_digits,
 				'vs_text_max'                 => ( isset( $params['vs_text_max'] ) ) ? $params['vs_text_max'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_max,
 				'vs_text_min'                 => ( isset( $params['vs_text_min'] ) ) ? $params['vs_text_min'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_min,
-				'vs_text_submitbtn'           => ( isset( $params['vs_text_submitbtn'] ) ) ? $params['vs_text_submitbtn'] : 'Submit',
-				'vs_text_previousbtn'         => ( isset( $params['vs_text_previousbtn'] ) ) ? $params['vs_text_previousbtn'] : 'Previous',
-				'vs_text_nextbtn'             => ( isset( $params['vs_text_nextbtn'] ) ) ? $params['vs_text_nextbtn'] : 'Next',
+				'vs_text_submitbtn'           => ( isset( $params['vs_text_submitbtn'] ) ) ? $params['vs_text_submitbtn'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_submit_button,
+				'vs_text_previousbtn'         => ( isset( $params['vs_text_previousbtn'] ) ) ? $params['vs_text_previousbtn'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_previous_page_button,
+				'vs_text_nextbtn'             => ( isset( $params['vs_text_nextbtn'] ) ) ? $params['vs_text_nextbtn'] : CP_CALCULATEDFIELDSF_DEFAULT_vs_text_next_page_button,
 				'vs_all_texts'                => ( isset( $params['vs_all_texts'] ) ) ? serialize( $params['vs_all_texts'] ) : serialize( $cpcff_default_texts_array ),
 
 				// Captcha settings.

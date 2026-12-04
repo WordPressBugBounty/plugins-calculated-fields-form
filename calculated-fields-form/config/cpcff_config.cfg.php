@@ -105,6 +105,10 @@ define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_digits', 'Please enter only digits
 define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_max', 'Please enter a value less than or equal to {0}.' );
 define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_min', 'Please enter a value greater than or equal to {0}.' );
 
+define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_submit_button', 'Submit' );
+define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_next_page_button', 'Next' );
+define( 'CP_CALCULATEDFIELDSF_DEFAULT_vs_text_previous_page_button', 'Previous' );
+
 define('CP_CALCULATEDFIELDSF_INSUFFICIENT_PERMISSIONS', 'Insufficient permissions');
 
 global $cpcff_default_texts_array;

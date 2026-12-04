@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 5.6.0.8 =
+
+* MCP: Enhaces the form generation process allowing the agents to enter the errors and general texts.
+
 = 5.6.0.7 =
 
 * MCP: Fixed a conflict with WooCommerce ajax requests.

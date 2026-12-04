@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/cpcff_agent_form_texts.inc.php';
+
 if ( ! class_exists( 'CPCFF_AGENT_FORM_BOOTSTRAP_ABILITY' ) ) :
 
 	class CPCFF_AGENT_FORM_BOOTSTRAP_ABILITY {
@@ -26,6 +28,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_BOOTSTRAP_ABILITY' ) ) :
 				'prompt'      => CPCFF_AGENT_FORM_PROMPT::get_template(),
 				'schema_url'  => plugins_url( 'js/schema.min.json', defined( 'CP_CALCULATEDFIELDSF_BASE_PATH' ) ? CP_CALCULATEDFIELDSF_BASE_PATH . '/cp_calculatedfieldsf_platinum.php' : __DIR__ . '/../cp_calculatedfieldsf_platinum.php' ),
 				'instructions' => CPCFF_AGENT_FORM_PROMPT::get_instructions(),
+				'text_schema'  => CPCFF_AGENT_FORM_TEXTS::get_schema(),
 			);
 
 			if ( isset( $input['field_types'] ) ) {
@@ -120,15 +123,14 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_BOOTSTRAP_ABILITY' ) ) :
 
 					$name   = $matches[1];
 					$target = $selected;
-					if ( 'common' === $name && isset( $matches[2] ) && ! isset( $matches[3] ) ) {
-						$name       = $matches[2];
-						$definition = $source->common->$name ?? null;
+					if ( 'common' === $name && 'definitions' === ( $matches[2] ?? null ) && isset( $matches[3] ) ) {
+						$name       = $matches[3];
+						$definition = $source->common->definitions->$name ?? null;
 						// Keep property names such as "title" and "required" inside a definitions map.
 						if ( ! isset( $selected->common ) ) {
 							$selected->common = (object) array( 'definitions' => new stdClass() );
 						}
-						$target         = $selected->common->definitions;
-						$node->{'$ref'} = '#/definitions/common/definitions/' . $name;
+						$target = $selected->common->definitions;
 					} elseif ( 'datasource' === $name && 'properties' === ( $matches[2] ?? null ) && in_array( $matches[3] ?? null, array( 'list', 'defaultSelection' ), true ) ) {
 						$definition = $source->datasource ?? null;
 						if ( ! is_object( $definition->properties->{$matches[3]} ?? null ) ) {
@@ -209,7 +211,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY' ) ) :
 					'cff/invalid-json',
 					sprintf(
 						/* translators: %s: json_last_error_msg() */
-						__( 'structure is not valid JSON: %s', 'calculated-fields-form' ),
+						__( 'The string received in "structure" is not valid JSON. Resend the exact JSON produced by your serializer. MCP clients can also send the form as a JSON array. The JSON parser reported %s.', 'calculated-fields-form' ),
 						json_last_error_msg()
 					),
 					array( 'status' => 400, 'path' => 'structure', 'json_error' => json_last_error_msg() )
@@ -253,8 +255,27 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY' ) ) :
 				}
 				$type = $field->ftype ?? null;
 				if ( ! is_string( $type ) || ! isset( $supported[ $type ] ) ) {
-					return self::invalid_structure( "structure[0][$index].ftype", __( 'Expected a field type supported by this edition of Calculated Fields Form. Identifiers are case-sensitive.', 'calculated-fields-form' ) );
+					return self::invalid_structure(
+						"structure[0][$index].ftype",
+						__( 'Expected a field type supported by this edition of Calculated Fields Form. Identifiers are case-sensitive.', 'calculated-fields-form' ),
+						array( 'available_field_types' => array_keys( $supported ) )
+					);
 				}
+
+				$error = self::validate_advanced_css( $field, "structure[0][$index]" );
+				if ( is_wp_error( $error ) ) {
+					return $error;
+				}
+			}
+
+			$error = self::validate_advanced_css( $settings[0], 'structure[1][0]' );
+			if ( is_wp_error( $error ) ) {
+				return $error;
+			}
+
+			$text_options = CPCFF_AGENT_FORM_TEXTS::sanitize( $input );
+			if ( is_wp_error( $text_options ) ) {
+				return $text_options;
 			}
 
 			$raw_name  = is_string( $input['form_name'] ?? null ) ? $input['form_name'] : '';
@@ -266,6 +287,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY' ) ) :
 				array(
 					'structure' => $structure_str,
 					'form_name' => $form_name,
+					'text_options' => $text_options,
 					'expires_at' => time() + self::DEFAULT_TTL,
 				),
 				self::DEFAULT_TTL
@@ -284,8 +306,37 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY' ) ) :
 			);
 		}
 
-		private static function invalid_structure( $path, $message ) {
-			return new WP_Error( 'cff/invalid-shape', $path . ': ' . $message, array( 'status' => 400, 'path' => $path ) );
+		private static function validate_advanced_css( $value, $path ) {
+			foreach ( array( 'advanced', 'css' ) as $key ) {
+				if ( ! property_exists( $value, $key ) ) {
+					return null;
+				}
+
+				$value = $value->$key;
+				$path .= '.' . $key;
+
+				if ( ! is_object( $value ) ) {
+					return self::invalid_structure( $path, __( 'Expected a JSON object.', 'calculated-fields-form' ) );
+				}
+			}
+
+			foreach ( $value as $component => $style ) {
+				$component_path = $path . '.' . $component;
+
+				if ( ! is_object( $style ) ) {
+					return self::invalid_structure( $component_path, __( 'Expected a JSON object.', 'calculated-fields-form' ) );
+				}
+
+				if ( property_exists( $style, 'rules' ) && ! is_object( $style->rules ) ) {
+					return self::invalid_structure( $component_path . '.rules', __( 'Expected a JSON object.', 'calculated-fields-form' ) );
+				}
+			}
+
+			return null;
+		}
+
+		private static function invalid_structure( $path, $message, $details = array() ) {
+			return new WP_Error( 'cff/invalid-shape', $path . ': ' . $message, array( 'status' => 400, 'path' => $path ) + $details );
 		}
 	}
 

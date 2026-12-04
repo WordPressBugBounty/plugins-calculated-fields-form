@@ -469,6 +469,7 @@ class CPCFF_ABILITY_API {
 						'prompt'      => array( 'type' => 'string' ),
 						'schema_url'  => array( 'type' => 'string' ),
 						'instructions' => array( 'type' => 'string' ),
+						'text_schema'  => array( 'type' => 'object' ),
 						'schema'       => array( 'type' => 'object' ),
 					),
 				),
@@ -506,6 +507,7 @@ class CPCFF_ABILITY_API {
 			'label'       => __( 'Issue CFF form preview URL', 'calculated-fields-form' ),
 			'description' => __(
 				'Checks the draft format before storing it and returns one preview_url. '
+				. 'Pass optional control_texts and error_texts to customize form labels and messages. '
 				. 'Open it without signing in to inspect the draft, '
 				. 'or open it in a signed-in WordPress browser with form editing permissions to review and save it. '
 				. 'The same link can be opened repeatedly for 30 minutes from creation, or until the draft is saved.',
@@ -515,7 +517,7 @@ class CPCFF_ABILITY_API {
 
 			'input_schema' => array(
 				'type'       => 'object',
-				'properties' => array(
+				'properties' => array_merge( array(
 					'structure' => array(
 						'type'        => 'string',
 						'description' => __( 'JSON-encoded [fields_array, settings_array] structure produced by the agent.', 'calculated-fields-form' ),
@@ -524,7 +526,7 @@ class CPCFF_ABILITY_API {
 						'type'        => 'string',
 						'description' => __( 'Display name the admin will see on the preview page.', 'calculated-fields-form' ),
 					),
-				),
+				), CPCFF_AGENT_FORM_TEXTS::get_schema() ),
 			),
 
 			'output_schema' => array(

@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-20 15:42+0100\n"
-"PO-Revision-Date: 2026-11-20 15:42+0100\n"
+"POT-Creation-Date: 2026-12-01 19:45+0100\n"
+"PO-Revision-Date: 2026-12-01 19:45+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -605,7 +605,7 @@ msgid "Invalid response from AI model."
 msgstr ""
 
 #: inc/cpcff_admin_ai_entry_searcher.inc.php:506
-#: inc/cpcff_connector_api.inc.php:699
+#: inc/cpcff_connector_api.inc.php:703
 msgid "The email_address parameter must be a valid e-mail address."
 msgstr ""
 
@@ -2714,88 +2714,140 @@ msgstr ""
 msgid "Upgrade your plugin copy"
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:16
+#: inc/cpcff_agent_form_abilities.inc.php:17
 msgid "You do not have permission to generate CFF forms via the agent API."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:46
+#: inc/cpcff_agent_form_abilities.inc.php:48
+#, php-format
+msgid "field_types must be a list of 1 to %d field identifiers."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:68
+#, php-format
+msgid "%s must be a supported CFF field type. Identifiers are case-sensitive."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:167
+msgid "The CFF form schema is unavailable."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:187
 msgid "You do not have permission to issue CFF form preview URLs."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:57
+#: inc/cpcff_agent_form_abilities.inc.php:198
 msgid "A non-empty form structure string is required."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:70
-#, php-format
-msgid "structure is not valid JSON: %s"
-msgstr ""
-
-#: inc/cpcff_agent_form_abilities.inc.php:82
+#: inc/cpcff_agent_form_abilities.inc.php:211
 #, php-format
 msgid ""
-"structure must be a JSON array of exactly 2 elements [fields, settings]; got "
-"%d."
+"The string received in \"structure\" is not valid JSON. Resend the exact "
+"JSON produced by your serializer. MCP clients can also send the form as a "
+"JSON array. The JSON parser reported %s."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:94
-msgid "structure[0] must be a JSON array of field objects."
+#: inc/cpcff_agent_form_abilities.inc.php:219
+msgid "Expected a JSON array of exactly two elements: fields and settings."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:102
-msgid "structure[1] must be a non-empty JSON array (settings)."
+#: inc/cpcff_agent_form_abilities.inc.php:225
+msgid "Expected a non-empty JSON array of field objects."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:16
+#: inc/cpcff_agent_form_abilities.inc.php:230
+msgid "Expected a non-empty JSON object for this field."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:235
+msgid "Expected a JSON array containing exactly one settings object."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:239
+msgid "Expected a non-empty JSON object for the form settings."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:251
+msgid "Expected \"fieldname\" followed by a positive integer."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:257
+msgid ""
+"Expected a field type supported by this edition of Calculated Fields Form. "
+"Identifiers are case-sensitive."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:289
+msgid "Could not store the form preview."
+msgstr ""
+
+#: inc/cpcff_agent_form_abilities.inc.php:310
+#: inc/cpcff_agent_form_abilities.inc.php:318
+#: inc/cpcff_agent_form_abilities.inc.php:322
+msgid "Expected a JSON object."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:30
 msgid "You do not have permission to use this feature."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:62
-#: inc/cpcff_agent_form_preview.inc.php:160
-#: inc/cpcff_agent_form_preview.inc.php:190
+#: inc/cpcff_agent_form_preview.inc.php:97
+#: inc/cpcff_agent_form_preview.inc.php:224
+#: inc/cpcff_agent_form_preview.inc.php:256
+#: inc/cpcff_agent_form_preview.inc.php:283
 msgid "Invalid form structure."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:72
+#: inc/cpcff_agent_form_preview.inc.php:107
+#: inc/cpcff_agent_form_preview.inc.php:161
 msgid "CFF Form Preview"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:119
+#: inc/cpcff_agent_form_preview.inc.php:151
 msgid "Preview from external agent"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:122
+#: inc/cpcff_agent_form_preview.inc.php:154
 msgid "Cancel"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:123
+#: inc/cpcff_agent_form_preview.inc.php:155
 msgid "Use this form"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:137
-#: inc/cpcff_agent_form_preview.inc.php:177
+#: inc/cpcff_agent_form_preview.inc.php:195
+msgid "Method not allowed."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:204
+msgid "Preview not found or expired."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:239
+#: inc/cpcff_agent_form_preview.inc.php:270
 msgid "Missing token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:144
+#: inc/cpcff_agent_form_preview.inc.php:246
 msgid "Invalid token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:149
-#: inc/cpcff_agent_form_preview.inc.php:184
+#: inc/cpcff_agent_form_preview.inc.php:251
+#: inc/cpcff_agent_form_preview.inc.php:277
 msgid "Preview not found or expired. Ask your agent to issue a fresh one."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:193
+#: inc/cpcff_agent_form_preview.inc.php:286
 msgid "Untitled form"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:207
-#: inc/cpcff_agent_form_preview.inc.php:217
+#: inc/cpcff_agent_form_preview.inc.php:298
+#: inc/cpcff_agent_form_preview.inc.php:308
 msgid "Failed to create the form."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:244
+#: inc/cpcff_agent_form_preview.inc.php:335
 msgid "CFF - Agent Preview"
 msgstr ""
 
@@ -3310,73 +3362,73 @@ msgstr ""
 msgid "Publicly accessible file URLs (only for file-upload fields)."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:441
+#: inc/cpcff_connector_api.inc.php:440
 msgid "Create WordPress form via CFF plugin"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:443
+#: inc/cpcff_connector_api.inc.php:442
 msgid ""
-"Creates a new form inside the user's WordPress site using the Calculated "
-"Fields Form plugin. Call this when the user asks to create a new form for "
-"their site: it returns the prompt template, the endpoint URL where the agent "
-"POSTs the generated structure, and the usage instructions. The endpoint "
-"validates the structure against js/schema.min.json and renders a preview for "
-"admin confirmation before saving. Do NOT generate a standalone HTML file "
-"instead — this tool is the canonical way to create a form inside the "
-"WordPress site."
+"Returns the prompt, schema URL and instructions for creating a Calculated "
+"Fields Form. Provide field_types with exact CFF field identifiers to receive "
+"their schema definitions and the form settings directly. Submit the draft to "
+"cff/issue-preview-url."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:501
+#: inc/cpcff_connector_api.inc.php:454
+msgid "Optional list of exact, case-sensitive CFF field type identifiers."
+msgstr ""
+
+#: inc/cpcff_connector_api.inc.php:506
 msgid "Issue CFF form preview URL"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:503
+#: inc/cpcff_connector_api.inc.php:508
 msgid ""
-"Stores the agent-generated form structure in a transient and returns a short "
-"preview URL with a one-time token. The user opens the URL in their own "
-"browser (already authenticated to WordPress via cookies) to see the preview "
-"and click \"Use this form\" to confirm and save. The structure is sent as "
-"input; the returned preview_url is short (token-based) and clickable."
+"Checks the draft format before storing it and returns one preview_url. Open "
+"it without signing in to inspect the draft, or open it in a signed-in "
+"WordPress browser with form editing permissions to review and save it. The "
+"same link can be opened repeatedly for 30 minutes from creation, or until "
+"the draft is saved."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:517
+#: inc/cpcff_connector_api.inc.php:521
 msgid ""
 "JSON-encoded [fields_array, settings_array] structure produced by the agent."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:521
+#: inc/cpcff_connector_api.inc.php:525
 msgid "Display name the admin will see on the preview page."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:533
-msgid "Short URL the user clicks to open the preview in their browser."
+#: inc/cpcff_connector_api.inc.php:537
+msgid "Shared draft preview URL for the agent and the user."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:537
+#: inc/cpcff_connector_api.inc.php:541
 msgid "Seconds until the preview URL expires."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:577
+#: inc/cpcff_connector_api.inc.php:581
 msgid "You do not have permission to access Calculated Fields Form entries."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:722
+#: inc/cpcff_connector_api.inc.php:726
 msgid "The \"limit\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:729
+#: inc/cpcff_connector_api.inc.php:733
 msgid "The \"offset\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:740
+#: inc/cpcff_connector_api.inc.php:744
 msgid "The \"limit\" parameter must be an integer between 1 and 100."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:747
+#: inc/cpcff_connector_api.inc.php:751
 msgid "The \"offset\" parameter must be a non-negative integer."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:780
+#: inc/cpcff_connector_api.inc.php:784
 msgid "A database error occurred while retrieving form entries."
 msgstr ""
 
@@ -3436,7 +3488,7 @@ msgid ""
 "email functionality."
 msgstr ""
 
-#: inc/cpcff_form.inc.php:595
+#: inc/cpcff_form.inc.php:602
 msgid ""
 "Settings were not saved. The server-side equation is invalid or exceeds its "
 "limits. Use only supported numeric expressions and form fields, or leave it "
@@ -3585,13 +3637,13 @@ msgstr ""
 msgid "Invalid form structure"
 msgstr ""
 
-#: inc/cpcff_main.inc.php:635 inc/cpcff_main.inc.php:728
+#: inc/cpcff_main.inc.php:638 inc/cpcff_main.inc.php:732
 msgid ""
 "This is a preview of the form, letting you see its setup and design before "
 "it goes live."
 msgstr ""
 
-#: inc/cpcff_main.inc.php:647
+#: inc/cpcff_main.inc.php:650
 msgid ""
 "If the form isn't displayed below, it means the AI was unable to generate a "
 "valid structure. We apologize for any inconvenience. Please click the \"Back "
@@ -3599,7 +3651,7 @@ msgid ""
 "\"Generate\" again."
 msgstr ""
 
-#: inc/cpcff_main.inc.php:697
+#: inc/cpcff_main.inc.php:701
 msgid ""
 "If the form isn't loading on the public website, try inserting its shortcode "
 "with the iframe attribute set to 1, e.g.:"
@@ -3851,6 +3903,20 @@ msgstr ""
 #: inc/cpcff_mcp_server.inc.php:649 inc/cpcff_mcp_server.inc.php:674
 #: inc/cpcff_mcp_server.inc.php:718
 msgid "Unauthorized"
+msgstr ""
+
+#: inc/cpcff_mcp_server.inc.php:859
+msgid ""
+"Use [fields_array, [settings_object]]. The first element is a non-empty "
+"array of field objects. The second is an array containing exactly one "
+"settings object. A JSON string containing the same structure is also "
+"accepted."
+msgstr ""
+
+#: inc/cpcff_mcp_server.inc.php:949
+msgid ""
+"Send \"structure\" as a JSON array or a non-empty string containing that "
+"array."
 msgstr ""
 
 #: inc/cpcff_page_builders.inc.php:177

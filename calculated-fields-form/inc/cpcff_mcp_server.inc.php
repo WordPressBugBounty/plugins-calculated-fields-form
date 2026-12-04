@@ -755,7 +755,7 @@ class CFF_MCP_SERVER {
                 return $this->rpc_result( $id, $this->list_tools() );
 
             case 'tools/call':
-                $outcome = $this->call_tool( $params, $id );
+                $outcome = $this->call_tool( $params, $id, $request );
                 if ( $outcome instanceof WP_REST_Response ) {
                     // A JSON-RPC error must be the top level member of the
                     // response. Nested inside "result" a compliant client
@@ -851,10 +851,34 @@ class CFF_MCP_SERVER {
 			if ( empty( $meta['show_in_mcp'] ) ) {
 				continue;
 			}
+			$input_schema = $this->normalize_schema( $ability->get_input_schema() );
+			if ( CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY::ID === $ability_id ) {
+				$input_schema['required'] = array( 'structure' );
+				$input_schema['properties']['structure'] = array(
+					'type'        => array( 'array', 'string' ),
+					'description' => __( 'Use [fields_array, [settings_object]]. The first element is a non-empty array of field objects. The second is an array containing exactly one settings object. A JSON string containing the same structure is also accepted.', 'calculated-fields-form' ),
+					'minItems'    => 2,
+					'maxItems'    => 2,
+					'prefixItems' => array(
+						array(
+							'type'     => 'array',
+							'minItems' => 1,
+							'items'    => array( 'type' => 'object', 'required' => array( 'name', 'ftype' ) ),
+						),
+						array(
+							'type'     => 'array',
+							'minItems' => 1,
+							'maxItems' => 1,
+							'items'    => array( 'type' => 'object', 'minProperties' => 1 ),
+						),
+					),
+				);
+			}
+
 			$tools[] = array(
 				'name'        => $ability_id,
 				'description' => (string) $ability->get_description(),
-				'inputSchema' => $this->normalize_schema( $ability->get_input_schema() ),
+				'inputSchema' => $input_schema,
 			);
 		}
 
@@ -879,16 +903,10 @@ class CFF_MCP_SERVER {
 		return $schema;
 	}
 
-    private function call_tool( $params, $id = null ) {
+    private function call_tool( $params, $id, WP_REST_Request $request ) {
 		$ability_id = $params['name'] ?? '';
-		$input      = $params['arguments'] ?? array();
-
-		if ( is_string( $input ) ) {
-			$decoded = json_decode( $input, true );
-			if ( is_array( $decoded ) ) {
-				$input = $decoded;
-			}
-		}
+		$arguments  = $params['arguments'] ?? array();
+		$input      = is_string( $arguments ) ? json_decode( $arguments, true ) : $arguments;
 
 		if ( ! is_array( $input ) ) {
 			$input = array();
@@ -909,18 +927,44 @@ class CFF_MCP_SERVER {
 		}
 
 		$result = null;
+		if ( CPCFF_AGENT_FORM_ISSUE_PREVIEW_URL_ABILITY::ID === $ability_id ) {
+			$structure = $input['structure'] ?? null;
+			if ( is_array( $structure ) ) {
+				// Parse the original JSON to preserve the distinction between objects and arrays.
+				$original_arguments = is_string( $arguments )
+					? json_decode( $arguments )
+					: ( json_decode( $request->get_body() )->params->arguments ?? null );
+				$structure = $original_arguments->structure ?? null;
 
-		if ( function_exists( 'wp_execute_ability' ) ) {
-			// Disponible en futuras versiones de WordPress.
-			$result = wp_execute_ability( $ability_id, $input );
-		} else if( method_exists( $ability, 'execute' ) ) {
-			$result = $ability->execute( $input );
-		} elseif ( method_exists( $ability, 'run' ) ) {
-			$result = $ability->run( $input );
-		} elseif ( method_exists( $ability, 'call' ) ) {
-			$result = $ability->call( $input );
-		} else {
-			return $this->rpc_error( null, -32603, 'Tool not available' );
+				if ( is_array( $structure ) ) {
+					$structure = wp_json_encode( $structure );
+				}
+			}
+
+			if ( is_string( $structure ) && '' !== $structure ) {
+				$input['structure'] = $structure;
+			} else {
+				$result = new WP_Error(
+					'cff/invalid-input',
+					__( 'Send "structure" as a JSON array or a non-empty string containing that array.', 'calculated-fields-form' ),
+					array( 'status' => 400, 'path' => 'structure' )
+				);
+			}
+		}
+
+		if ( null === $result ) {
+			if ( function_exists( 'wp_execute_ability' ) ) {
+				// Disponible en futuras versiones de WordPress.
+				$result = wp_execute_ability( $ability_id, $input );
+			} elseif ( method_exists( $ability, 'execute' ) ) {
+				$result = $ability->execute( $input );
+			} elseif ( method_exists( $ability, 'run' ) ) {
+				$result = $ability->run( $input );
+			} elseif ( method_exists( $ability, 'call' ) ) {
+				$result = $ability->call( $input );
+			} else {
+				return $this->rpc_error( null, -32603, 'Tool not available' );
+			}
 		}
 
 		if ( is_wp_error( $result ) ) {
