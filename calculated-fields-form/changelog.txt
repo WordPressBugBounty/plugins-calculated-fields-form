@@ -1,5 +1,11 @@
 == Changelog ==
 
+= 5.6.0.9 =
+
+* Improves the layout of the Entries screen.
+* Turns email addresses in form submissions into clickable email links. In browsers with the Prompt API enabled, such as Chrome, users can draft replies using the browser’s local AI model.
+* Keeps the selected subsection open in Settings, Payments, and Add-ons after saving the form settings.
+
 = 5.6.0.8 =
 
 * MCP: Enhaces the form generation process allowing the agents to enter the errors and general texts.

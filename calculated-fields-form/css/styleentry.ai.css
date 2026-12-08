@@ -1,19 +1,31 @@
-/*
- * CFF Entries AI Chat — minimal styles for the in-admin chat panel.
- */
-div:has(>.cff-filter-toggle) {
+/* AI filter in Entries. */
+.cff-entries-backend .cff-ai-api-key-container {
     display: flex;
-    justify-content: flex-end;
-    align-items: flex-end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
 }
-.cff-filter-toggle{margin:5px !important;}
-.cff-ai-searcher-container{
+
+.cff-entries-backend .cff-ai-api-key-container > :is(select, input[type="password"]) {
+    flex: 1 1 11rem;
+    min-width: 0;
+    margin: 0;
+}
+
+.cff-entries-backend .cff-ai-searcher-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
-#cff-ai-searcher-input{flex-basis: 1;resize: vertical;min-height: 60px;}
-#cff-ai-searcher-send{align-self: flex-end;flex-basis: 0;flex-grow: 0;flex-shrink: 0;}
-.cff-ai-api-key-container{display:flex;gap:10px;align-items:center;margin-bottom:10px;}
-#cff-ai-model-provider,
-#cff-ai-api-key{flex-grow:1;flex-basis:0;min-width:0;}
+
+.cff-entries-backend #cff-ai-searcher-input {
+    width: 100%;
+    min-height: 72px;
+    margin: 0;
+    resize: vertical;
+}
+
+.cff-entries-backend #cff-ai-searcher-send {
+    align-self: flex-end;
+}

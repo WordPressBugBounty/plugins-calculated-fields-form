@@ -478,6 +478,7 @@
 				var activeSection = 'fields';
 				var legacyStorageKey = 'cff-workspace-section-' + form.querySelector('[name="cp_calculatedfieldsf_id"]').value;
                 var storageKey = legacyStorageKey + ':' + location.pathname.replace(/[^/]*$/, '');
+				var subsectionStorageKey = storageKey + ':subsection';
 
 				function element(tag, className, text) {
 					var node = document.createElement(tag);
@@ -769,7 +770,7 @@
 					}
 				}
 
-				function revealTarget(target, id) {
+				function revealTarget(target, id, focusHeading) {
 					// CFF uses cff-metabox-closed; opening only the native "close" class is insufficient.
 					for (var box = target; box && box !== settingsContent; box = box.parentElement) {
 						if (box.matches('.postbox, .cff-add-on-settings')) {
@@ -785,12 +786,16 @@
 						var match = menu.links.find(function (link) { return link.target === target || link.target.contains(target); });
 						panels[id].button.setAttribute('aria-current', match ? 'false' : 'page');
 						menu.links.forEach(function (link) { link.button.setAttribute('aria-current', link === match ? 'location' : 'false'); });
-						if (match) context.textContent = match.button.textContent;
+						if (match) {
+							context.textContent = match.button.textContent;
+							remember(match.target.id);
+						}
 					}
 					refreshEditors(target);
 					requestAnimationFrame(function () {
 						var padding = parseFloat(getComputedStyle(settingsContent).paddingTop) || 0;
 						settingsContent.scrollTop += target.getBoundingClientRect().top - settingsContent.getBoundingClientRect().top - padding;
+						if (focusHeading === false) return;
 						var heading = target.querySelector(':scope > .hndle, :scope > h2, :scope > h3') || target;
 						if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
 						heading.focus({preventScroll: true});
@@ -829,8 +834,12 @@
 					});
 				});
 
-				function remember() {
-					try { sessionStorage.setItem(storageKey, activeSection); } catch (error) {}
+				function remember(subsection) {
+					try {
+						sessionStorage.setItem(storageKey, activeSection);
+						if (subsection) sessionStorage.setItem(subsectionStorageKey, subsection);
+						else sessionStorage.removeItem(subsectionStorageKey);
+					} catch (error) {}
 				}
                 function dialogOpen() {
                     return $('#cff-ai-assistant-container:visible, #cff-video-tutorial-modal:visible, #cff-video-tutorial-ds-modal:visible, .cff-settings-dialog-modal:visible, .media-modal:visible, .ui-dialog:visible, .clr-picker.clr-open:visible, #cff-advanced-equation-editor:visible').length ||
@@ -1055,15 +1064,20 @@
                 });
 				root.classList.add('cff-workspace-ready');
 				schedulePaletteIcons();
-				var remembered;
+				var remembered, rememberedSubsection;
 				// Resume the active section after saving; normal entries start at Fields.
 				try {
 					if (document.querySelector('#setting-error-settings_updated')) {
 						remembered = sessionStorage.getItem(storageKey) || sessionStorage.getItem(legacyStorageKey);
+						rememberedSubsection = sessionStorage.getItem(subsectionStorageKey);
 					}
 				} catch (error) {}
 				showSection(remembered && (panels[remembered] || remembered === 'appearance') ? remembered : 'fields');
-				if (location.hash && location.hash !== '#cpformconf') openTarget(location.hash);
+				var openedTarget = location.hash && location.hash !== '#cpformconf' && openTarget(location.hash);
+				if (!openedTarget && rememberedSubsection && contextMenus[remembered]) {
+					var link = contextMenus[remembered].links.find(function (link) { return link.target.id === rememberedSubsection; });
+					if (link) revealTarget(link.target, remembered, false);
+				}
                 installFieldInserter(canvas, shell, palette, search, empty, labels.addFields);
                 window.cffBuilderModernReady = true;
 			} catch (error) {

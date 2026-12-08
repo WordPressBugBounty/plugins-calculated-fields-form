@@ -366,8 +366,13 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 
                 // Check if there are models registered using the WordPress Connector API.
                 if ( function_exists('wp_ai_client_prompt') ) {
-                    $builder = wp_ai_client_prompt('test');
-                    if ($builder->is_supported_for_text_generation()) {
+                    try {
+                        $supports_text_generation = wp_ai_client_prompt('test')->is_supported_for_text_generation();
+                    } catch (\Throwable $e) {
+                        // The CFF providers are already initialized.
+                        return;
+                    }
+                    if ($supports_text_generation) {
                         self::$default_provider = 'wordpress-ai';
                         self::$models['wordpress-ai'] = [
                             'title'         => esc_html__('WordPress AI Connector', 'calculated-fields-form'),
@@ -527,6 +532,8 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
                 } else {
                     return ['error' => esc_html__('WordPress AI inference is not available', 'calculated-fields-form')];
                 }
+			} catch (\Throwable $e) {
+                return ['error' => esc_html__('WordPress AI inference is not available', 'calculated-fields-form')];
 			} finally {
 				remove_filter('wp_ai_client_default_request_timeout', $_set_timeout, 999);
 			}

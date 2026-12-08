@@ -318,7 +318,7 @@ class CFF_MCP_SERVER {
 			'<div class="cff-radio-group-ctrl">
 			<label tabindex="0"><input type="radio" name="cpcff_ai_agent" value="opencode" checked><span>OpenCode</span></label>
 			<label tabindex="0"><input type="radio" name="cpcff_ai_agent" value="claudecode"><span>Claude Code</span></label>
-			<label tabindex="0"><input type="radio" name="cpcff_ai_agent" value="codex"><span>Codex</span></label>
+			<label tabindex="0"><input type="radio" name="cpcff_ai_agent" value="codex"><span>Codex (ChatGPT)</span></label>
 		</div>';
 
         $output .=

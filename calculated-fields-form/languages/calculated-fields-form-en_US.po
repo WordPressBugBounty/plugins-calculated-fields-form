@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-01 19:45+0100\n"
-"PO-Revision-Date: 2026-12-01 19:45+0100\n"
+"POT-Creation-Date: 2026-12-08 00:12+0100\n"
+"PO-Revision-Date: 2026-12-08 00:12+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -440,7 +440,7 @@ msgid "HTML"
 msgstr ""
 
 #: inc/cpcff_admin_ai_assistant.inc.php:212
-#: inc/cpcff_admin_int_message_list.inc.php:294
+#: inc/cpcff_admin_int_message_list.inc.php:293
 msgid "Email"
 msgstr ""
 
@@ -605,7 +605,7 @@ msgid "Invalid response from AI model."
 msgstr ""
 
 #: inc/cpcff_admin_ai_entry_searcher.inc.php:506
-#: inc/cpcff_connector_api.inc.php:703
+#: inc/cpcff_connector_api.inc.php:705
 msgid "The email_address parameter must be a valid e-mail address."
 msgstr ""
 
@@ -711,7 +711,7 @@ msgid "Fields"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:31 inc/cpcff_admin_int.inc.php:140
-#: inc/cpcff_admin_int_message_list.inc.php:291
+#: inc/cpcff_admin_int_message_list.inc.php:290
 #: inc/cpcff_public_int.inc.php:137 pagebuilders/divi/divi4/divi.pb.php:17
 msgid "Form"
 msgstr ""
@@ -976,7 +976,7 @@ msgid ""
 "lose. Do you want continue?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:307 inc/cpcff_admin_int_message_list.inc.php:612
+#: inc/cpcff_admin_int.inc.php:307 inc/cpcff_admin_int_message_list.inc.php:833
 msgid ""
 "These features aren't available in this version. Do you want to open the "
 "plugin's page to check other versions?"
@@ -1611,7 +1611,7 @@ msgid "HTML (use html in the textarea below)"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:1021 inc/cpcff_admin_int_list.inc.php:292
-#: inc/cpcff_admin_int_message_list.inc.php:546
+#: inc/cpcff_admin_int_message_list.inc.php:765
 msgid "Message"
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgid "- Empty Area -"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:1089
-#: inc/cpcff_admin_int_message_list.inc.php:430
+#: inc/cpcff_admin_int_message_list.inc.php:440
 msgid "Premium Features"
 msgstr ""
 
@@ -1857,14 +1857,14 @@ msgid "Delete forms"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:295
-#: inc/cpcff_admin_int_message_list.inc.php:531
-#: inc/cpcff_admin_int_message_list.inc.php:554
+#: inc/cpcff_admin_int_message_list.inc.php:750
+#: inc/cpcff_admin_int_message_list.inc.php:773
 msgid "Yes, delete them"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:296
-#: inc/cpcff_admin_int_message_list.inc.php:532
-#: inc/cpcff_admin_int_message_list.inc.php:555
+#: inc/cpcff_admin_int_message_list.inc.php:751
+#: inc/cpcff_admin_int_message_list.inc.php:774
 msgid "No, keep them"
 msgstr ""
 
@@ -1885,7 +1885,7 @@ msgid "Yes, rename"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:335
-#: inc/cpcff_admin_int_message_list.inc.php:508
+#: inc/cpcff_admin_int_message_list.inc.php:727
 msgid "No, keep it"
 msgstr ""
 
@@ -2023,12 +2023,12 @@ msgid "Apply"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:624
-#: inc/cpcff_admin_int_message_list.inc.php:266
+#: inc/cpcff_admin_int_message_list.inc.php:265
 msgid "&laquo; Previous"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:625
-#: inc/cpcff_admin_int_message_list.inc.php:267
+#: inc/cpcff_admin_int_message_list.inc.php:266
 msgid "Next &raquo;"
 msgstr ""
 
@@ -2065,7 +2065,7 @@ msgid "search term(s)"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:666
-#: inc/cpcff_admin_int_message_list.inc.php:290
+#: inc/cpcff_admin_int_message_list.inc.php:289
 msgid "ID"
 msgstr ""
 
@@ -2119,7 +2119,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:720
-#: inc/cpcff_admin_int_message_list.inc.php:352
+#: inc/cpcff_admin_int_message_list.inc.php:351
 msgid "Delete"
 msgstr ""
 
@@ -2368,66 +2368,66 @@ msgstr ""
 msgid "Export to CSV"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:274
+#: inc/cpcff_admin_int_message_list.inc.php:273
 msgid "Show all entry details"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:292
+#: inc/cpcff_admin_int_message_list.inc.php:291
 msgid "Date"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:293
+#: inc/cpcff_admin_int_message_list.inc.php:292
 msgid "IP Address"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:295
+#: inc/cpcff_admin_int_message_list.inc.php:294
 msgid "Payment info"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:302
+#: inc/cpcff_admin_int_message_list.inc.php:301
 msgid "Options"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:307
+#: inc/cpcff_admin_int_message_list.inc.php:306
 msgid "No events found."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:329
+#: inc/cpcff_admin_int_message_list.inc.php:328
 msgid "Final price:"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:333
-#: inc/cpcff_admin_int_message_list.inc.php:335
+#: inc/cpcff_admin_int_message_list.inc.php:332
+#: inc/cpcff_admin_int_message_list.inc.php:334
 #: inc/cpcff_auxiliary.inc.php:1317
 msgid "Paid"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:338
+#: inc/cpcff_admin_int_message_list.inc.php:337
 #: inc/cpcff_auxiliary.inc.php:1317
 msgid "Not Paid"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:355
+#: inc/cpcff_admin_int_message_list.inc.php:354
 msgid "Change to NOT PAID"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:356
+#: inc/cpcff_admin_int_message_list.inc.php:355
 msgid "Change to PAID"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:359
+#: inc/cpcff_admin_int_message_list.inc.php:358
 msgid "Change Payment Status"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:360
+#: inc/cpcff_admin_int_message_list.inc.php:359
 msgid "Edit (Raw)"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:361
-msgid "Send Mails"
+#: inc/cpcff_admin_int_message_list.inc.php:360
+msgid "Resend Mails"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:370
+#: inc/cpcff_admin_int_message_list.inc.php:369
 msgid "Show/hide details"
 msgstr ""
 
@@ -2444,7 +2444,7 @@ msgid "Print"
 msgstr ""
 
 #: inc/cpcff_admin_int_message_list.inc.php:424
-#: inc/cpcff_admin_int_message_list.inc.php:553
+#: inc/cpcff_admin_int_message_list.inc.php:772
 msgid "Delete all entries from all forms"
 msgstr ""
 
@@ -2452,7 +2452,21 @@ msgstr ""
 msgid "Caution: \"Delete all\" erases all submissions in the database."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:433
+#: inc/cpcff_admin_int_message_list.inc.php:426
+msgid "Draft reply"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:429
+msgid "Reply draft"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:431
+#: inc/cpcff_mcp_server.inc.php:235
+#: widgets/widget.cff-form/cff-form.widget.php:100
+msgid "Close"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:443
 msgid ""
 "The commercial version of the \"Calculated Fields Form\" plugin allows you "
 "to add a summary of the information collected by the form on the \"Thank You "
@@ -2460,73 +2474,116 @@ msgid ""
 "by using AI agents, and much more."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:437
+#: inc/cpcff_admin_int_message_list.inc.php:447
 msgid "Pay only ONCE, use it FOREVER"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:440
+#: inc/cpcff_admin_int_message_list.inc.php:450
 msgid "No additional charges, "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:440
+#: inc/cpcff_admin_int_message_list.inc.php:450
 msgid "lifetime updates"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:440
+#: inc/cpcff_admin_int_message_list.inc.php:450
 msgid "one copy for all your websites"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:440
+#: inc/cpcff_admin_int_message_list.inc.php:450
 msgid "Get it now"
 msgstr ""
 
+#: inc/cpcff_admin_int_message_list.inc.php:502
+msgid "Preparing the browser's local AI model…"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:503
+msgid "Downloading the browser's local AI model…"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:504
+msgid "Starting the browser's local AI model…"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:505
+msgid ""
+"The browser’s local AI model stopped responding. You can still open your "
+"email app."
+msgstr ""
+
 #: inc/cpcff_admin_int_message_list.inc.php:506
-msgid "Delete entry"
+msgid "Writing a reply…"
 msgstr ""
 
 #: inc/cpcff_admin_int_message_list.inc.php:507
+msgid "Review the draft before opening your email app."
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:508
+msgid ""
+"The browser could not generate a draft. You can still open your email app."
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:509
+msgid "Open email"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:510
+msgid "Open email without draft"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:511
+msgid "Re: Your form submission"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:725
+msgid "Delete entry"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:726
 msgid "Yes, delete it"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:509
+#: inc/cpcff_admin_int_message_list.inc.php:728
 msgid "You are about to delete the item with id: "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:509
+#: inc/cpcff_admin_int_message_list.inc.php:728
 msgid "in the form: "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:509
+#: inc/cpcff_admin_int_message_list.inc.php:728
 msgid "Are you sure that you want to delete this item?"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:530
+#: inc/cpcff_admin_int_message_list.inc.php:749
 msgid "Delete entries"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:533
+#: inc/cpcff_admin_int_message_list.inc.php:752
 msgid "You are about to delete the checked item(s) with id(s): "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:533
+#: inc/cpcff_admin_int_message_list.inc.php:752
 msgid "Are you sure that you want to delete the item(s)?"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:546
+#: inc/cpcff_admin_int_message_list.inc.php:765
 msgid "Please select at least one item to delete."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:556
+#: inc/cpcff_admin_int_message_list.inc.php:775
 msgid ""
 "Are you sure that you want to delete all items from all the forms? Please "
 "note that you will not be able to recover them."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:556
+#: inc/cpcff_admin_int_message_list.inc.php:775
 msgid "Enter the <b>\"delete\"</b> word to confirm:"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:561
+#: inc/cpcff_admin_int_message_list.inc.php:780
 msgid "Please enter the \"delete\" word to confirm."
 msgstr ""
 
@@ -2714,33 +2771,33 @@ msgstr ""
 msgid "Upgrade your plugin copy"
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:17
+#: inc/cpcff_agent_form_abilities.inc.php:19
 msgid "You do not have permission to generate CFF forms via the agent API."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:48
+#: inc/cpcff_agent_form_abilities.inc.php:51
 #, php-format
 msgid "field_types must be a list of 1 to %d field identifiers."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:68
+#: inc/cpcff_agent_form_abilities.inc.php:71
 #, php-format
 msgid "%s must be a supported CFF field type. Identifiers are case-sensitive."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:167
+#: inc/cpcff_agent_form_abilities.inc.php:170
 msgid "The CFF form schema is unavailable."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:187
+#: inc/cpcff_agent_form_abilities.inc.php:190
 msgid "You do not have permission to issue CFF form preview URLs."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:198
+#: inc/cpcff_agent_form_abilities.inc.php:201
 msgid "A non-empty form structure string is required."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:211
+#: inc/cpcff_agent_form_abilities.inc.php:214
 #, php-format
 msgid ""
 "The string received in \"structure\" is not valid JSON. Resend the exact "
@@ -2748,43 +2805,43 @@ msgid ""
 "JSON array. The JSON parser reported %s."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:219
+#: inc/cpcff_agent_form_abilities.inc.php:222
 msgid "Expected a JSON array of exactly two elements: fields and settings."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:225
+#: inc/cpcff_agent_form_abilities.inc.php:228
 msgid "Expected a non-empty JSON array of field objects."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:230
+#: inc/cpcff_agent_form_abilities.inc.php:233
 msgid "Expected a non-empty JSON object for this field."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:235
+#: inc/cpcff_agent_form_abilities.inc.php:238
 msgid "Expected a JSON array containing exactly one settings object."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:239
+#: inc/cpcff_agent_form_abilities.inc.php:242
 msgid "Expected a non-empty JSON object for the form settings."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:251
+#: inc/cpcff_agent_form_abilities.inc.php:254
 msgid "Expected \"fieldname\" followed by a positive integer."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:257
+#: inc/cpcff_agent_form_abilities.inc.php:260
 msgid ""
 "Expected a field type supported by this edition of Calculated Fields Form. "
 "Identifiers are case-sensitive."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:289
+#: inc/cpcff_agent_form_abilities.inc.php:298
 msgid "Could not store the form preview."
 msgstr ""
 
-#: inc/cpcff_agent_form_abilities.inc.php:310
-#: inc/cpcff_agent_form_abilities.inc.php:318
-#: inc/cpcff_agent_form_abilities.inc.php:322
+#: inc/cpcff_agent_form_abilities.inc.php:319
+#: inc/cpcff_agent_form_abilities.inc.php:327
+#: inc/cpcff_agent_form_abilities.inc.php:331
 msgid "Expected a JSON object."
 msgstr ""
 
@@ -2792,63 +2849,82 @@ msgstr ""
 msgid "You do not have permission to use this feature."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:97
-#: inc/cpcff_agent_form_preview.inc.php:224
-#: inc/cpcff_agent_form_preview.inc.php:256
-#: inc/cpcff_agent_form_preview.inc.php:283
+#: inc/cpcff_agent_form_preview.inc.php:115
+#: inc/cpcff_agent_form_preview.inc.php:242
+#: inc/cpcff_agent_form_preview.inc.php:274
+#: inc/cpcff_agent_form_preview.inc.php:301
 msgid "Invalid form structure."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:107
-#: inc/cpcff_agent_form_preview.inc.php:161
+#: inc/cpcff_agent_form_preview.inc.php:125
+#: inc/cpcff_agent_form_preview.inc.php:179
 msgid "CFF Form Preview"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:151
+#: inc/cpcff_agent_form_preview.inc.php:169
 msgid "Preview from external agent"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:154
+#: inc/cpcff_agent_form_preview.inc.php:172
 msgid "Cancel"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:155
+#: inc/cpcff_agent_form_preview.inc.php:173
 msgid "Use this form"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:195
+#: inc/cpcff_agent_form_preview.inc.php:213
 msgid "Method not allowed."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:204
+#: inc/cpcff_agent_form_preview.inc.php:222
 msgid "Preview not found or expired."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:239
-#: inc/cpcff_agent_form_preview.inc.php:270
+#: inc/cpcff_agent_form_preview.inc.php:257
+#: inc/cpcff_agent_form_preview.inc.php:288
 msgid "Missing token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:246
+#: inc/cpcff_agent_form_preview.inc.php:264
 msgid "Invalid token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:251
-#: inc/cpcff_agent_form_preview.inc.php:277
+#: inc/cpcff_agent_form_preview.inc.php:269
+#: inc/cpcff_agent_form_preview.inc.php:295
 msgid "Preview not found or expired. Ask your agent to issue a fresh one."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:286
+#: inc/cpcff_agent_form_preview.inc.php:304
 msgid "Untitled form"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:298
-#: inc/cpcff_agent_form_preview.inc.php:308
+#: inc/cpcff_agent_form_preview.inc.php:316
+#: inc/cpcff_agent_form_preview.inc.php:326
 msgid "Failed to create the form."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:335
+#: inc/cpcff_agent_form_preview.inc.php:353
 msgid "CFF - Agent Preview"
+msgstr ""
+
+#: inc/cpcff_agent_form_texts.inc.php:85
+msgid "Expected an object of text overrides."
+msgstr ""
+
+#: inc/cpcff_agent_form_texts.inc.php:90
+msgid ""
+"This text key is unavailable in this group. Use a key from the tool schema."
+msgstr ""
+
+#: inc/cpcff_agent_form_texts.inc.php:96
+#, php-format
+msgid "Expected valid plain text of at most %d characters."
+msgstr ""
+
+#: inc/cpcff_agent_form_texts.inc.php:100
+#, php-format
+msgid "The sanitized text exceeds %d characters."
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:59
@@ -3051,51 +3127,51 @@ msgstr ""
 msgid "DeepSeek V4 Pro"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:373
+#: inc/cpcff_ai_requests.inc.php:378
 msgid "WordPress AI Connector"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:502
+#: inc/cpcff_ai_requests.inc.php:507
 msgid "Unknown provider"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:528
+#: inc/cpcff_ai_requests.inc.php:533 inc/cpcff_ai_requests.inc.php:536
 msgid "WordPress AI inference is not available"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:613
+#: inc/cpcff_ai_requests.inc.php:620
 msgid "Invalid OpenAI response"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:640
+#: inc/cpcff_ai_requests.inc.php:647
 msgid "OpenAI refused the request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:657
+#: inc/cpcff_ai_requests.inc.php:664
 msgid "OpenAI response was not completed: "
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:699
+#: inc/cpcff_ai_requests.inc.php:706
 msgid "Failed OpenAI request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:771
+#: inc/cpcff_ai_requests.inc.php:778
 msgid "Failed Gemini request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:836
+#: inc/cpcff_ai_requests.inc.php:843
 msgid "Failed MiniMax request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:915
+#: inc/cpcff_ai_requests.inc.php:922
 msgid "Failed Claude request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:980
+#: inc/cpcff_ai_requests.inc.php:987
 msgid "Failed Kimi request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:1045
+#: inc/cpcff_ai_requests.inc.php:1052
 msgid "Failed DeepSeek request"
 msgstr ""
 
@@ -3378,57 +3454,58 @@ msgstr ""
 msgid "Optional list of exact, case-sensitive CFF field type identifiers."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:506
+#: inc/cpcff_connector_api.inc.php:507
 msgid "Issue CFF form preview URL"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:508
+#: inc/cpcff_connector_api.inc.php:509
 msgid ""
-"Checks the draft format before storing it and returns one preview_url. Open "
-"it without signing in to inspect the draft, or open it in a signed-in "
-"WordPress browser with form editing permissions to review and save it. The "
-"same link can be opened repeatedly for 30 minutes from creation, or until "
-"the draft is saved."
+"Checks the draft format before storing it and returns one preview_url. Pass "
+"optional control_texts and error_texts to customize form labels and "
+"messages. Open it without signing in to inspect the draft, or open it in a "
+"signed-in WordPress browser with form editing permissions to review and save "
+"it. The same link can be opened repeatedly for 30 minutes from creation, or "
+"until the draft is saved."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:521
+#: inc/cpcff_connector_api.inc.php:523
 msgid ""
 "JSON-encoded [fields_array, settings_array] structure produced by the agent."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:525
+#: inc/cpcff_connector_api.inc.php:527
 msgid "Display name the admin will see on the preview page."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:537
+#: inc/cpcff_connector_api.inc.php:539
 msgid "Shared draft preview URL for the agent and the user."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:541
+#: inc/cpcff_connector_api.inc.php:543
 msgid "Seconds until the preview URL expires."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:581
+#: inc/cpcff_connector_api.inc.php:583
 msgid "You do not have permission to access Calculated Fields Form entries."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:726
+#: inc/cpcff_connector_api.inc.php:728
 msgid "The \"limit\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:733
+#: inc/cpcff_connector_api.inc.php:735
 msgid "The \"offset\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:744
+#: inc/cpcff_connector_api.inc.php:746
 msgid "The \"limit\" parameter must be an integer between 1 and 100."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:751
+#: inc/cpcff_connector_api.inc.php:753
 msgid "The \"offset\" parameter must be a non-negative integer."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:784
+#: inc/cpcff_connector_api.inc.php:786
 msgid "A database error occurred while retrieving form entries."
 msgstr ""
 
@@ -3488,7 +3565,7 @@ msgid ""
 "email functionality."
 msgstr ""
 
-#: inc/cpcff_form.inc.php:602
+#: inc/cpcff_form.inc.php:608
 msgid ""
 "Settings were not saved. The server-side equation is invalid or exceeds its "
 "limits. Use only supported numeric expressions and form fields, or leave it "
@@ -3713,11 +3790,6 @@ msgstr ""
 
 #: inc/cpcff_mcp_server.inc.php:232
 msgid "Analyzing form submissions"
-msgstr ""
-
-#: inc/cpcff_mcp_server.inc.php:235
-#: widgets/widget.cff-form/cff-form.widget.php:100
-msgid "Close"
 msgstr ""
 
 #: inc/cpcff_mcp_server.inc.php:239

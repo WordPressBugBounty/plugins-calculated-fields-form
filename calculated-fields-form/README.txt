@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.0.8
+Stable tag: 5.6.0.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,12 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.0.9 =
+
+* Improves the layout of the Entries screen.
+* Turns email addresses in form submissions into clickable email links. In browsers with the Prompt API enabled, such as Chrome, users can draft replies using the browser’s local AI model.
+* Keeps the selected subsection open in Settings, Payments, and Add-ons after saving the form settings.
+
 = 5.6.0.8 =
 
 * MCP: Enhaces the form generation process allowing the agents to enter the errors and general texts.
@@ -496,9 +502,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Resolved a conflict caused by duplicate or colliding tag IDs during the automated ARIA attribute injection process.
 * Introduced new methods to the Maps widget for extended programmatic control and customization.
 * Enabled one-click clearing of the controls search box via its clear icon.
-
-= 5.6.0.4 =
-
-* Improves how Date/Timeslots controls build and render their time slots, creating them with DOM APIs instead of HTML strings, and only accepting valid time ranges when slots are set from a calculated field. This process enhaces the plugin security. Special thanks to UKO - Korea univ and Wordfence team.
-* Updated the Maps widget to support accessing the user's GPS coordinates.
-* Enabled dependencies to modify the behavior of data-cff-field attributes.
