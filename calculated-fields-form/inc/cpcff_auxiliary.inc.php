@@ -1381,7 +1381,9 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
 
         public static function is_eval_blocked()
         {
-            $cache_key = 'cpcff_csp_check';
+            // The version is part of the key, so that updating the plugin
+            // invalidates a decision taken with a previous version.
+            $cache_key = 'cpcff_csp_check_' . CP_CALCULATEDFIELDSF_VERSION;
             $cached = get_transient($cache_key);
             if (false !== $cached) {
                 return (bool) $cached;
@@ -1396,13 +1398,43 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
                 $csp = !empty($headers['content-security-policy']) ? $headers['content-security-policy'] : '';
 
             }
-            $result = !empty($csp) && (
-                (stripos($csp, 'script-src') !== false || stripos($csp, 'default-src') !== false) &&
-                stripos($csp, 'unsafe-eval') === false
-            );
+            $result = self::is_eval_blocked_by_csp($csp);
             set_transient($cache_key, $result ? 1 : 0, DAY_IN_SECONDS);
             return $result;
         } // End is_eval_blocked
+
+        /**
+         * Determines whether the Content-Security-Policy header(s) of the site block eval().
+         *
+         * The header value is a string when the server sends one Content-Security-Policy
+         * header, and an array of strings when it sends several of them. Each policy is
+         * checked separately, because the browser enforces every policy it receives: it is
+         * enough that one of them blocks eval() for eval() to be blocked.
+         *
+         * @param string|array $csp Content-Security-Policy header value(s).
+         * @return bool
+         */
+        private static function is_eval_blocked_by_csp($csp)
+        {
+            if (empty($csp)) {
+                return false;
+            }
+            if (!is_array($csp)) {
+                $csp = array($csp);
+            }
+            foreach ($csp as $policy) {
+                if (!is_string($policy)) {
+                    continue;
+                }
+                if (
+                    (stripos($policy, 'script-src') !== false || stripos($policy, 'default-src') !== false) &&
+                    stripos($policy, 'unsafe-eval') === false
+                ) {
+                    return true;
+                }
+            }
+            return false;
+        } // End is_eval_blocked_by_csp
 
 		/*********************************** PRIVATE METHODS  ********************************************/
 

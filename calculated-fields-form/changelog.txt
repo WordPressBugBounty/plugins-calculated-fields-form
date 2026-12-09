@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 5.6.1.0 =
+
+* Fixes an issue that prevented the forms from being displayed when the site sends more than one Content-Security-Policy header.
+
 = 5.6.0.9 =
 
 * Improves the layout of the Entries screen.
@@ -781,50 +785,3 @@ Since most users do not have devices with sufficient resources to run local infe
 * Refines container fields, such as Div, Fieldset, and Popup, to provide enhanced information about the fields distribution into columns.
 * Adjusts iframe attributes for forms loaded within iframes, aiming to enhance the overall accessibility score.
 * Initiates new JavaScript events to extend functionality and interactivity.
-
-= 5.3.99 =
-
-* Allows you to use url.param_name and var.variable_name as predefined field values to fill in fields with URL parameters and global JavaScript variables, respectively.
-
-= 5.3.98 =
-
-* Improves Date/Time and Date/Time slot controls.
-* Adds a new feature to the WooCommerce add-on that adds form-collected information to WooCommerce webhooks data (developer and platinum plugin distributions).
-
-= 5.3.97 =
-
-* Adds a new set of form templates.
-* Improves AI form generation.
-* Fixes a minor issue with displaying field labels in the request cost attribute.
-* Supports the Revolut payment gateway (Platinum plugin distribution).
-
-= 5.3.96 =
-
-* Modifies the form builder to improve access to the basic and advanced settings of the fields.
-* It modifies the advanced settings in the container fields (div, fieldset, and popup) to provide more control over field designs.
-* It includes additional attributes in the script tags to ensure that the 'Complianz | GDPR/CCPA Cookie Consent' plugin does not block them.
-
-= 5.3.95 =
-
-* Improves the AI form generation module.
-
-= 5.3.94 =
-
-* It displays confirmation dialogs during the field deletion process to prevent deleting fields by mistake. This is useful when the field is used by other fields, such as in calculated field equations or data source fields for filtering. It is also useful when deleting a container field (fieldset, div, or popup) that contains other fields.
-
-= 5.3.93 =
-
-* Implements a new modification to the minimum and maximum supported hours in the date/time control that allows you to enter a minimum hour greater than the maximum hour in order to deactivate intermediate hour intervals. For example, entering 20 as the minimum hour and 7 as the maximum hour will allow you to select hour intervals between 20 and 23 hours and between 0 and 7 hours but not between 7 and 20 hours.
-
-= 5.3.92 =
-
-* Modifies the date and time controls to ensure the minimum and maximum hours are correct.
-* Allows visual customization of the error and thanks message pop-ups through the Form Design/Advanced Design tab.
-* Modifies the Users Permissions add-on to ensure coherence between different levels of accessibility control (Developer and Platinum plugin distributions).
-
-= 5.3.91 =
-= 5.3.90 =
-
-* Adds a new attribute to the phone controls to configure the symbol that separates phone components.
-* Resolves an issue with switch radio buttons and checkboxes in form template 08 (dark template).
-* Resolves a warning in the iCal add-on (Platinum plugin distribution).
