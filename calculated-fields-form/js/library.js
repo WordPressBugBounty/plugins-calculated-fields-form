@@ -66,7 +66,6 @@ jQuery(function () {
         txt_back_form_generator_btn  = cpcff_forms_library_config['texts']['back_form_generator_btn'] ?? 'Back to Form Generator',
         txt_close_modify_btn        = cpcff_forms_library_config['texts']['close_modify_btn'] ?? '- Hide Description',
 		txt_create_form_btn 		= cpcff_forms_library_config['texts']['create_form_btn'],
-		txt_back_btn 				= cpcff_forms_library_config['texts']['back_btn'],
 		txt_forward_btn 			= cpcff_forms_library_config['texts']['forward_btn'] ?? 'Go to form',
 		txt_close_btn 				= cpcff_forms_library_config['texts']['close_btn'] ?? 'close',
 
@@ -75,19 +74,23 @@ jQuery(function () {
 	// Variables
 		$ = jQuery,
 		categories 	= {},
+		catalogCategory = null,
 		form_name_library_field,
+
+    close_button = function (actionClass) {
+        return `<button type="button" class="button-secondary cff-form-library-close-button ${actionClass}" aria-label="${txt_close_btn}"></button>`;
+    },
 
     /* Templates */
 		ai_generator_tpl = `
 			<div class="cff-ai-form-generator" style="display:none;">
 				<div class="cff-ai-form-description-container">
-					<div class="cff-form-library-close-back cff-form-library-ai-close" onclick="cff_templatesInCategory();"></div>
                     <div class="cff-ai-api-key-container">
                         <select id="cff-ai-model-provider" name="cff-ai-model-provider">
                         ${ai_providers}
                         </select>
 						<input type="password" id="cff-ai-api-key" name="cff-ai-api-key" placeholder="${txt_api_key_placeholder}" value="${ai_api_key}" />
-						<button id="cff-ai-save-btn" class="button-primary" title="">${txt_save_api_key_btn}</button>
+						<button id="cff-ai-save-btn" class="button-secondary" title="">${txt_save_api_key_btn}</button>
 						<button id="cff-ai-clear-btn" class="button-secondary">${txt_clear_api_key_btn}</button>
 					</div>
 					<i class="cff-ai-description">${txt_api_key_instruct}</i>
@@ -98,34 +101,44 @@ jQuery(function () {
 						<input type="button" class="button-secondary cff-form-library-forward" value="${txt_forward_btn}" style="display:none;" />
 					</div>
 				</div>
-				<div class="cff-ai-form-preview-container">
-					<div class="cff-form-library-close-back cff-form-library-back" data-label="&lt; ${txt_back_btn}"></div>
-					<div class="cff-ai-form-preview">
-						<iframe></iframe>
+				<div class="cff-ai-form-preview-container" hidden>
+					<div class="cff-ai-form-preview-toolbar">
+						<button type="button" class="button-secondary cff-back-form-generator">${txt_back_form_generator_btn}</button>
+						<div class="cff-ai-form-preview-actions">
+							<button type="button" class="button-secondary cff-modify-form" aria-controls="cff-ai-modifications-panel" aria-expanded="false">
+								<span class="cff-ai-show-modifications">${txt_open_modify_btn}</span>
+								<span class="cff-ai-hide-modifications">${txt_close_modify_btn}</span>
+							</button>
+							<input type="button" class="button-primary cff-select-form" value="${txt_use_it_btn}" onclick="cff_getTemplate('ai-generator');" />
+						</div>
 					</div>
-                    <div>
-					    <input type="button" class="button-primary cff-select-form" value="${txt_use_it_btn}"  onclick="cff_getTemplate('ai-generator');" />
-                        <button type="button" class="button-secondary cff-modify-form">${txt_open_modify_btn}</button>
-                        <button type="button" class="button-secondary cff-back-form-generator">${txt_back_form_generator_btn}</button>
-                    </div>
-                    <div class="cff-ai-form-modifications-description-container">
-                        <textarea id="cff-ai-form-modifications-description" rows="4" placeholder="${form_modifications_placeholder}"></textarea>
-                        <div>
-                            <input type="button" class="button-primary cff-ai-generate2" value="${txt_apply_modifications_btn}" />
-                        </div>
-                    </div>
+					<div class="cff-ai-form-preview-body">
+						<div class="cff-ai-form-preview">
+							<iframe title="${txt_preview_btn}"></iframe>
+						</div>
+						<div id="cff-ai-modifications-panel" class="cff-ai-form-modifications-description-container" role="region" aria-labelledby="cff-ai-modifications-title" tabindex="-1" hidden>
+							<div class="cff-ai-modifications-header">
+								<label id="cff-ai-modifications-title" for="cff-ai-form-modifications-description">${txt_open_modify_btn.replace(/^\+\s*/, '')}</label>
+								${close_button('cff-ai-close-modifications')}
+							</div>
+							<textarea id="cff-ai-form-modifications-description" rows="4" placeholder="${form_modifications_placeholder}"></textarea>
+							<div>
+								<input type="button" class="button-primary cff-ai-generate2" value="${txt_apply_modifications_btn}" />
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		`,
 
 		dialog_tpl = `
 			<div class="cff-form-library-cover">
-				<div class="cff-form-library-container">
+				<div class="cff-form-library-container" role="dialog" aria-labelledby="cff-form-library-title">
+					<div class="cff-form-library-header">
+						<h2 id="cff-form-library-title"></h2>
+						${close_button('cff-form-library-close')}
+					</div>
 					<div class="cff-form-library-column-left">
-						<div class="cff-form-library-search-box">
-							<div class="cff-form-library-close-back cff-form-library-close" title="${txt_close_btn}"></div>
-							<input type="search" placeholder="${txt_search_placeholder}" oninput="cff_filteringFormsByText(this)" autocomplete="new-password">
-						</div>
 						<div class="cff-form-library-ai-forms">
 							<ul>
 								<li><a href="javascript:void(0);" onclick="cff_displayAIGenerator(this);">${txt_ai_form_generator_menu}</a></li>
@@ -145,13 +158,23 @@ jQuery(function () {
 					<div class="cff-form-library-column-right">
 						<div class="cff-form-library-blank-form-container" style="display:flex;">
 							<div class="cff-form-library-blank-form">
+								<label for="cp_itemname_library">${txt_form_name_placeholder.replace(/[.…]+\s*$/, '')}</label>
 								<input type="text" placeholder="${txt_form_name_placeholder}" id="cp_itemname_library" autocomplete="new-password">
-								<input type="button" value="${txt_create_form_btn}" class="button-primary" onclick="cff_getTemplate(0);">
+								<input type="button" value="${txt_create_form_btn}" class="button-secondary" onclick="cff_getTemplate(0);">
 							</div>
-							<div class="cff-form-library-close-back cff-form-library-close" title="${txt_close_btn}"></div>
 						</div>
-						<div class="cff-form-library-main">
-							<div class="cff-form-library-no-form">${txt_no_form_label}</div>
+						<div class="cff-form-library-catalog">
+							<div class="cff-form-library-catalog-toolbar">
+								<h3 id="cff-form-library-catalog-title">${txt_all_categories_menu}</h3>
+								<div class="cff-form-library-search-box">
+									<label class="screen-reader-text" id="cff-form-library-search-label" for="cff-form-library-search">${txt_search_placeholder.replace(/[.…]+\s*$/, '')}</label>
+									<input type="search" id="cff-form-library-search" aria-labelledby="cff-form-library-search-label cff-form-library-catalog-title" placeholder="${txt_search_placeholder}" oninput="cff_filteringFormsByText()" autocomplete="off">
+									<button type="button" class="button-secondary cff-form-library-close-button cff-form-library-clear-search" aria-controls="cff-form-library-search" aria-describedby="cff-form-library-search-label" hidden></button>
+								</div>
+							</div>
+							<div class="cff-form-library-main">
+								<div class="cff-form-library-no-form" role="status">${txt_no_form_label}</div>
+							</div>
 						</div>
 						${ai_generator_tpl}
 					</div>
@@ -168,7 +191,7 @@ jQuery(function () {
 				<div class="cff-form-library-form-bottom">
 					<div class="cff-form-library-form-category"></div>
 					<div>
-						<input type="button" class="button-primary cff-select-form" value="${txt_use_it_btn}" />
+						<input type="button" class="button-secondary cff-select-form" value="${txt_use_it_btn}" />
 						<input type="button" class="button-secondary cff-preview-form" value="${txt_preview_btn}" />
 					</div>
 				</div>
@@ -180,7 +203,7 @@ jQuery(function () {
 			<div class="cff-template-preview-container" style="display:none;">
 				<div class="cff-template-preview-header">
 					<span class="cff-template-preview-title"></span>
-					<div class="cff-form-library-close-back cff-template-preview-close" onclick="cff_closePreview()" title="${txt_close_btn}"></div>
+					${close_button('cff-template-preview-close')}
 				</div>
 				<div class="cff-template-preview-content"></div>
 				<div class="cff-template-preview-footer">
@@ -188,12 +211,6 @@ jQuery(function () {
 				</div>
 			</div>
 		`;
-
-    $.expr.pseudos.contains = $.expr.createPseudo(function (arg) {
-        return function (elem) {
-            return $(elem).text().toUpperCase().indexOf(arg.toUpperCase()) >= 0;
-        };
-    });
 
     function getProviderSelected() {
         return String($('#cff-ai-model-provider option:selected').data('provider')).trim();
@@ -210,11 +227,11 @@ jQuery(function () {
 
 	function openDialog(explicit) {
         $('body').css('overflow', 'hidden');
-        var version 	= 'free',
+        var version = 'free',
 			version_n 	= {'free': 1, 'pro': 2, 'dev': 3, 'plat': 4},
 			form_name_field = $('[id="cp_itemname"]'),
-			form_tag 	= form_name_field.closest('form')[0],
-			data 		= [];
+			form_tag = form_name_field.closest('form')[0],
+			data = [];
 
 		form_name_field.val(form_name_field.val().replace(/^\s*/, '').replace(/\s*$/, ''));
 
@@ -222,6 +239,9 @@ jQuery(function () {
 
         if (!$('.cff-form-library-container').length) {
             $('body').append(dialog_tpl);
+            $('#cff-form-library-title').text($('#metabox_new_form_area > h3').text().trim() || 'New Form');
+            const resetLabel = $('#cff-reset-forms-filter').val() || 'Clear search';
+            $('.cff-form-library-clear-search').attr({'aria-label': resetLabel, title: resetLabel});
             updateAIProviderURL(getProviderSelected());
 
             if (typeof cpcff_forms_library_config != 'undefined' && 'version' in cpcff_forms_library_config) {
@@ -232,6 +252,8 @@ jQuery(function () {
 				for(var j in cff_forms_templates ) {
 					data = cff_forms_templates[j];
 					for (var i in data) {
+						// The dialog already creates a blank form through Create From Scratch.
+						if (Number(data[i]['id']) === 35) continue;
 
 						let templates_categories = data[i]['category'].split('|');
 						for ( let j in templates_categories ) {
@@ -260,8 +282,14 @@ jQuery(function () {
 						tmp.attr('data-category', data[i]['category']);
                         tmp.attr('data-template-id', data[i]['id']);
                         tmp.attr('data-template-title', data[i]['title']);
-						if ( 'thumb' in data[i] ) {
-							tmp.find('.cff-form-library-form-title').before('<div class="cff-form-library-form-thumb"><img src="https://cdn.jsdelivr.net/gh/cffdwboostercom/formtemplates@main/'+data[i]['thumb']+'"></div>');
+						if (data[i]['thumb']) {
+							const thumb = $('<div class="cff-form-library-form-thumb"></div>');
+							$('<img>', {
+								src: 'https://cdn.jsdelivr.net/gh/cffdwboostercom/formtemplates@main/' + data[i]['thumb'],
+								alt: '',
+								loading: 'lazy'
+							}).appendTo(thumb);
+							tmp.find('.cff-form-library-form-title').before(thumb);
 						}
 						tmp.find('.cff-form-library-form-title').text(data[i]['title']);
 						tmp.find('.cff-form-library-form-description').text(data[i]['description']);
@@ -320,8 +348,6 @@ jQuery(function () {
 		});
 
         // Initialize
-        showNoFormMessage();
-        $('.cff-form-library-search-box input').val('');
         $('.cff-form-library-categories ul>li:first-child a').trigger('click');
         $('.cff-form-library-cover').show();
 
@@ -336,14 +362,6 @@ jQuery(function () {
 		});
     };
 
-    function showNoFormMessage() {
-        $('.cff-form-library-no-form').show();
-    };
-
-    function hideNoFormMessage() {
-        $('.cff-form-library-no-form').hide();
-    };
-
     function displayTemplates(me, category) {
         // Close preview if open, then continue
         var $preview = $('.cff-template-preview-container');
@@ -354,19 +372,13 @@ jQuery(function () {
             return;
         }
         $('.cff-ai-form-generator').hide();
-		$('.cff-form-library-main').show();
-        hideNoFormMessage();
-        $('.cff-form-library-search-box input').val('');
-        $('.cff-form-library-active-category').removeClass('cff-form-library-active-category');
-		if (typeof me != 'undefined') $(me).addClass('cff-form-library-active-category');
-
-        if (typeof category == 'undefined') {
-            $('.cff-form-library-form').show();
-            $('.cff-form-library-form[data-category="-1"]').hide();
-        } else {
-            $('.cff-form-library-form').hide();
-            $('.cff-form-library-form[data-category*="' + category + '"]').show();
-        }
+        $('.cff-form-library-catalog').show();
+        catalogCategory = category == null ? null : String(category);
+        $('#cff-form-library-catalog-title').text($(me).text().trim() || txt_all_categories_menu);
+        $('#cff-form-library-search').val('');
+        $('.cff-form-library-active-category').removeClass('cff-form-library-active-category').removeAttr('aria-current');
+        $(me).addClass('cff-form-library-active-category').attr('aria-current', 'true');
+        formsByText();
     };
 
 	function displayAIGenerator(me) {
@@ -378,32 +390,29 @@ jQuery(function () {
 			});
 			return;
 		}
-		$('.cff-form-library-search-box input').val('');
-        $('.cff-form-library-active-category').removeClass('cff-form-library-active-category');
-		$(me).addClass('cff-form-library-active-category');
-		$('.cff-form-library-main').hide();
+        $('.cff-form-library-active-category').removeClass('cff-form-library-active-category').removeAttr('aria-current');
+		$(me).addClass('cff-form-library-active-category').attr('aria-current', 'true');
+		$('.cff-form-library-catalog').hide();
 		$('.cff-ai-form-generator').show();
         $('#cff-ai-model-provider').trigger('change');
 	};
 
-    function formsByText(me) {
-		$('.cff-ai-form-generator').hide();
-		$('.cff-form-library-main').show();
-        var v = String(me.value).trim();
+    function formsByText() {
+        const searchValue = $('#cff-form-library-search').val();
+        const query = searchValue.trim().toLocaleLowerCase();
+        $('.cff-form-library-clear-search').prop('hidden', searchValue === '');
+        let matches = 0;
 
-        $('.cff-form-library-active-category').removeClass('cff-form-library-active-category');
-
-        $('.cff-form-library-form').hide();
-
-        $('.cff-form-library-form:contains("' + v + '")').each(function () {
-            $(this).show();
+        $('.cff-form-library-form').each(function () {
+            const formCategories = this.dataset.category.split('|');
+            const inCategory = catalogCategory === null ? this.dataset.category !== '-1' : formCategories.includes(catalogCategory);
+            const visible = inCategory && this.textContent.toLocaleLowerCase().includes(query);
+            this.hidden = !visible;
+            $(this).find('.cff-form-library-form-category').prop('hidden', catalogCategory !== null && catalogCategory !== '-1');
+            if (visible) matches++;
         });
 
-        if ($('.cff-form-library-form:visible').length) {
-            hideNoFormMessage();
-        } else {
-            showNoFormMessage();
-        }
+        $('.cff-form-library-no-form').toggle(matches === 0);
     };
 
     function getTemplate(id, is_website_form) {
@@ -458,7 +467,7 @@ jQuery(function () {
         _cff_current_template_title = formTitle;
 
         // Hide grid, show preview container
-        $main.hide();
+        $('.cff-form-library-catalog').hide();
         var $previewContainer = $('.cff-template-preview-container');
         if (!$previewContainer.length) {
             // Create preview container inside the library column-right
@@ -477,6 +486,7 @@ jQuery(function () {
         // Set iframe src - follows AI Generator pattern: admin.php?page=...&cff_template_preview=1
         var previewUrl = cpcff_forms_library_config['template_preview_url'] + '&cff_template_preview=1&' + paramName + '=' + encodeURIComponent(formId) + '&_=' + Date.now();
         var iframe = document.createElement('iframe');
+        iframe.title = formTitle;
         iframe.src = previewUrl;
         iframe.style.width = '100%';
         iframe.style.height = '100%';
@@ -494,7 +504,7 @@ jQuery(function () {
         }
 
         $previewContainer.hide();
-        $main.show();
+        $('.cff-form-library-catalog').show();
 
         // Restore scroll position
         $main.scrollTop(_cff_template_preview_scroll_top);
@@ -507,8 +517,15 @@ jQuery(function () {
         if (callback) callback();
     }
 
+	function cff_showFormPreview() {
+		$('.cff-ai-form-description-container').prop('hidden', true);
+		$('.cff-ai-form-preview-container').prop('hidden', false);
+	}
+
 	function cff_backFormGenerator() {
-		$('.cff-ai-form-preview-container').hide();
+		cff_hideModifySection();
+		$('.cff-ai-form-preview-container').prop('hidden', true);
+		$('.cff-ai-form-description-container').prop('hidden', false);
 		$('.cff-form-library-forward').show();
 	}
 
@@ -519,17 +536,20 @@ jQuery(function () {
     }
 
 	function cff_showModifySection() {
-		$('.cff-ai-form-modifications-description-container').addClass('cff-ai-form-modifications-description-container-active');
-		$('.cff-modify-form').text(txt_close_modify_btn);
-		let d = $('#cff-ai-form-modifications-description');
-		if ( String(d.val()).trim() == '' ) d.val($('#cff-ai-form-description').val());
+		const panel = $('#cff-ai-modifications-panel').prop('hidden', false);
+		$('.cff-modify-form').attr('aria-expanded', 'true');
+		const description = $('#cff-ai-form-modifications-description');
+		if ( !String(description.val()).trim() ) description.val($('#cff-ai-form-description').val());
+		panel[0].focus({preventScroll: true});
 	}
 
-	function cff_hideModifySection(clearDescriptionOnHide) {
-		$('.cff-ai-form-modifications-description-container').removeClass('cff-ai-form-modifications-description-container-active');
-		$('.cff-modify-form').text(txt_open_modify_btn);
-		clearDescriptionOnHide = clearDescriptionOnHide || false;
+	function cff_hideModifySection(clearDescriptionOnHide = false) {
+		const panel = $('#cff-ai-modifications-panel');
+		const restoreFocus = panel[0]?.contains(document.activeElement);
+		panel.prop('hidden', true);
+		const toggle = $('.cff-modify-form').attr('aria-expanded', 'false');
 		if (clearDescriptionOnHide) $('#cff-ai-form-modifications-description').val('');
+		if (restoreFocus) toggle[0].focus({preventScroll: true});
 	}
 
     $(document).on('change', '#cff-ai-model-provider', function(){
@@ -538,7 +558,11 @@ jQuery(function () {
         $('#cff-ai-model-provider').css('flex-grow', provider_selected == wordpress_ai ? '1' : 'initial');
         updateAIProviderURL(getProviderSelected());
     });
-	$(document).on('keyup', function(evt){ if ( evt.keyCode == 27 ) { cff_closeLibraryDialog(); } });
+	$(document).on('keyup', function(event){
+		if (event.key !== 'Escape') return;
+		if ($('#cff-ai-modifications-panel').is(':visible')) cff_hideModifySection();
+		else cff_closeLibraryDialog();
+	});
 	$(document).on('focus', '#cff-ai-api-key', function(){ this.type="text"; })
 			   .on('blur' , '#cff-ai-api-key', function(){ this.type="password"; });
 	$(document).on('click', '#cff-ai-save-btn', async function(){
@@ -589,15 +613,20 @@ jQuery(function () {
         $('#cff-ai-save-btn').trigger('click');
 	});
 	$(document).on('click', '.cff-form-library-close', closeDialog);
-	$(document).on('click', '.cff-form-library-back', cff_backFormGenerator);
+	$(document).on('click', '.cff-form-library-clear-search', function(){
+		const search = document.getElementById('cff-form-library-search');
+		search.value = '';
+		search.dispatchEvent(new Event('input', {bubbles: true}));
+		search.focus({preventScroll: true});
+	});
+	$(document).on('click', '.cff-template-preview-close', function(){ cff_closePreview(); });
 	$(document).on('click', '.cff-back-form-generator', cff_backFormGenerator);
-	$(document).on('click', '.cff-form-library-forward', function(){ $('.cff-ai-form-preview-container').css('display', 'flex'); });
+	$(document).on('click', '.cff-form-library-forward', cff_showFormPreview);
     $(document).on('click', '.cff-modify-form', function(){
-		let e = $(this);
-        e.toggleClass('cff-modify-form-active');
-		if ( e.hasClass('cff-modify-form-active') ) cff_showModifySection();
-		else cff_hideModifySection(true);
+        if (this.getAttribute('aria-expanded') === 'true') cff_hideModifySection();
+        else cff_showModifySection();
     });
+    $(document).on('click', '.cff-ai-close-modifications', function(){ cff_hideModifySection(); });
     $(document).on('click', '.cff-ai-generate2', function(){
         let e = $(this);
         $('.cff-ai-generate').trigger('click', {
@@ -646,7 +675,7 @@ jQuery(function () {
 				});
 			}, stage[0]);
 		});
-		$('.cff-form-library-back').prop('disabled', true);
+		$('.cff-back-form-generator').prop('disabled', true);
 		description_field.prop('disabled', true);
 		this.disabled = true;
         extra_params?.trigger_btn?.prop('disabled', true);
@@ -684,7 +713,7 @@ jQuery(function () {
 					// Display the form preview.
 					const cacheBuster = Date.now();
 					$('.cff-ai-form-preview>iframe').attr('src', cpcff_forms_library_config['ai_form_generator_url'] + '&cff_ai_form_preview=1&_=' + cacheBuster);
-					$('.cff-ai-form-preview-container').css('display','flex');
+					cff_showFormPreview();
 
 				}
 			} catch ( err ) {
@@ -694,7 +723,7 @@ jQuery(function () {
 
 		// Hide the loading animation.
 		$('.cff-processing-form').remove();
-        $('.cff-form-library-back').prop('disabled', false);
+        $('.cff-back-form-generator').prop('disabled', false);
 		description_field.prop('disabled', false);
 		this.disabled = false;
         extra_params?.trigger_btn?.prop('disabled', false);

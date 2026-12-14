@@ -1,389 +1,418 @@
-/* ===================================================================
-   FORM LIBRARY STYLES
-   =================================================================== */
-
-/* -------------------------------------------------------------------
-   1. OVERLAY & MAIN CONTAINER
-   ------------------------------------------------------------------- */
+/* Form library and generator. */
 .cff-form-library-cover {
-    z-index: 99999;
     position: fixed;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0,0,0,.7);
+    inset: 0;
+    z-index: 99999;
+    background: rgb(29 35 39 / 65%);
 }
 
 .cff-form-library-container {
-    background: #fff;
-    width: 90%;
-    height: 90%;
+    --cff-library-ink: #1d2327;
+    --cff-library-muted: #50575e;
+    --cff-library-line: #d3dae4;
+    --cff-library-surface: #f0f4fb;
+    --cff-library-subtle: #f7f9fc;
+    --cff-library-accent: var(--wp-admin-theme-color, #3858e9);
+    --cff-library-tint: color-mix(in srgb, var(--cff-library-accent) 9%, white);
+    --cff-library-ai-surface: #fff9e8;
+    --cff-library-ai-selected: #fff0c1;
+    --cff-library-ai-line: #e5c77b;
+    --cff-library-ai-ink: #643f0d;
+    --cff-library-panel-width: 810px;
+    --cff-library-panel-radius: 8px;
     position: absolute;
-    left: 50%;
     top: 50%;
+    left: 50%;
     transform: translate(-50%, -50%);
-    display: flex;
-}
-
-.cff-form-library-container button,
-.cff-form-library-container input[type="button"],
-.cff-form-library-container input[type="text"],
-.cff-form-library-container input[type="search"],
-.cff-form-library-container input[type="password"] {
-    height: 40px !important;
-    line-height: 40px !important;
-}
-
-/* .cff-form-library-container a {
-    outline: none !important;
-    box-shadow: none !important;
-} */
-
-/* -------------------------------------------------------------------
-   2. LEFT COLUMN
-   ------------------------------------------------------------------- */
-.cff-form-library-column-left {
-    display: flex;
-    flex-direction: column;
-    border-right: 1px solid #ddd;
-    position: relative;
-    flex-shrink: 0;
-}
-
-/* -------------------------------------------------------------------
-   3. SEARCH BOX
-   ------------------------------------------------------------------- */
-.cff-form-library-search-box {
-    border-bottom: 1px solid #ddd;
-    padding: 10px;
-    height: 60px;
+    display: grid;
+    grid-template-columns: clamp(196px, 22%, 236px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(94%, 1180px);
+    height: min(92%, 880px);
     box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--cff-library-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--cff-library-ink);
+    box-shadow: 0 16px 48px rgb(29 35 39 / 24%);
 }
 
-.cff-form-library-search-box input {
-    width: 100%;
-    margin-bottom: 5px;
-}
-
-/* -------------------------------------------------------------------
-   4. AI & WEBSITE FORMS SECTION
-   ------------------------------------------------------------------- */
-.cff-form-library-ai-forms,
-.cff-form-library-website-forms {
-    padding: 5px 10px;
-    border-bottom: 1px solid #ddd;
-}
-
-.cff-form-library-ai-forms {
-    background: #F9E774;
-    border-left: 5px solid #c52359 !important;
-    border-right: 1px solid #e1c300;
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms a {
-    color: #1a1a1a;
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    font-weight: 600;
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms a::before {
-    content: "";
-    background: url(../images/icons/ai.svg) no-repeat center bottom !important;
-    display: inline-block;
-    width: 17px;
-    height: 17px;
-    background-size: 17px !important;
-    filter: brightness(0) saturate(100%) invert(20%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(95%) contrast(88%);
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms a:hover::before,
-.cff-form-library-column-left .cff-form-library-ai-forms a:active::before {
-    filter: brightness(0) saturate(100%) invert(24%) sepia(89%) saturate(2837%) hue-rotate(327deg) brightness(91%) contrast(92%);
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms:has(.cff-form-library-active-category) {
-    background: #643F0D !important;
-    border-right: 0;
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms a.cff-form-library-active-category {
-    color: #fff !important;
-}
-
-.cff-form-library-column-left .cff-form-library-ai-forms a.cff-form-library-active-category::before {
-    filter: brightness(0) saturate(100%) invert(100%);
-}
-
-/* -------------------------------------------------------------------
-   5. CATEGORIES LIST
-   ------------------------------------------------------------------- */
-.cff-form-library-categories {
-    padding: 10px;
-    overflow: auto;
-    flex-grow: 1;
-}
-
-.cff-form-library-column-left ul > li:not(:first-child) {
-    margin-left: 20px;
-}
-
-.cff-form-library-column-left a {
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 18px;
-    color: #666;
-}
-
-.cff-form-library-column-left a:hover,
-.cff-form-library-column-left a:active,
-.cff-form-library-active-category {
-    color: #c52359 !important;
-}
-
-/* -------------------------------------------------------------------
-   6. RIGHT COLUMN
-   ------------------------------------------------------------------- */
-.cff-form-library-column-right {
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    flex-grow: 1;
-}
-
-/* -------------------------------------------------------------------
-   7. CLOSE & BACK BUTTONS
-   ------------------------------------------------------------------- */
-.cff-form-library-close-back {
-    float: right;
-    margin: 5px;
-    width: 18px;
-    height: 18px;
-    top: 0;
-    z-index: 999;
+.cff-form-library-container :is(input[type="text"], input[type="search"], input[type="password"], select, textarea) {
     box-sizing: border-box;
-}
-
-.cff-form-library-back {
-    width: 100%;
-    float: none;
+    min-width: 0;
     margin: 0;
 }
 
-.cff-form-library-close-back::before {
-    display: block;
-    cursor: pointer;
-    font-size: 18px;
-    line-height: 18px;
+.cff-form-library-container :is(.button-primary, .button-secondary) {
+    max-width: 100%;
+    margin: 0;
+    white-space: normal;
 }
 
-.cff-form-library-close-back:hover::before {
-    color: #c52359;
+.cff-form-library-container :is(.button-secondary, :where(.cff-ai-form-preview-container:has(#cff-ai-modifications-panel:not([hidden]))) .cff-select-form):not(:disabled, .disabled, [aria-disabled="true"]) {
+    border-color: var(--cff-library-line);
+    background: #fff;
+    color: var(--cff-library-ink);
 }
 
-.cff-form-library-ai-close {
-    align-self: flex-end;
-    display: none;
+.cff-form-library-container :is(.button-secondary, :where(.cff-ai-form-preview-container:has(#cff-ai-modifications-panel:not([hidden]))) .cff-select-form):not(:disabled, .disabled, [aria-disabled="true"]):hover {
+    border-color: #a7b5ca;
+    background: var(--cff-library-surface);
 }
 
-.cff-form-library-ai-close::before,
-.cff-form-library-close-video::before,
-.cff-form-library-close::before,
-.cff-template-preview-close::before {
-    content: "✖";
+.cff-form-library-container :is(.cff-form-library-form .cff-select-form, .cff-modify-form[aria-expanded="true"]):not(:disabled, .disabled, [aria-disabled="true"]) {
+    border-color: color-mix(in srgb, var(--cff-library-accent) 25%, white);
+    background: var(--cff-library-tint);
+    color: var(--wp-admin-theme-color-darker-20, #253b9a);
 }
 
-.cff-form-library-back::before {
-    content: attr(data-label);
-    text-align: right;
+.cff-form-library-container :is(.cff-form-library-form .cff-select-form, .cff-modify-form[aria-expanded="true"]):not(:disabled, .disabled, [aria-disabled="true"]):hover {
+    border-color: color-mix(in srgb, var(--cff-library-accent) 34%, white);
 }
 
-/* -------------------------------------------------------------------
-   8. MAIN CONTENT AREA
-   ------------------------------------------------------------------- */
-.cff-form-library-main {
-    padding: 10px;
-    overflow: auto;
+.cff-form-library-header {
+    grid-column: 1 / -1;
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--cff-library-line);
+    background: #fff;
 }
 
-/* -------------------------------------------------------------------
-   9. AI FORM GENERATOR
-   ------------------------------------------------------------------- */
-.cff-ai-form-generator {
-    top: 60px;
-    position: absolute;
-    padding: 10px;
-    left: 0;
-    right: 5px;
-    bottom: 5px;
-    overflow: auto;
+.cff-form-library-header h2 {
+    margin: 0;
+    color: var(--cff-library-ink);
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 650;
+}
+
+.cff-form-library-container .cff-form-library-close-button:not(:disabled) {
+    display: inline-grid;
+    flex: 0 0 32px;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--cff-library-ink);
+}
+
+.cff-form-library-close-button::before,
+.cff-form-library-close-button::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 12px;
+    height: 1.5px;
+    background: currentColor;
+}
+
+.cff-form-library-close-button::before {
+    transform: rotate(45deg);
+}
+
+.cff-form-library-close-button::after {
+    transform: rotate(-45deg);
+}
+
+/* Creation sources and categories. */
+.cff-form-library-column-left {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    min-height: 0;
+    padding-top: 12px;
+    border-inline-end: 1px solid var(--cff-library-line);
 }
 
-.cff-ai-form-description-container {
-    width: 100%;
+.cff-form-library-column-left ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+}
+
+.cff-form-library-column-left li {
+    margin: 0;
+}
+
+.cff-form-library-website-forms {
+    margin: 0 12px 8px;
+}
+
+.cff-form-library-ai-forms {
+    margin: 0 12px 12px;
+}
+
+.cff-form-library-column-left a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
     box-sizing: border-box;
-    border: 1px solid #ababab;
+    padding: 6px 9px;
+    color: var(--cff-library-muted);
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.cff-form-library-column-left a:hover,
+.cff-form-library-column-left .cff-form-library-active-category {
+    background: var(--cff-library-tint);
+    color: var(--cff-library-ink);
+}
+
+.cff-form-library-column-left a:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+.cff-form-library-column-left a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+    box-shadow: none;
+}
+
+.cff-form-library-column-left :is(.cff-form-library-ai-forms, .cff-form-library-website-forms) a {
+    min-height: 42px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cff-form-library-column-left .cff-form-library-ai-forms a {
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid var(--cff-library-ai-line);
+    background: var(--cff-library-ai-surface);
+    color: var(--cff-library-ai-ink);
+    font-weight: 650;
+}
+
+.cff-form-library-column-left .cff-form-library-ai-forms a:is(:hover, .cff-form-library-active-category) {
+    background: var(--cff-library-ai-selected);
+}
+
+.cff-form-library-ai-forms a::before {
+    content: "";
+    flex: 0 0 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url(../images/icons/ai.svg) center / contain no-repeat;
+}
+
+.cff-form-library-categories {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-top: 4px;
+    padding: 8px 12px 12px;
+    overflow: auto;
+    border-top: 1px solid var(--cff-library-line);
+    background: var(--cff-library-subtle);
+    scrollbar-width: thin;
+}
+
+.cff-form-library-categories a {
+    min-height: 30px;
+}
+
+.cff-form-library-categories .cff-form-library-active-category {
+    font-weight: 600;
+}
+
+/* Form name, close controls and template catalog. */
+.cff-form-library-column-right {
     position: relative;
-    background: #EFEFEF;
-    padding: 10px;
-    flex-grow: 1;
     display: flex;
+    flex: 1 1 0;
     flex-direction: column;
-    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    background: var(--cff-library-surface);
 }
 
-#cff-ai-form-description {
-    width: 100%;
-    flex-grow: 1;
+.cff-form-library-blank-form-container {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--cff-library-line);
+    background: #fff;
 }
 
-.cff-ai-api-key-container {
+.cff-form-library-blank-form {
     display: flex;
-    flex-direction: row;
-    gap: 5px;
+    flex: 1 1 auto;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
 }
 
-.cff-ai-api-key-container > * {
-    height: initial !important;
+.cff-form-library-blank-form input[type="text"] {
+    flex: 1 1 12rem;
+    width: auto;
 }
 
-#cff-ai-model-provider {
-    max-width: initial !important;
+.cff-form-library-blank-form label {
+    font-weight: 600;
 }
 
-#cff-ai-api-key {
-    flex-grow: 1;
+.cff-form-library-close-video::before {
+    content: "\00d7";
+    font-size: 24px;
+    line-height: 1;
 }
 
-.cff-ai-generate {
-    margin-right: 10px;
-}
-
-.cff-ai-form-preview {
-    flex-grow: 1;
-    position: relative;
+.cff-form-library-catalog {
     display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
 }
 
-.cff-ai-form-preview > iframe {
-    flex-grow: 1;
-    border: 1px solid #ababab;
-    height: 100% !important;
+.cff-form-library-catalog-toolbar {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 12px 16px;
 }
 
-.cff-ai-form-preview-container .cff-select-form {
-    flex-basis: auto;
-    align-self: flex-start;
+.cff-form-library-catalog-toolbar h3 {
+    margin: 0;
+    color: var(--cff-library-ink);
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 650;
 }
 
-.cff-ai-form-modifications-description-container {
+.cff-form-library-search-box {
+    position: relative;
+    flex: 0 1 15rem;
+    min-width: 0;
+}
+
+.cff-form-library-search-box input[type="search"] {
+    width: 100%;
+    padding-inline-end: 40px;
+}
+
+.cff-form-library-search-box input::-webkit-search-cancel-button {
     display: none;
 }
 
-.cff-ai-form-modifications-description-container-active {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.cff-form-library-search-box .cff-form-library-clear-search {
+    position: absolute;
+    inset-inline-end: 4px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
 }
 
-/* -------------------------------------------------------------------
-   10. FORM CARDS
-   ------------------------------------------------------------------- */
+.cff-form-library-search-box .cff-form-library-clear-search[hidden] {
+    display: none;
+}
+
+.cff-form-library-main {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 246px), 1fr));
+    grid-auto-rows: max-content;
+    align-content: start;
+    gap: 10px;
+    min-height: 0;
+    padding: 0 16px 16px;
+    overflow: auto;
+    scrollbar-width: thin;
+}
+
 .cff-form-library-no-form {
+    grid-column: 1 / -1;
+    padding: 28px 16px;
+    color: var(--cff-library-muted);
     text-align: center;
 }
 
 .cff-form-library-form {
-    width: 46%;
-    margin: 1%;
-    float: left;
-    box-sizing: border-box;
-    border: 1px solid #ababab;
     position: relative;
-    background: #EFEFEF;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--cff-library-line);
+    border-radius: var(--cff-library-panel-radius);
+    background: #fff;
 }
 
-.cff-form-library-form:hover {
-    box-shadow: 0 0 0 1px #777, 0 3px 4px rgba(0,0,0,0.15);
+.cff-form-library-form[hidden],
+.cff-form-library-form-category[hidden] {
+    display: none;
 }
 
-.cff-form-library-form[data-category="-1"] {
-    border-color: #2271b1;
+.cff-form-library-form:is(:hover, :focus-within) {
+    border-color: #a7b5ca;
+    box-shadow: 0 2px 6px rgb(29 35 39 / 8%);
 }
 
-.cff-form-library-form[data-category="-1"]:hover {
-    box-shadow: 0 0 0 1px #2271b1, 0 3px 4px rgba(0,0,0,0.15);
+.cff-form-library-form-thumb {
+    height: clamp(108px, 21vh, 166px);
+    padding: 8px;
+    border-bottom: 1px solid var(--cff-library-line);
+    background: var(--cff-library-subtle);
+}
+
+.cff-form-library-form-thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cff-form-library-form .cff-form-library-form-title {
+    padding: 12px 12px 3px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.cff-form-library-form-description {
+    padding: 0 12px 8px;
+    color: var(--cff-library-muted);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cff-form-library-form-bottom {
+    margin-top: auto;
+    padding: 0 12px 12px;
+}
+
+.cff-form-library-form-category {
+    margin-bottom: 6px;
+    color: var(--cff-library-muted);
+    font-size: 12px;
+}
+
+.cff-form-library-form-category:empty {
+    display: none;
+}
+
+.cff-form-library-form-bottom > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .cff-form-library-form-disabled {
     cursor: pointer;
 }
 
-.cff-form-library-form-disabled * {
-    color: #aaa;
-}
-
-.cff-form-library-form-thumb {
-    width: calc(100% - 20px);
-    height: 200px;
-    margin: 10px;
-    overflow: hidden;
-    position: relative;
-    border: 1px solid #bababa;
-    border-bottom: 0;
-}
-
-.cff-form-library-form-thumb:after {
-    background: linear-gradient(to bottom, rgba(239,239,239,0), rgba(239,239,239,1));
-    background-repeat: repeat-x;
-    background-size: 32px 52px;
-    content: " ";
-    display: block;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 52px;
-}
-
-.cff-form-library-form-thumb img {
-    width: 100%;
-}
-
-.cff-form-library-form .cff-form-library-form-title {
-    font-size: 1.2em;
-    font-weight: bold;
-    padding: 10px;
-}
-
-.cff-form-library-form-description {
-    padding: 0 10px 10px 10px;
-}
-
-.cff-form-library-form-bottom {
-    border-top: 1px solid #ddd;
-    padding: 10px;
-    background: #fff;
-}
-
-.cff-form-library-form-category {
-    font-style: italic;
-}
-
-.cff-form-library-form [type="button"] {
-    margin: 10px 10px 10px 0;
-    min-width: 150px;
+.cff-form-library-form-disabled .cff-form-library-form-title {
+    color: var(--cff-library-muted);
 }
 
 .cff-form-library-form-disabled .cff-form-library-form-thumb {
@@ -392,112 +421,293 @@
 }
 
 .cff-form-library-form-disabled .cff-form-library-form-lock::after {
-    content: "\1F512";
+    content: "\1f512";
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     font-size: 30px;
 }
 
-/* -------------------------------------------------------------------
-   11. BLANK FORM
-   ------------------------------------------------------------------- */
-.cff-form-library-blank-form {
-    padding: 10px;
-    flex-grow: 1;
-}
-
-.cff-form-library-blank-form input[type="button"] {
-    width: 150px;
-}
-
-.cff-form-library-blank-form input[type="text"] {
-    width: calc(100% - 160px);
-}
-
-/* -------------------------------------------------------------------
-   12. AI PREVIEW CONTAINER
-   ------------------------------------------------------------------- */
-.cff-ai-form-preview-container {
-    display: none;
-    flex-direction: column;
-    padding: 10px;
-    box-sizing: border-box;
-    background: #fff;
-    width: 100%;
-    height: 100%;
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 99999;
-    gap: 10px;
-}
-
-/* -------------------------------------------------------------------
-   12B. TEMPLATE PREVIEW CONTAINER
-   ------------------------------------------------------------------- */
-.cff-template-preview-container {
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    box-sizing: border-box;
-    background: #fff;
-}
-
-.cff-template-preview-header {
+/* AI generator. Keep provider settings compact and give the prompt its own space. */
+.cff-ai-form-generator {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 15px;
-    border: 1px solid #ddd;
-    background: #f5f5f5;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+}
+
+.cff-ai-form-description-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    max-width: var(--cff-library-panel-width);
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: clamp(12px, 1.8vmin, 20px);
+    overflow: auto;
+    border: 1px solid var(--cff-library-line);
+    border-radius: var(--cff-library-panel-radius);
+    background: #fff;
+}
+
+.cff-ai-form-description-container > :not(textarea) {
     flex-shrink: 0;
 }
 
-.cff-template-preview-title {
-    font-weight: 600;
-    font-size: 14px;
-    color: #23282d;
+.cff-form-library-container .cff-ai-api-key-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 12px 8px;
+    border: 1px solid var(--cff-library-line);
+    border-bottom: 0;
+    border-start-start-radius: var(--cff-library-panel-radius);
+    border-start-end-radius: var(--cff-library-panel-radius);
+    background: var(--cff-library-subtle);
 }
 
+.cff-form-library-container #cff-ai-model-provider {
+    flex: 1 1 11rem;
+    width: 11rem;
+    max-width: 100%;
+}
+
+.cff-form-library-container #cff-ai-api-key {
+    flex: 1 1 10rem;
+    width: 10rem;
+}
+
+.cff-form-library-container .cff-ai-description {
+    padding: 0 12px 12px;
+    border: 1px solid var(--cff-library-line);
+    border-top: 0;
+    border-end-start-radius: var(--cff-library-panel-radius);
+    border-end-end-radius: var(--cff-library-panel-radius);
+    background: var(--cff-library-subtle);
+    color: var(--cff-library-muted);
+    font-size: 12px;
+    font-style: normal;
+    line-height: 1.5;
+}
+
+.cff-ai-form-description-container .cff-form-library-form-title {
+    margin-block: 12px 6px;
+    padding: 8px 10px;
+    border-inline-start: 4px solid var(--cff-library-ai-line);
+    background: var(--cff-library-ai-surface);
+    color: var(--cff-library-ai-ink);
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+.cff-ai-form-description-container > div:has(> .cff-ai-generate) {
+    margin-top: 8px;
+}
+
+.cff-form-library-container :is(#cff-ai-form-description, #cff-ai-form-modifications-description) {
+    width: 100%;
+    padding: 10px 12px;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+.cff-form-library-container #cff-ai-form-description {
+    height: clamp(128px, 28vh, 230px);
+    min-height: 72px;
+}
+
+/* AI and template previews. */
+.cff-ai-form-preview-container {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cff-ai-form-preview-container[hidden],
+.cff-ai-form-description-container[hidden] {
+    display: none;
+}
+
+.cff-form-library-container:has(.cff-form-library-ai-forms .cff-form-library-active-category):has(.cff-ai-form-preview-container:not([hidden])) .cff-form-library-blank-form input[type="button"] {
+    display: none;
+}
+
+.cff-ai-form-preview,
 .cff-template-preview-content {
-    flex-grow: 1;
     position: relative;
     display: flex;
+    flex: 1 1 auto;
     min-height: 0;
 }
 
+.cff-ai-form-preview {
+    min-width: 0;
+    background: #fff;
+}
+
+.cff-ai-form-preview > iframe,
 .cff-template-preview-content iframe {
-    flex-grow: 1;
-    border: 1px solid #ababab;
+    flex: 1 1 auto;
+    width: 100%;
     height: 100%;
+    min-width: 0;
+    border: 0;
+    background: #fff;
+}
+
+.cff-ai-form-preview > iframe {
+    height: auto;
+}
+
+.cff-ai-form-preview-toolbar,
+.cff-ai-form-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.cff-ai-form-preview-toolbar {
+    flex-shrink: 0;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--cff-library-line);
+    border-radius: var(--cff-library-panel-radius) var(--cff-library-panel-radius) 0 0;
+    background: #fff;
+}
+
+.cff-ai-form-preview-actions .cff-modify-form {
+    display: inline-grid;
+    place-items: center;
+}
+
+.cff-modify-form > span {
+    grid-area: 1 / 1;
+}
+
+.cff-modify-form[aria-expanded="false"] .cff-ai-hide-modifications,
+.cff-modify-form[aria-expanded="true"] .cff-ai-show-modifications {
+    visibility: hidden;
+}
+
+.cff-ai-form-preview-body {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1 0 auto;
+    min-width: 0;
+    min-height: clamp(260px, 43vh, 340px);
+    border: 1px solid var(--cff-library-line);
+    border-top: 0;
+    border-radius: 0 0 var(--cff-library-panel-radius) var(--cff-library-panel-radius);
+    background: var(--cff-library-subtle);
+}
+
+.cff-ai-form-preview-body > .cff-ai-form-preview {
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.cff-ai-form-preview-body > #cff-ai-modifications-panel {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-sizing: border-box;
+    width: min(360px, calc(100% - 24px));
+    min-width: 0;
+    max-height: calc(100% - 24px);
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border: 1px solid var(--cff-library-line);
+    border-radius: var(--cff-library-panel-radius);
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(29 35 39 / 20%);
+}
+
+.cff-ai-form-preview-body > #cff-ai-modifications-panel[hidden] {
+    display: none;
+}
+
+.cff-ai-form-preview-body > #cff-ai-modifications-panel:focus {
+    outline: none;
+}
+
+.cff-ai-modifications-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: -12px -12px 0;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--cff-library-ai-line);
+    background: var(--cff-library-ai-surface);
+    color: var(--cff-library-ai-ink);
+    font-weight: 650;
+}
+
+.cff-ai-form-modifications-description-container > div:has(> .cff-ai-generate2) {
+    align-self: flex-end;
+}
+
+.cff-template-preview-container {
+    display: none;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    background: #fff;
+}
+
+.cff-template-preview-header,
+.cff-template-preview-footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--cff-library-surface);
+}
+
+.cff-template-preview-header {
+    border-bottom: 1px solid var(--cff-library-line);
 }
 
 .cff-template-preview-footer {
-    padding: 10px 15px;
-    border: 1px solid #ddd;
-    background: #f5f5f5;
-    flex-shrink: 0;
+    border-top: 1px solid var(--cff-library-line);
 }
 
-/* -------------------------------------------------------------------
-   13. VIDEO TUTORIAL
-   ------------------------------------------------------------------- */
+.cff-template-preview-title {
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Video tutorial. */
 .cff-ai-video-tutorial {
     position: fixed;
     z-index: 999;
-    width: 80%;
-    height: 450px;
-    box-sizing: border-box;
-    background: #fff;
-    padding: 10px;
     left: 10%;
-    box-shadow: 0 0 5px rgba(0,0,0,0.3);
     display: none;
     flex-direction: column;
     gap: 5px;
+    width: 80%;
+    height: 450px;
+    box-sizing: border-box;
+    padding: 10px;
+    background: #fff;
+    box-shadow: 0 0 5px rgb(0 0 0 / 30%);
 }
 
 .cff-ai-video-tutorial iframe {
@@ -505,80 +715,75 @@
     flex-grow: 1;
 }
 
-/* -------------------------------------------------------------------
-   14. MEDIA QUERIES
-   ------------------------------------------------------------------- */
-@media screen and (min-width: 710px) {
-    .cff-form-library-column-left .cff-form-library-close {
-        display: none;
-    }
-}
-
-@media screen and (max-width: 710px) {
+@media (max-width: 710px) {
     .cff-form-library-container {
-        flex-direction: column;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto minmax(0, 1fr);
     }
 
-    .cff-form-library-column-left,
-    .cff-form-library-search-box {
-        border: 0;
-        height: auto;
+    .cff-form-library-column-left {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-top: 8px;
+        border-inline-end: 0;
+        border-bottom: 1px solid var(--cff-library-line);
     }
 
-    .cff-form-library-search-box input {
-        margin-bottom: 0;
-    }
-
-    .cff-form-library-categories,
-    .cff-form-library-blank-form-container,
-    .cff-ai-description,
-    .cff-form-library-website-forms {
-        display: none;
-    }
-
-    .cff-form-library-form {
-        width: 98%;
-    }
-
-    .cff-form-library-blank-form {
-        float: none;
-        width: 100%;
-        padding-top: 0;
-    }
-
-    .cff-form-library-blank-form input[type="text"] {
-        width: 100%;
-    }
-
-    .cff-form-library-blank-form input[type="button"] {
-        width: 100%;
-        margin-top: 10px;
-    }
-
-    .cff-form-library-main {
-        top: 100px;
-        bottom: 5px;
-        position: absolute;
-        display: flex !important;
-    }
-
-    .cff-form-library-column-right .cff-form-library-close {
-        display: none;
-    }
-
-    .cff-ai-api-key-container > * {
-        flex-grow: 1;
+    .cff-form-library-categories {
+        grid-column: 1 / -1;
     }
 
     .cff-form-library-ai-forms {
-        margin-bottom: 10px;
+        margin-inline: 10px 4px;
+        margin-block-end: 8px;
     }
 
+    .cff-form-library-website-forms {
+        margin-inline: 4px 10px;
+    }
+
+    .cff-form-library-column-left :is(.cff-form-library-ai-forms, .cff-form-library-website-forms) a {
+        height: 100%;
+        font-size: 13px;
+    }
+
+    .cff-form-library-categories {
+        margin-top: 0;
+        padding: 4px 10px;
+    }
+
+    .cff-form-library-categories ul {
+        display: flex;
+    }
+
+    .cff-form-library-categories a {
+        white-space: nowrap;
+    }
+
+    .cff-form-library-blank-form-container,
     .cff-ai-form-generator {
-        top: 0;
+        padding: 10px;
     }
 
-    .cff-form-library-ai-close {
-        display: inline-block;
+    .cff-form-library-catalog-toolbar {
+        padding: 10px;
+    }
+
+    .cff-form-library-main {
+        padding: 0 10px 10px;
+    }
+
+    .cff-form-library-search-box {
+        flex: 1 1 10rem;
+        max-width: 15rem;
+    }
+
+    .cff-form-library-container .cff-ai-api-key-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cff-form-library-container :is(#cff-ai-model-provider, #cff-ai-api-key) {
+        width: 100%;
     }
 }

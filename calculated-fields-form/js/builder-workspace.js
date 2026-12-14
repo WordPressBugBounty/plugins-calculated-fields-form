@@ -208,7 +208,7 @@
                             return a ? Math.max(current, box.bottom) : Math.min(current, box.top);
                         }, a ? a.bottom : b.top) + (a ? 8 : -8);
                     } else {
-                        edge = point.list === fieldList ? list.bottom - 24 : (list.top + list.bottom) / 2 + 15;
+                        edge = point.list === fieldList ? list.top + 24 : (list.top + list.bottom) / 2 + 15;
                     }
                     return {left: (list.left + list.right) / 2 - offsetX, top: edge - offsetY,
                         vertical: false, length: a || b ? Math.max(26, list.width - 28) : 26};

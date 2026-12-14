@@ -60,8 +60,14 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
                         'default_model' => 'gpt-6-luna',
                         'api_key_url' => 'https://platform.openai.com/api-keys',
 						'models' => [
+							'gpt-6.3-astra' => [
+								'title'           => esc_html__('GPT-6.3 Astra (Most Capable)', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 128000
+							],
 							'gpt-6.2-astra' => [
-								'title'           => esc_html__('GPT-6.2 Astra (Most Capable)', 'calculated-fields-form'),
+								'title'           => esc_html__('GPT-6.2 Astra (Advanced Reasoning)', 'calculated-fields-form'),
 								'form-generation' => true,
 								'ai-assistant'    => true,
 								'max_tokens'      => 128000
@@ -230,7 +236,7 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 								'max_tokens'      => 128000
 							],
 							'claude-opus-4-5-20251101' => [
-								'title'           => esc_html__('Claude Opus 4.5 (Legacy)', 'calculated-fields-form'),
+								'title'           => esc_html__('Claude Opus 4.5 (Deprecated)', 'calculated-fields-form'),
 								'form-generation' => true,
 								'ai-assistant'    => true,
 								'max_tokens'      => 64000
@@ -256,12 +262,6 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 							],
 							'gemini-4-neon' => [
 								'title'           => esc_html__('Gemini 4 Neon (Fast Advanced Reasoning)', 'calculated-fields-form'),
-								'form-generation' => true,
-								'ai-assistant'    => true,
-								'max_tokens'      => 64000
-							],
-							'gemini-4-argon' => [
-								'title'           => esc_html__('Gemini 4 Argon (Advanced Reasoning)', 'calculated-fields-form'),
 								'form-generation' => true,
 								'ai-assistant'    => true,
 								'max_tokens'      => 64000
@@ -303,6 +303,12 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
                         'default_model' => 'MiniMax-M3.1-Flash',
                         'api_key_url'   => 'https://platform.minimax.io/user-center/basic-information',
                         'models'        => [
+							'MiniMax-M4' => [
+								'title'           => esc_html__('MiniMax M4 (Most Capable)', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 64000
+							],
 							'MiniMax-M3.1-Flash' => [
 								'title'           => esc_html__('MiniMax M3.1 Flash (Advanced Coding)', 'calculated-fields-form'),
 								'form-generation' => true,
@@ -455,7 +461,17 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
         }
 
         public static function get_selected_model_from_context($context) {
-            return self::get_attribute_from_context($context, 'model');
+            $model = self::get_attribute_from_context($context, 'model');
+            if ($model === '') {
+                return $model;
+            }
+
+            $provider = self::get_selected_provider_from_context($context);
+            // The WordPress connector selection does not use a model ID from this catalog.
+            if ($provider !== 'wordpress-ai' && isset(self::$models[$provider]) && !isset(self::$models[$provider]['models'][$model])) {
+                return self::$models[$provider]['default_model'];
+            }
+            return $model;
         }
 
         public static function get_selected_api_key_from_context($context) {

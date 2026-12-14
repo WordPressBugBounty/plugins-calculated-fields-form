@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.0
+Stable tag: 5.6.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.1.1 =
+
+* Improved the form creation module with a modern, refreshed design.
+* Improved the email reply module in the Entries section.
+
 = 5.6.1.0 =
 
 * Fixes an issue that prevented the forms from being displayed when the site sends more than one Content-Security-Policy header.
@@ -495,8 +500,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 = 5.6.0.7 =
 
 * MCP: Fixed a conflict with WooCommerce ajax requests.
-
-= 5.6.0.6 =
-
-* Modern Form Builder: Introduced inter-control + insertion triggers to streamline adding controls at specific positions within a form layout.
-* MCP: Upgraded form generation handling for external agent integrations.

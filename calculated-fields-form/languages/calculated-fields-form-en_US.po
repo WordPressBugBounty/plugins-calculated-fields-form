@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-08 00:12+0100\n"
-"PO-Revision-Date: 2026-12-08 00:12+0100\n"
+"POT-Creation-Date: 2026-12-14 00:23+0100\n"
+"PO-Revision-Date: 2026-12-14 00:23+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -440,7 +440,7 @@ msgid "HTML"
 msgstr ""
 
 #: inc/cpcff_admin_ai_assistant.inc.php:212
-#: inc/cpcff_admin_int_message_list.inc.php:293
+#: inc/cpcff_admin_int_message_list.inc.php:317
 msgid "Email"
 msgstr ""
 
@@ -711,7 +711,7 @@ msgid "Fields"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:31 inc/cpcff_admin_int.inc.php:140
-#: inc/cpcff_admin_int_message_list.inc.php:290
+#: inc/cpcff_admin_int_message_list.inc.php:314
 #: inc/cpcff_public_int.inc.php:137 pagebuilders/divi/divi4/divi.pb.php:17
 msgid "Form"
 msgstr ""
@@ -896,7 +896,7 @@ msgstr ""
 msgid "Add New"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:125 inc/cpcff_admin_int_message_list.inc.php:189
+#: inc/cpcff_admin_int.inc.php:125 inc/cpcff_admin_int_message_list.inc.php:213
 msgid "Back to forms list..."
 msgstr ""
 
@@ -976,7 +976,7 @@ msgid ""
 "lose. Do you want continue?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:307 inc/cpcff_admin_int_message_list.inc.php:833
+#: inc/cpcff_admin_int.inc.php:307 inc/cpcff_admin_int_message_list.inc.php:851
 msgid ""
 "These features aren't available in this version. Do you want to open the "
 "plugin's page to check other versions?"
@@ -1611,7 +1611,7 @@ msgid "HTML (use html in the textarea below)"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:1021 inc/cpcff_admin_int_list.inc.php:292
-#: inc/cpcff_admin_int_message_list.inc.php:765
+#: inc/cpcff_admin_int_message_list.inc.php:783
 msgid "Message"
 msgstr ""
 
@@ -1693,7 +1693,7 @@ msgid "- Empty Area -"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:1089
-#: inc/cpcff_admin_int_message_list.inc.php:440
+#: inc/cpcff_admin_int_message_list.inc.php:449
 msgid "Premium Features"
 msgstr ""
 
@@ -1812,7 +1812,7 @@ msgid "Item added"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:130
-#: inc/cpcff_admin_int_message_list.inc.php:75
+#: inc/cpcff_admin_int_message_list.inc.php:99
 msgid "Item updated"
 msgstr ""
 
@@ -1857,14 +1857,14 @@ msgid "Delete forms"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:295
-#: inc/cpcff_admin_int_message_list.inc.php:750
-#: inc/cpcff_admin_int_message_list.inc.php:773
+#: inc/cpcff_admin_int_message_list.inc.php:768
+#: inc/cpcff_admin_int_message_list.inc.php:791
 msgid "Yes, delete them"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:296
-#: inc/cpcff_admin_int_message_list.inc.php:751
-#: inc/cpcff_admin_int_message_list.inc.php:774
+#: inc/cpcff_admin_int_message_list.inc.php:769
+#: inc/cpcff_admin_int_message_list.inc.php:792
 msgid "No, keep them"
 msgstr ""
 
@@ -1885,7 +1885,7 @@ msgid "Yes, rename"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:335
-#: inc/cpcff_admin_int_message_list.inc.php:727
+#: inc/cpcff_admin_int_message_list.inc.php:745
 msgid "No, keep it"
 msgstr ""
 
@@ -1992,7 +1992,7 @@ msgid "Form Categories"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:560 inc/cpcff_admin_int_list.inc.php:640
-#: inc/cpcff_admin_int_message_list.inc.php:217
+#: inc/cpcff_admin_int_message_list.inc.php:241
 #: widgets/widget.cff-form/cff-form.widget.php:101
 msgid "All forms"
 msgstr ""
@@ -2006,7 +2006,7 @@ msgid "- search term -"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:568
-#: inc/cpcff_admin_int_message_list.inc.php:232
+#: inc/cpcff_admin_int_message_list.inc.php:256
 msgid "Reset"
 msgstr ""
 
@@ -2023,12 +2023,12 @@ msgid "Apply"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:624
-#: inc/cpcff_admin_int_message_list.inc.php:265
+#: inc/cpcff_admin_int_message_list.inc.php:289
 msgid "&laquo; Previous"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:625
-#: inc/cpcff_admin_int_message_list.inc.php:266
+#: inc/cpcff_admin_int_message_list.inc.php:290
 msgid "Next &raquo;"
 msgstr ""
 
@@ -2065,7 +2065,7 @@ msgid "search term(s)"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:666
-#: inc/cpcff_admin_int_message_list.inc.php:289
+#: inc/cpcff_admin_int_message_list.inc.php:313
 msgid "ID"
 msgstr ""
 
@@ -2119,7 +2119,7 @@ msgid "Duplicate"
 msgstr ""
 
 #: inc/cpcff_admin_int_list.inc.php:720
-#: inc/cpcff_admin_int_message_list.inc.php:351
+#: inc/cpcff_admin_int_message_list.inc.php:375
 msgid "Delete"
 msgstr ""
 
@@ -2319,154 +2319,158 @@ msgstr ""
 msgid "Calculated Fields Form Marketplace"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:50
-#: inc/cpcff_admin_int_message_list.inc.php:61
+#: inc/cpcff_admin_int_message_list.inc.php:24
+msgid "Uploaded file"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:74
+#: inc/cpcff_admin_int_message_list.inc.php:85
 msgid "Item(s) deleted"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:161
+#: inc/cpcff_admin_int_message_list.inc.php:185
 msgid "Your previous AI search has expired. Please enter a new search term"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:193
+#: inc/cpcff_admin_int_message_list.inc.php:217
 msgid "Calculated Fields Form - Message List"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:202
+#: inc/cpcff_admin_int_message_list.inc.php:226
 msgid "This message list is from"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:202
+#: inc/cpcff_admin_int_message_list.inc.php:226
 msgid "every form"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:207
+#: inc/cpcff_admin_int_message_list.inc.php:231
 msgid "Search for"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:210
+#: inc/cpcff_admin_int_message_list.inc.php:234
 msgid "From"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:213
+#: inc/cpcff_admin_int_message_list.inc.php:237
 msgid "To"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:216
+#: inc/cpcff_admin_int_message_list.inc.php:240
 msgid "In"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:221
+#: inc/cpcff_admin_int_message_list.inc.php:245
 msgid "Paid Only"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:230
+#: inc/cpcff_admin_int_message_list.inc.php:254
 msgid "Filter"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:231
+#: inc/cpcff_admin_int_message_list.inc.php:255
 msgid "Export to CSV"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:273
+#: inc/cpcff_admin_int_message_list.inc.php:297
 msgid "Show all entry details"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:291
+#: inc/cpcff_admin_int_message_list.inc.php:315
 msgid "Date"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:292
+#: inc/cpcff_admin_int_message_list.inc.php:316
 msgid "IP Address"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:294
+#: inc/cpcff_admin_int_message_list.inc.php:318
 msgid "Payment info"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:301
+#: inc/cpcff_admin_int_message_list.inc.php:325
 msgid "Options"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:306
+#: inc/cpcff_admin_int_message_list.inc.php:330
 msgid "No events found."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:328
+#: inc/cpcff_admin_int_message_list.inc.php:352
 msgid "Final price:"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:332
-#: inc/cpcff_admin_int_message_list.inc.php:334
+#: inc/cpcff_admin_int_message_list.inc.php:356
+#: inc/cpcff_admin_int_message_list.inc.php:358
 #: inc/cpcff_auxiliary.inc.php:1317
 msgid "Paid"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:337
+#: inc/cpcff_admin_int_message_list.inc.php:361
 #: inc/cpcff_auxiliary.inc.php:1317
 msgid "Not Paid"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:354
+#: inc/cpcff_admin_int_message_list.inc.php:378
 msgid "Change to NOT PAID"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:355
+#: inc/cpcff_admin_int_message_list.inc.php:379
 msgid "Change to PAID"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:358
-msgid "Change Payment Status"
-msgstr ""
-
-#: inc/cpcff_admin_int_message_list.inc.php:359
+#: inc/cpcff_admin_int_message_list.inc.php:382
 msgid "Edit (Raw)"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:360
+#: inc/cpcff_admin_int_message_list.inc.php:383
 msgid "Resend Mails"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:369
+#: inc/cpcff_admin_int_message_list.inc.php:392
 msgid "Show/hide details"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:408
+#: inc/cpcff_admin_int_message_list.inc.php:406
+msgid "Entry files"
+msgstr ""
+
+#: inc/cpcff_admin_int_message_list.inc.php:418
 msgid "Form Page"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:424
+#: inc/cpcff_admin_int_message_list.inc.php:433
 msgid "Delete all checked"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:424
+#: inc/cpcff_admin_int_message_list.inc.php:433
 msgid "Print"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:424
-#: inc/cpcff_admin_int_message_list.inc.php:772
+#: inc/cpcff_admin_int_message_list.inc.php:433
+#: inc/cpcff_admin_int_message_list.inc.php:790
 msgid "Delete all entries from all forms"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:424
+#: inc/cpcff_admin_int_message_list.inc.php:433
 msgid "Caution: \"Delete all\" erases all submissions in the database."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:426
+#: inc/cpcff_admin_int_message_list.inc.php:435
 msgid "Draft reply"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:429
+#: inc/cpcff_admin_int_message_list.inc.php:438
 msgid "Reply draft"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:431
+#: inc/cpcff_admin_int_message_list.inc.php:440
 #: inc/cpcff_mcp_server.inc.php:235
 #: widgets/widget.cff-form/cff-form.widget.php:100
 msgid "Close"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:443
+#: inc/cpcff_admin_int_message_list.inc.php:452
 msgid ""
 "The commercial version of the \"Calculated Fields Form\" plugin allows you "
 "to add a summary of the information collected by the form on the \"Thank You "
@@ -2474,116 +2478,112 @@ msgid ""
 "by using AI agents, and much more."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:447
+#: inc/cpcff_admin_int_message_list.inc.php:456
 msgid "Pay only ONCE, use it FOREVER"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:450
+#: inc/cpcff_admin_int_message_list.inc.php:459
 msgid "No additional charges, "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:450
+#: inc/cpcff_admin_int_message_list.inc.php:459
 msgid "lifetime updates"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:450
+#: inc/cpcff_admin_int_message_list.inc.php:459
 msgid "one copy for all your websites"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:450
+#: inc/cpcff_admin_int_message_list.inc.php:459
 msgid "Get it now"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:502
+#: inc/cpcff_admin_int_message_list.inc.php:511
 msgid "Preparing the browser's local AI model…"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:503
+#: inc/cpcff_admin_int_message_list.inc.php:512
 msgid "Downloading the browser's local AI model…"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:504
-msgid "Starting the browser's local AI model…"
-msgstr ""
-
-#: inc/cpcff_admin_int_message_list.inc.php:505
+#: inc/cpcff_admin_int_message_list.inc.php:513
 msgid ""
-"The browser’s local AI model stopped responding. You can still open your "
+"The browser's local AI model stopped responding. You can still open your "
 "email app."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:506
+#: inc/cpcff_admin_int_message_list.inc.php:514
 msgid "Writing a reply…"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:507
+#: inc/cpcff_admin_int_message_list.inc.php:515
 msgid "Review the draft before opening your email app."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:508
+#: inc/cpcff_admin_int_message_list.inc.php:516
 msgid ""
 "The browser could not generate a draft. You can still open your email app."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:509
+#: inc/cpcff_admin_int_message_list.inc.php:517
 msgid "Open email"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:510
+#: inc/cpcff_admin_int_message_list.inc.php:518
 msgid "Open email without draft"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:511
-msgid "Re: Your form submission"
+#: inc/cpcff_admin_int_message_list.inc.php:519
+msgid "Re: Your message to"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:725
+#: inc/cpcff_admin_int_message_list.inc.php:743
 msgid "Delete entry"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:726
+#: inc/cpcff_admin_int_message_list.inc.php:744
 msgid "Yes, delete it"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:728
+#: inc/cpcff_admin_int_message_list.inc.php:746
 msgid "You are about to delete the item with id: "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:728
+#: inc/cpcff_admin_int_message_list.inc.php:746
 msgid "in the form: "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:728
+#: inc/cpcff_admin_int_message_list.inc.php:746
 msgid "Are you sure that you want to delete this item?"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:749
+#: inc/cpcff_admin_int_message_list.inc.php:767
 msgid "Delete entries"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:752
+#: inc/cpcff_admin_int_message_list.inc.php:770
 msgid "You are about to delete the checked item(s) with id(s): "
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:752
+#: inc/cpcff_admin_int_message_list.inc.php:770
 msgid "Are you sure that you want to delete the item(s)?"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:765
+#: inc/cpcff_admin_int_message_list.inc.php:783
 msgid "Please select at least one item to delete."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:775
+#: inc/cpcff_admin_int_message_list.inc.php:793
 msgid ""
 "Are you sure that you want to delete all items from all the forms? Please "
 "note that you will not be able to recover them."
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:775
+#: inc/cpcff_admin_int_message_list.inc.php:793
 msgid "Enter the <b>\"delete\"</b> word to confirm:"
 msgstr ""
 
-#: inc/cpcff_admin_int_message_list.inc.php:780
+#: inc/cpcff_admin_int_message_list.inc.php:798
 msgid "Please enter the \"delete\" word to confirm."
 msgstr ""
 
@@ -2932,139 +2932,139 @@ msgid "OpenAI"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:64
-msgid "GPT-6.2 Astra (Most Capable)"
+msgid "GPT-6.3 Astra (Most Capable)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:70
-msgid "GPT-6.2 Sol (Coding and Reasoning)"
+msgid "GPT-6.2 Astra (Advanced Reasoning)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:76
-msgid "GPT-6 Astra (Previous Generation)"
+msgid "GPT-6.2 Sol (Coding and Reasoning)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:82
-msgid "GPT-6.1 Sol (Coding and Reasoning)"
+msgid "GPT-6 Astra (Previous Generation)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:88
-msgid "GPT-6.1 Terra (Balanced)"
+msgid "GPT-6.1 Sol (Coding and Reasoning)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:94
-msgid "GPT-6 Sol (Coding and Agentic)"
+msgid "GPT-6.1 Terra (Balanced)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:100
-msgid "GPT-6 Luna (Efficient)"
+msgid "GPT-6 Sol (Coding and Agentic)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:106
-msgid "GPT-5.6 Sol (Flagship)"
+msgid "GPT-6 Luna (Efficient)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:112
-msgid "GPT-5.6 Terra (Balanced)"
+msgid "GPT-5.6 Sol (Flagship)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:118
-msgid "GPT-5.6 Luna (Fast and Cheap)"
+msgid "GPT-5.6 Terra (Balanced)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:124
-msgid "GPT-5.5 Pro"
+msgid "GPT-5.6 Luna (Fast and Cheap)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:130
-msgid "GPT-5.5"
+msgid "GPT-5.5 Pro"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:136
-msgid "GPT-5.4 Pro"
+msgid "GPT-5.5"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:142
-msgid "GPT-5.4"
+msgid "GPT-5.4 Pro"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:148
+msgid "GPT-5.4"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:154
 msgid "GPT-5.4 Mini"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:156
+#: inc/cpcff_ai_requests.inc.php:162
 msgid "Anthropic (Claude)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:161
+#: inc/cpcff_ai_requests.inc.php:167
 msgid "Claude Fable 5.2 (Most Powerful)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:167
+#: inc/cpcff_ai_requests.inc.php:173
 msgid "Claude Opus 5.5 (Most Capable)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:173
+#: inc/cpcff_ai_requests.inc.php:179
 msgid "Claude Sonnet 5.5 (Recommended)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:179
+#: inc/cpcff_ai_requests.inc.php:185
 msgid "Claude Haiku 5.5 (Fast)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:185
+#: inc/cpcff_ai_requests.inc.php:191
 msgid "Claude Fable 5.1 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:191
+#: inc/cpcff_ai_requests.inc.php:197
 msgid "Claude Fable 5 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:197
+#: inc/cpcff_ai_requests.inc.php:203
 msgid "Claude Opus 5 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:203
+#: inc/cpcff_ai_requests.inc.php:209
 msgid "Claude Sonnet 5 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:209
+#: inc/cpcff_ai_requests.inc.php:215
 msgid "Claude Opus 4.8 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:215
+#: inc/cpcff_ai_requests.inc.php:221
 msgid "Claude Opus 4.7 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:221
+#: inc/cpcff_ai_requests.inc.php:227
 msgid "Claude Opus 4.6 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:227
+#: inc/cpcff_ai_requests.inc.php:233
 msgid "Claude Sonnet 4.6 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:233
-msgid "Claude Opus 4.5 (Legacy)"
+#: inc/cpcff_ai_requests.inc.php:239
+msgid "Claude Opus 4.5 (Deprecated)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:239
+#: inc/cpcff_ai_requests.inc.php:245
 msgid "Claude Haiku 4.5 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:247
+#: inc/cpcff_ai_requests.inc.php:253
 msgid "Google (Gemini)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:252
+#: inc/cpcff_ai_requests.inc.php:258
 msgid "Gemini 4 Carbon (Most Powerful)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:258
-msgid "Gemini 4 Neon (Fast Advanced Reasoning)"
-msgstr ""
-
 #: inc/cpcff_ai_requests.inc.php:264
-msgid "Gemini 4 Argon (Advanced Reasoning)"
+msgid "Gemini 4 Neon (Fast Advanced Reasoning)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:270
@@ -3092,86 +3092,90 @@ msgid "MiniMax"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:307
-msgid "MiniMax M3.1 Flash (Advanced Coding)"
+msgid "MiniMax M4 (Most Capable)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:313
+msgid "MiniMax M3.1 Flash (Advanced Coding)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:319
 msgid "MiniMax M3"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:321
+#: inc/cpcff_ai_requests.inc.php:327
 msgid "Kimi (Moonshot AI)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:326
+#: inc/cpcff_ai_requests.inc.php:332
 msgid "Kimi K3.1 Pro (Latest)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:332
+#: inc/cpcff_ai_requests.inc.php:338
 msgid "Kimi K3.1 Pro Highspeed (Fast)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:338
+#: inc/cpcff_ai_requests.inc.php:344
 msgid "Kimi K3"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:346
+#: inc/cpcff_ai_requests.inc.php:352
 msgid "DeepSeek"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:351
+#: inc/cpcff_ai_requests.inc.php:357
 msgid "DeepSeek V4.1 Flash"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:357
+#: inc/cpcff_ai_requests.inc.php:363
 msgid "DeepSeek V4 Pro"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:378
+#: inc/cpcff_ai_requests.inc.php:384
 msgid "WordPress AI Connector"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:507
+#: inc/cpcff_ai_requests.inc.php:523
 msgid "Unknown provider"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:533 inc/cpcff_ai_requests.inc.php:536
+#: inc/cpcff_ai_requests.inc.php:549 inc/cpcff_ai_requests.inc.php:552
 msgid "WordPress AI inference is not available"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:620
+#: inc/cpcff_ai_requests.inc.php:636
 msgid "Invalid OpenAI response"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:647
+#: inc/cpcff_ai_requests.inc.php:663
 msgid "OpenAI refused the request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:664
+#: inc/cpcff_ai_requests.inc.php:680
 msgid "OpenAI response was not completed: "
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:706
+#: inc/cpcff_ai_requests.inc.php:722
 msgid "Failed OpenAI request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:778
+#: inc/cpcff_ai_requests.inc.php:794
 msgid "Failed Gemini request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:843
+#: inc/cpcff_ai_requests.inc.php:859
 msgid "Failed MiniMax request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:922
+#: inc/cpcff_ai_requests.inc.php:938
 msgid "Failed Claude request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:987
+#: inc/cpcff_ai_requests.inc.php:1003
 msgid "Failed Kimi request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:1052
+#: inc/cpcff_ai_requests.inc.php:1068
 msgid "Failed DeepSeek request"
 msgstr ""
 

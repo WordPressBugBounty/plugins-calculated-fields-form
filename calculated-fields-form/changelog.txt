@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 5.6.1.1 =
+
+* Improved the form creation module with a modern, refreshed design.
+* Improved the email reply module in the Entries section.
+
 = 5.6.1.0 =
 
 * Fixes an issue that prevented the forms from being displayed when the site sends more than one Content-Security-Policy header.

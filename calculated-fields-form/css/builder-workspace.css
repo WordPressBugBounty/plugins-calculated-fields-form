@@ -109,7 +109,7 @@
 .cff-workspace-ready #fbuilder .fields {padding: 10px 12px 12px; margin-top: 6px; margin-bottom: 6px; border-radius: 6px; border-color: transparent;}
 .cff-workspace-ready #fbuilder .fields:hover {border-color: var(--cff-accent-border);}
 .cff-workspace-ready #fbuilder .fields::before {padding: 2px 6px; margin: 0 0 8px; border: 0; border-radius: 4px; font-size: 10px; line-height: 1.5; text-shadow: none; color: #47515d;}
-.cff-workspace-ready #fbuilder #fieldlist:empty {display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 16px 20px 46px;}
+.cff-workspace-ready #fbuilder #fieldlist:empty {display: flex; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; padding: 46px 20px 16px;}
 .cff-workspace-ready #fbuilder .fieldscontainer:empty::before {transform: translateY(-15px);}
 .cff-workspace-ready #fbuilder #fieldlist:empty::before {position: static; display: block; flex: 0 0 auto; width: 100%; max-width: 100%; height: auto; min-height: 0; margin: 0; transform: none; padding: 0; box-sizing: border-box; color: var(--cff-muted); font-size: 18px; line-height: 1.5; background: none;}
 .cff-workspace-ready #fbuilder #fieldlist:empty::after {content: ''; display: block; flex: 0 1 180px; width: min(320px, 100%); min-height: 0; background: url(no-fields.svg) center / contain no-repeat;}
