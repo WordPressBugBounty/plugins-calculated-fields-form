@@ -241,6 +241,10 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 			// Replace the shortcodes into the text widgets.
 			if ( ! $this->_is_admin ) {
 				add_filter( 'widget_text', 'do_shortcode' );
+			} else {
+				// Includes the Dashboard widget
+				require_once CP_CALCULATEDFIELDSF_BASE_PATH.'/inc/cpcff_widgets.inc.php';
+				add_action( 'wp_dashboard_setup', array($this, 'dashboard_widgets') );
 			}
 		} // End widgets_init.
 
@@ -378,6 +382,20 @@ if ( ! class_exists( 'CPCFF_MAIN' ) ) {
 				}
 			}
 		} // End admin_pages.
+
+		/**
+		 * Loads the dashboard widgets
+		 *
+		 * Checks if the corresponding class exists and creates it.
+		 *
+		 * @since 1.0.178
+		 *
+		 * @return void.
+		 */
+		public function dashboard_widgets()
+		{
+			if(class_exists('CPCFF_DASHBOARD_WIDGET')) new CPCFF_DASHBOARD_WIDGET();
+		} // End dashboard_widgets
 
 		/**
 		 * Loads the javascript and style files.

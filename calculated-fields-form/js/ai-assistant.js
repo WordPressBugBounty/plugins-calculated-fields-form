@@ -1032,7 +1032,7 @@ function populateModelOptions(provider) {
 
     // Add new options
     for (let model in models) {
-        if ( models[model]['ai-assistance'] == false ) continue;
+        if ( models[model]['ai-assistant'] == false ) continue;
         const option = document.createElement('option');
         option.value = model;
         option.textContent = models[model]['title'];

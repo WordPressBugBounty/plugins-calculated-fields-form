@@ -1,5 +1,13 @@
 == Changelog ==
 
+= 5.6.1.2 =
+
+* Added a dashboard widget for faster access to form submissions.
+* Added PDF file deletion controls to the PDF Generator settings (Platinum plugin distribution).
+* Improved the form builder.
+* Kept links visible in the entries list even when entries are collapsed.
+* Fixed a minor issue in the AI Assistant.
+
 = 5.6.1.1 =
 
 * Improved the form creation module with a modern, refreshed design.

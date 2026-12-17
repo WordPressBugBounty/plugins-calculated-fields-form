@@ -176,7 +176,7 @@ body:has(.cff-button-drag, #fbuilder .ui-sortable-helper) .cff-insertion-points 
 .cff-workspace-ready .cff-save-controls-frame {padding: 12px 0; color: var(--cff-muted); font-size: 11px;}
 .cff-workspace-ready .cff-metabox:not(.cff-editor-extension-content *) {margin-right: 0; border: 1px solid var(--cff-line); border-radius: 9px; overflow: hidden; scroll-margin-top: 48px;}
 .cff-workspace-ready .cff-metabox > .hndle {background: white; padding: 14px 16px; color: var(--cff-ink);}
-.cff-workspace-ready :is(button, a, input, select, textarea, [tabindex]):focus-visible {outline: 2px solid var(--cff-accent); outline-offset: 2px;}
+.cff-workspace-ready :is(button, a, input, select, textarea, [tabindex]):focus-visible {outline: 2px solid var(--cff-accent); outline-offset: -2px; box-shadow:none;}
 .cff-workspace-ready #tabs :is(.groupBox, .dependenciesBox, .datasourceSet, .choicesSet) {border: 1px solid var(--cff-line); border-radius: 6px; padding: 10px; background: #f8fafc; font-size: 13px;}
 .cff-workspace-ready #tabs :is(input[type="text"], input[type="number"], input[type="url"], select) {font-size: 13px; min-height: 34px; border-color: #b7c0cb; border-radius: 5px;}
 /* Keep the selected dependency operator readable in the field inspector. */

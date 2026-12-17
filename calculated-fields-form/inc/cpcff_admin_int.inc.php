@@ -88,7 +88,8 @@ if (isset($_SERVER['REQUEST_METHOD']) && 'POST' == $_SERVER['REQUEST_METHOD'] &&
 }
 
 $message = '';
-if ('POST' == $_SERVER['REQUEST_METHOD'] && isset($_POST['cp_calculatedfieldsf_post_options']) && !empty($GLOBALS['cpcff_form_settings_save_results'][(int) CP_CALCULATEDFIELDSF_ID])) {
+$cff_settings_saved = 'POST' == $_SERVER['REQUEST_METHOD'] && isset($_POST['cp_calculatedfieldsf_post_options']) && !empty($GLOBALS['cpcff_form_settings_save_results'][(int) CP_CALCULATEDFIELDSF_ID]);
+if ( $cff_settings_saved ) {
 	if ( $cff_modern_builder ) {
 		?>
 		<div id="setting-error-settings_updated" class="updated settings-error cff-admin-message inline cff-modern-save-notice" role="status">
@@ -119,7 +120,14 @@ $section_nav_bar = '<div class="cff-navigation-sections-menu">
  </div>';
 ?>
 <?php if ( $cff_modern_builder ) : ?><div class="cff-builder-loading-message" role="status"><?php esc_html_e( 'Loading form builder...', 'calculated-fields-form' ); ?></div><?php endif; ?>
-<div class="wrap cff-form-builder-backend"<?php if ( $cff_modern_builder ) echo ' data-cff-workspace'; ?>>
+<div class="wrap cff-form-builder-backend"<?php
+if ( $cff_modern_builder ) {
+	echo ' data-cff-workspace';
+	if ( $cff_settings_saved ) {
+		echo ' data-cff-settings-saved';
+	}
+}
+?>>
     <div class="cff-navigation-main-menu" style="margin-bottom:10px;">
         <a href="admin.php?page=cp_calculated_fields_form_sub_new" class="button-primary"><?php esc_html_e('Add New', 'calculated-fields-form'); ?></a>
         <a href="admin.php?page=cp_calculated_fields_form" class="button-secondary"><?php esc_html_e('Back to forms list...', 'calculated-fields-form'); ?></a>

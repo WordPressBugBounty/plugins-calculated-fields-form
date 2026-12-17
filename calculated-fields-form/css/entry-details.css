@@ -1,0 +1,114 @@
+/* Entry details in the Entries list and the dashboard widget. */
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-data-handle {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border: 1px solid var(--cff-entries-line, #d4dae2);
+    border-radius: var(--cff-entries-control-radius, 6px);
+    background: white;
+    color: var(--wp-admin-theme-color);
+    cursor: pointer;
+}
+
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-data-handle:hover {
+    background: var(--cff-entries-tint, color-mix(in srgb, var(--wp-admin-theme-color) 6%, white));
+}
+
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-data-handle::before {
+    width: 7px;
+    height: 7px;
+    rotate: 45deg;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    content: "";
+}
+
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-data.cff-event-show-details > .cff-event-data-handle::before {
+    rotate: 225deg;
+}
+
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-data-details {
+    max-height: 2.9em;
+    overflow: hidden;
+    line-height: 1.45;
+}
+
+:where(.cff-entries-backend, #cp_calculatedfieldsf_dashboard_widgets) .cff-event-show-details .cff-event-data-details {
+    max-height: none;
+    overflow: visible;
+}
+
+.cff-entries-backend .cff-event-data {
+    display: grid;
+    grid-template: "toggle details" ". files" ". footer" / auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
+    max-inline-size: calc(100cqi - 24px);
+    padding: 8px 10px;
+    border: 1px solid var(--cff-entries-line);
+    border-radius: var(--cff-entries-control-radius);
+    /* background: var(--cff-entries-subtle); */
+    overflow-wrap: anywhere;
+}
+
+.cff-entries-backend .cff-events-list.cff-event-show-details .cff-event-data {
+    grid-template: "details" "files" "footer" / minmax(0, 1fr);
+}
+
+.cff-entries-backend .cff-event-file-links {
+    grid-area: files;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 6px 0 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.cff-entries-backend .cff-event-file-links > li {
+    min-width: 0;
+    margin: 0;
+}
+
+.cff-entries-backend .cff-event-data-footer {
+    display: none;
+    grid-area: footer;
+}
+
+.cff-entries-backend .cff-event-show-details .cff-event-data-footer {
+    display: block;
+}
+
+.cff-entries-backend .cff-event-data img {
+    max-width: 100%;
+}
+
+.cff-entries-backend .cff-event-data-handle {
+    grid-area: toggle;
+}
+
+.cff-entries-backend .cff-event-data-handle hr,
+.cff-entries-backend .cff-events-list.cff-event-show-details .cff-event-data-handle {
+    display: none;
+}
+
+.cff-entries-backend .cff-event-data-details {
+    grid-area: details;
+}
+
+#cp_calculatedfieldsf_dashboard_widgets * {
+    word-break: break-word;
+}
+
+#cp_calculatedfieldsf_dashboard_widgets img {
+    max-width: 100%;
+}
+
+#cp_calculatedfieldsf_dashboard_widgets .cff-event-data {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
+}

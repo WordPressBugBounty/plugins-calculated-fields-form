@@ -1,4 +1,4 @@
-	$.fbuilder['version'] = '5.6.1.1';
+	$.fbuilder['version'] = '5.6.1.2';
 	$.fbuilder['controls'] = $.fbuilder['controls'] || {};
 	$.fbuilder['forms'] = $.fbuilder['forms'] || {};
 	$.fbuilder['css'] = $.fbuilder['css'] || {};

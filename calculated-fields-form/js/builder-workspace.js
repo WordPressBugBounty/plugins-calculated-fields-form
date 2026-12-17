@@ -618,7 +618,8 @@
 
 				var footer = element('div', 'cff-editor-footer');
 				var context = element('span', 'cff-editor-context', labels.selectField);
-				var status = element('span', 'cff-editor-status', document.querySelector('#setting-error-settings_updated') ? labels.saved : labels.ready);
+				var settingsSaved = root.hasAttribute('data-cff-settings-saved');
+				var status = element('span', 'cff-editor-status', settingsSaved ? labels.saved : labels.ready);
 				status.setAttribute('role', 'status');
 				footer.appendChild(context);
 				footer.appendChild(status);
@@ -1067,7 +1068,7 @@
 				var remembered, rememberedSubsection;
 				// Resume the active section after saving; normal entries start at Fields.
 				try {
-					if (document.querySelector('#setting-error-settings_updated')) {
+					if (settingsSaved) {
 						remembered = sessionStorage.getItem(storageKey) || sessionStorage.getItem(legacyStorageKey);
 						rememberedSubsection = sessionStorage.getItem(subsectionStorageKey);
 					}

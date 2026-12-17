@@ -277,10 +277,18 @@ if(!class_exists('CPCFF_SUBMISSIONS'))
 				array('%d')
 			);
 
-            /**
-			 * Action called when a submission is deleted, the submission ID is passed as parameter
-			 */
-			do_action( 'cpcff_delete_submission', $submission_id );
+			if ( $deleted_rows ) {
+				$form_id = $obj->formid ?? 0;
+
+				/**
+				 * Fires after the attempt to delete a submission.
+				 *
+				 * @param int $submission_id Submission ID.
+				 * @param int $form_id Form ID of the deleted submission, or 0 if unavailable.
+				 */
+				do_action( 'cpcff_delete_submission', $submission_id, $form_id );
+
+			}
 
 			// Removes the submission from the list
 			unset(self::$_submissions_cache[$submission_id]);

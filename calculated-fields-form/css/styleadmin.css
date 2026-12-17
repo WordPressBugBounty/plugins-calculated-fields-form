@@ -283,6 +283,7 @@
 .cff-active-column{border:1px solid #0073aa; padding:5px;display:inline-block;}
 #fbuilder{height:790px;overflow:auto;position:relative;display:flex;flex-flow:column;}
 #fbuilder .fields{border:1px solid #e0e0e0;padding:3px 10px 10px 10px;margin:6px 1px;display:block;position:relative;background:white;border-radius:3px;}
+#fbuilder .fields *{overflow-wrap:break-word}
 #fbuilder .dfield input[type="text"],
 #fbuilder .dfield input[type="number"],
 #fbuilder .dfield input[type="password"],
@@ -869,6 +870,9 @@ a.helpfbuilder{/* font-size:80%; */text-decoration:underline;color:#00f;cursor:p
 }
 
 .form-builder #tabs label{ font-size:12px !important; display:block;margin-top:10px;}
+.form-builder #tabs .cff-field-settings-tab-body-basic label[for]:not(:has(> input)) {
+    margin-bottom: 3px;
+}
 
 #fbuilder .ui-state-highlight { height: 65px; line-height: 65px; border-radius:2px; opacity:.7; border-color: var(--cff-container-highlight-border-color); background: var(--cff-container-highlight-color); width:100%;}
 
@@ -1228,13 +1232,13 @@ body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_a
     color: #1d2327;
 }
 
-.cff-entries-backend .cff-events-actions input[onclick^="cp_deleteMessageItem("]:not(:disabled) {
+.cff-entries-backend .cff-events-actions input.cff-delete-entry:not(:disabled) {
     border-color: #b32d2e;
     background: white;
     color: #b32d2e;
 }
 
-.cff-entries-backend .cff-events-actions input[onclick^="cp_deleteMessageItem("]:not(:disabled):is(:hover, :focus, :active) {
+.cff-entries-backend .cff-events-actions input.cff-delete-entry:not(:disabled):is(:hover, :focus, :active) {
     border-color: #8a2424;
     background: #fcf0f1;
     color: #8a2424;
@@ -1245,101 +1249,6 @@ body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_a
     border-top: 0 !important;
     border-bottom-color: var(--cff-entries-line) !important;
     background: white;
-}
-
-.cff-entries-backend .cff-event-data {
-    display: grid;
-    grid-template: "toggle details" ". files" ". footer" / auto minmax(0, 1fr);
-    align-items: start;
-    column-gap: 10px;
-    max-inline-size: calc(100cqi - 24px);
-    padding: 8px 10px;
-    border: 1px solid var(--cff-entries-line);
-    border-radius: var(--cff-entries-control-radius);
-    /* background: var(--cff-entries-subtle); */
-    overflow-wrap: anywhere;
-}
-
-.cff-entries-backend .cff-event-data-handle {
-    display: grid;
-    grid-area: toggle;
-    place-items: center;
-    min-width: var(--cff-entries-control-height);
-    min-height: var(--cff-entries-control-height);
-    border: 1px solid var(--cff-entries-line);
-    border-radius: var(--cff-entries-control-radius);
-    background: white;
-    color: var(--wp-admin-theme-color);
-    cursor: pointer;
-}
-
-.cff-entries-backend .cff-event-data-handle:hover {
-    background: var(--cff-entries-tint);
-}
-
-.cff-entries-backend .cff-event-data-handle hr {
-    display: none;
-}
-
-.cff-entries-backend .cff-event-data-handle::before {
-    width: 7px;
-    height: 7px;
-    rotate: 45deg;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    content: "";
-}
-
-.cff-entries-backend .cff-event-data.cff-event-show-details > .cff-event-data-handle::before {
-    rotate: 225deg;
-}
-
-.cff-entries-backend .cff-events-list.cff-event-show-details .cff-event-data {
-    grid-template: "details" "files" "footer" / minmax(0, 1fr);
-}
-
-.cff-entries-backend .cff-events-list.cff-event-show-details .cff-event-data-handle {
-    display: none;
-}
-
-.cff-entries-backend .cff-event-data-details {
-    grid-area: details;
-    max-height: 2.9em;
-    overflow: hidden;
-    line-height: 1.45;
-}
-
-.cff-entries-backend .cff-event-file-links {
-    grid-area: files;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    margin: 6px 0 0;
-    padding: 0;
-    line-height: 1.5;
-}
-
-.cff-entries-backend .cff-event-file-links > li {
-    min-width: 0;
-    margin: 0;
-}
-
-.cff-entries-backend .cff-event-data-footer {
-    display: none;
-    grid-area: footer;
-}
-
-.cff-entries-backend .cff-event-show-details .cff-event-data-details {
-    max-height: none;
-    overflow: visible;
-}
-
-.cff-entries-backend .cff-event-show-details .cff-event-data-footer {
-    display: block;
-}
-
-.cff-entries-backend .cff-event-data img {
-    max-width: 100%;
 }
 
 .cff-entries-backend > p.submit:has(> [name="pbutton"]) {
@@ -1360,31 +1269,6 @@ body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_a
 
 body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_action_dialog > div:has(> button) {
     flex-wrap: wrap;
-}
-
-#cff-entry-reply-dialog {
-    width: min(520px, calc(100% - 32px));
-    padding: 20px;
-    color: #1d2327;
-    border: 1px solid var(--cff-entries-line);
-    border-radius: 8px;
-}
-
-#cff-entry-reply-dialog h2 {
-    margin-top: 0;
-}
-
-#cff-entry-reply-dialog textarea,
-#cff-entry-reply-dialog progress {
-    width: 100%;
-}
-
-.cff-entry-reply-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 12px;
 }
 
 @media (max-width: 600px) {
