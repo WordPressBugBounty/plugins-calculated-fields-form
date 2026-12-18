@@ -1373,9 +1373,11 @@ body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_a
 .cff-server-side-equation-controls{margin-top:10px;margin-bottom:10px;}
 .cff-server-side-equation-controls button{margin: 0 2px 2px 0 !important; padding-top: 0px !important; padding-bottom:0px !important;min-height: 30px !important; line-height: 30px !important; height: 30px !important;font-size: 12px !important;}
 .cff-settings-hint-red,
-#request_cost_equation:placeholder-shown{border:2px solid #d9534f;}
+#request_cost_equation:required:placeholder-shown,
+#request_cost_sum[aria-invalid="true"] + .select2 .select2-selection{border:2px solid #d9534f;}
 #request_cost_validation_danger{color:#d9534f;}
-#request_cost_equation_invalid_warning{color:#d9534f;}
+.cff-price-validation-notice.notice.inline{margin:10px 0;}
+.cff-price-validation-notice strong:not(:empty){display:block;margin-bottom:3px;}
 #request_cost_equation_empty_notice{border: 1px dotted #888888;padding:10px;margin-top:10px;}
 
 /**** Market Place ****/

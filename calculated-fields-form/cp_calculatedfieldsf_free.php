@@ -3,7 +3,7 @@
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.2
+ * Version: 5.6.1.3
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.2' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.3' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -59,6 +59,7 @@ require_once 'inc/cpcff_mcp_server.inc.php'; // WordPress MCP
 CPCFF_MAIN::instance(); // Main plugin's object.
 
 add_action( 'init', 'cp_calculated_fields_form_check_posted_data', 99 );
+add_action( 'wp_ajax_cff_validate_request_cost_equation', 'cp_calculatedfieldsf_validate_request_cost_equation' );
 add_action( 'init', 'cp_calculated_fields_form_direct_form_access', 99 );
 add_action( 'init', function(){
 	add_filter( 'get_post_metadata', function( $v, $object_id, $meta_key, $single, $meta_type = '' ){
@@ -920,6 +921,29 @@ function cp_calculated_fields_form_check_posted_data() {
 			}
 		}
 	}
+}
+
+function cp_calculatedfieldsf_validate_request_cost_equation()
+{
+	check_ajax_referer( 'cff-form-settings', '_cpcff_nonce' );
+	if ( ! current_user_can( apply_filters( 'cpcff_forms_edition_capability', 'manage_options' ) ) ) {
+		wp_send_json_error( null, 403 );
+	}
+
+	$params = array_intersect_key( $_POST, array(
+		'cp_calculatedfieldsf_id' => '',
+		'form_structure' => '',
+		'request_cost' => '',
+		'request_cost_equation' => '',
+	) );
+	if ( count( array_filter( $params, 'is_string' ) ) !== 4 || ! absint( $params['cp_calculatedfieldsf_id'] ) ) {
+		wp_send_json_error( null, 400 );
+	}
+
+	$params['form_structure'] = CPCFF_AUXILIARY::clean_bom( $params['form_structure'] );
+	$params = CPCFF_AUXILIARY::stripcslashes_recursive( $params );
+	$form = CPCFF_MAIN::instance()->get_form( absint( $params['cp_calculatedfieldsf_id'] ) );
+	wp_send_json_success( $form->validate_request_cost_equation( $params ) );
 }
 
 function cp_calculatedfieldsf_save_options() {

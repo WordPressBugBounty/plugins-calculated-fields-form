@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.2
+Stable tag: 5.6.1.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,13 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.1.3 =
+
+* Improved payment settings validation when saving or previewing a form. Both form builders now explain what needs to be corrected and take you to the relevant setting. Thanks to Aditya Merchant, and WPScan and Jetpack team for the report.
+* Fixed unexpected scroll jumps when switching template categories on the Create New Form screen.
+* Improved button icon contrast on hover in the Fields tab of the modern form builder.
+* Fixed a display issue where a payment field could overlap the More menu.
+
 = 5.6.1.2 =
 
 * Added a dashboard widget for faster access to form submissions.
@@ -500,7 +507,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Improves the layout of the Entries screen.
 * Turns email addresses in form submissions into clickable email links. In browsers with the Prompt API enabled, such as Chrome, users can draft replies using the browser’s local AI model.
 * Keeps the selected subsection open in Settings, Payments, and Add-ons after saving the form settings.
-
-= 5.6.0.8 =
-
-* MCP: Enhaces the form generation process allowing the agents to enter the errors and general texts.

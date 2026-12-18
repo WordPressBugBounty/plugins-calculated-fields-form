@@ -79,13 +79,6 @@
                                 $.fbuilder.reloadItems({'field':e.data.obj});
                             }
 						});
-					$(document).on("click", ".cff-equation-editor-form-preview", function(e) {
-							e.stopPropagation();
-							e.preventDefault();
-							$.fbuilder.preview(document.getElementById("sEq"));
-						});
-					$(document).on('click', '.cff-light-modal-close-icon', function(){$('[id="cff-advanced-equation-editor"]').remove();$(this).remove(); if ('lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();});
-					$(document).on('keyup', function(e){if(e.key === 'Escape') $('.cff-light-modal-close-icon').trigger('click');});
 					$("#sAdvancedEditor").on("click", {obj: this}, function(e)
 						{
 							$(window).off('message');
@@ -108,8 +101,27 @@
 							'<div class="cff-light-modal-close-icon" aria-label="close" title="Close"><a href="javascript:void(0);" class="cff-equation-editor-form-preview">Preview</a> | Save & Close</div>',
 							eq = e.data.obj.eq;
 
-							$('body').append(advEditor);
-                            $('[id="cff-advanced-equation-editor"] iframe').on(
+							const form = document.getElementById('cpformconf');
+							const modal = $(advEditor).appendTo('body');
+							const controls = modal.filter('.cff-light-modal-close-icon');
+							function closeEditor() {
+								form.removeEventListener('cff-payment-settings-invalid', closeEditor);
+								document.removeEventListener('keyup', closeOnEscape);
+								modal.remove();
+								if ('lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
+							}
+							function closeOnEscape(event) {
+								if (event.key === 'Escape') closeEditor();
+							}
+							form.addEventListener('cff-payment-settings-invalid', closeEditor);
+							document.addEventListener('keyup', closeOnEscape);
+							controls.on('click', closeEditor);
+							controls.find('.cff-equation-editor-form-preview').on('click', function(event){
+								event.stopPropagation();
+								event.preventDefault();
+								$.fbuilder.preview(this);
+							});
+                            modal.find('iframe').on(
 								'load',
 								function(){
 									var args = {};

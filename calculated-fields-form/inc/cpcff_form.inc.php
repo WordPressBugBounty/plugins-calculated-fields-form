@@ -582,7 +582,7 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 		 * with, so the equation can be validated against the fields it is going to have.
 		 *
 		 * @param array $params The posted settings.
-		 * @return array The fields, indexed by name.
+		 * @return array|false The fields indexed by name, or false for invalid field properties.
 		 */
 		private function posted_fields( $params )
 		{
@@ -593,9 +593,20 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 			foreach ( $structure[0] as $field ) {
 				if ( is_array( $field ) ) $field = (object) $field;
 				if ( ! is_object( $field ) || ! isset( $field->name ) || $field->name === '' ) continue;
+				if ( ! is_string( $field->name ) || ! is_string( $field->ftype ?? '' ) ) return false;
 				$fields[ $field->name ] = $field;
 			}
 			return $fields;
+		}
+
+		public function validate_request_cost_equation( $params )
+		{
+			$equation = $params['request_cost_equation'] ?? '';
+			if ( ! is_string( $equation ) || trim( $equation ) === '' ) return false;
+			$fields = $this->posted_fields( $params );
+			return $fields !== false && CPCFF_PRICE_CHECK::validate_equation(
+				trim( $equation ), $fields, $params['request_cost'] ?? '', $this
+			);
 		}
 
 		public function save_settings( $params ) {
@@ -609,9 +620,7 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 				return false;
 			}
 			$equation = trim( $equation );
-			$equation_valid = $equation !== '' && CPCFF_PRICE_CHECK::validate_equation(
-				$equation, $this->posted_fields( $params ), $params['request_cost'] ?? '', $this
-			);
+			$equation_valid = $this->validate_request_cost_equation( $params );
 
 			foreach ( $params as $i => $v ) {
 				if ( 'request_cost_equation' === $i ) continue;

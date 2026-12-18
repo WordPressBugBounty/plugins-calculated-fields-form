@@ -897,7 +897,7 @@
 					remember();
 				}
 
-				function openTarget(hash) {
+				function openTarget(hash, focusHeading) {
 					if (hash === '#cpformconf' || hash === '#metabox_form_structure') { showSection('fields'); return true; }
 					if (!/^#[\w-]+$/.test(hash)) return false;
 					var target = document.getElementById(hash.slice(1));
@@ -906,9 +906,10 @@
 					if (!panel) return false;
 					var id = Object.keys(panels).find(function (key) { return panels[key].node === panel; });
 					showSection(id);
-					revealTarget(target, id);
+					revealTarget(target, id, focusHeading);
 					return true;
 				}
+				root.cffOpenSettingsTarget = openTarget;
 				root.addEventListener('click', function (event) {
 					var anchor = event.target.closest('a[href^="#"]');
 					if (anchor && openTarget(anchor.getAttribute('href'))) event.preventDefault();
@@ -981,6 +982,7 @@
 					if (event.target.id !== 'cff-field-search' && !event.target.closest('.cff-editor-tools, .cff-field-inserter, .select2-search')) markChanged();
 				});
 				form.addEventListener('invalid', function (event) {
+					if (event.defaultPrevented) return;
 					var panel = event.target.closest('.cff-editor-settings-panel');
 					if (panel) {
 						var id = Object.keys(panels).find(function (key) { return panels[key].node === panel; });

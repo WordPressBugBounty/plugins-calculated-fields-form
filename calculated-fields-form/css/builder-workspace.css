@@ -95,6 +95,7 @@
     .cff-inserter-option-icon.cff-palette-icon-centered {color: ButtonText; background-image: none;}
 }
 .cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm:hover {background: var(--cff-tint); border-color: var(--cff-accent); color: var(--cff-accent); transform: none; box-shadow: 0 0 0 1px var(--cff-accent);}
+.cff-workspace-ready #metabox_form_structure .ctrlsColumn .itemForm:not([disabled]):hover::before {background-color: white; box-shadow: inset 0 0 0 1px var(--cff-category-accent, var(--cff-accent));}
 .cff-workspace-ready #metabox_form_structure .ctrlsColumn #fCalculated {background: #fff9e8; border-color: #e5c77b;}
 .cff-palette-category .category-description {grid-column: 1 / -1; color: var(--cff-muted); font-size: 11px; line-height: 1.7;}
 .cff-workspace-ready .cff-palette-category[hidden],
@@ -230,6 +231,8 @@ body:has(.cff-workspace-ready) #wpfooter {display: none;}
 body:has(.cff-workspace-ready) .clr-picker {z-index: 100000;}
 /* Select2 appends its dropdown to body, outside the fullscreen editor's stack. */
 body:has(.cff-workspace-ready) > .select2-container--open {z-index: 10010;}
+/* Keep the inline controls below the editor toolbar menus. */
+.cff-workspace-ready #cff-editor-shell .cff-editor-settings-content select.select2-hidden-accessible + .select2-container {z-index: auto;}
 /* Select2 measures its host before settings move into the workspace. */
 .cff-workspace-ready .cff-editor-shell .select2-container {width: 100% !important; max-width: 100%;}
 .cff-workspace-ready .cff-editor-shell .select2-search--inline {max-width: 100%;}

@@ -115,33 +115,6 @@
 		}
 	};
 
-	$.fbuilder[ 'preview' ] = function( e )
-	{
-		if ( 'cff_form_preview_window_flag' in window ) return;
-		cff_form_preview_window_flag = true;
-
-		var w = screen.width*0.8,
-			h = screen.height*0.7,
-			l = screen.width/2 - w/2,
-			t = screen.height/2 - h/2,
-			f  = $( e.form );
-
-		$.fbuilder[ 'delete_form_preview_window' ]();
-		cff_form_preview_window = window.open('', 'cff_form_preview_window', 'resizeable,scrollbars,width='+w+',height='+h+',left='+l+',top='+t),
-
-		f.attr( 'target', 'cff_form_preview_window' );
-		f.attr( 'method', 'POST' );
-		f.append('<input type="hidden" name="preview" value="1" />');
-
-		setTimeout(function(){
-			f.trigger('submit');
-			$.fbuilder['formWasModified'] = false; // Form changes where saved.
-			f.attr( 'target', '_self' ).find( 'input[name="preview"]').remove();
-			delete cff_form_preview_window_flag;
-			cff_form_preview_window.focus();
-		}, 500);
-	};
-
     $.fbuilder['printFields'] = function(){
 		let s = '<span class="separator">|</span>',
 			h = '<style>'+
@@ -819,21 +792,22 @@
 								}
 							});
 
-							$('.cff-editor-extend-shrink, #cff-fullscreen-shrink').on('click', function(){
-                                let e = $(this).closest('.cff-editor-container'),
-                                c = e.closest('.ctrlsColumn');
-								e.toggleClass('fullscreen');
-                                let tab = $('.ctrlsColumn #tabs-3');
-								if(e.hasClass('fullscreen')) {
-                                    tab.css('overflow-y', 'hidden');
-                                    c.css('z-index', 99991);
-                                } else {
-                                    tab.css('overflow-y', 'auto');
-                                    c.css('z-index', 999);
-                                    if ( 'lockToBuilder' in $.fbuilder ) $.fbuilder.lockToBuilder();
-                                }
-                                try { editor.codemirror.refresh(); } catch (e) {}
+							const container = $('#fCustomStyles').closest('.cff-editor-container');
+							function setFullscreen(fullscreen) {
+								container.toggleClass('fullscreen', fullscreen);
+								container.closest('#tabs-3').css('overflow-y', fullscreen ? 'hidden' : 'auto');
+								container.closest('.ctrlsColumn').css('z-index', fullscreen ? 99991 : 999);
+								if (!fullscreen && 'lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
+								try { editor.codemirror.refresh(); } catch (e) {}
+							}
+							container.find('.cff-editor-extend-shrink, #cff-fullscreen-shrink').on('click', function(){
+								setFullscreen(!container.hasClass('fullscreen'));
 							});
+							container.closest('form')
+								.off('cff-payment-settings-invalid.cffCssEditor')
+								.on('cff-payment-settings-invalid.cffCssEditor', function(){
+									if (container[0].isConnected && container.hasClass('fullscreen')) setFullscreen(false);
+								});
 						}
 					}, 300);
 				});
@@ -1035,10 +1009,7 @@
 					document.getElementById('metabox_form_structure').scrollIntoView();
 				});
 
-				$(document).on('click', '.cff-form-builder-extend-shrink [name="cff_shrink_btn"]', function(){
-                    $('#metabox_form_structure').removeClass('fullscreen');
-                    if ( 'lockToBuilder' in $.fbuilder ) $.fbuilder.lockToBuilder();
-				});
+				$(document).on('click', '.cff-form-builder-extend-shrink [name="cff_shrink_btn"]', shrinkBuilder);
 
 				$(document).on('keydown', function(evt){
 					if ( 'Escape' == evt.key ) {
@@ -2886,6 +2857,194 @@
 			}
 		}
 	);
+
+	function shrinkBuilder() {
+		$('#metabox_form_structure').removeClass('fullscreen');
+		if ('lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
+	}
+
+	(function(){
+		const form = document.getElementById('cpformconf');
+		if (!form) return;
+
+		const payment = document.getElementById('metabox_payment_settings');
+		const gateways = document.getElementById('cff-payment-gateways-accordion');
+		const checksum = document.getElementById('request_cost_sum');
+		const equation = document.getElementById('request_cost_equation');
+		const errors = new Map([
+			[checksum, document.getElementById('request_cost_sum_error')],
+			[equation, document.getElementById('request_cost_equation_invalid_warning')]
+		]);
+		const messages = {
+			'required': 'requiredMessage',
+			'invalid-equation': 'invalidMessage',
+			'validation-unavailable': 'requestError'
+		};
+		let checkingEquation = false;
+		let validatedPayload;
+		let startingPreview = false;
+
+		function setError(field, message, preview = false) {
+			const notice = errors.get(field);
+			notice.querySelector('strong').textContent = message ? payment.dataset[preview ? 'previewErrorTitle' : 'saveErrorTitle'] : '';
+			notice.querySelector('span').textContent = message && preview ? payment.dataset.previewErrorContext + ' ' + message : message;
+			notice.style.display = message ? 'block' : 'none';
+			field.classList.toggle('cff-settings-hint-red', !!message);
+			if (message) {
+				field.setAttribute('aria-invalid', 'true');
+				field.setAttribute('aria-describedby', notice.id);
+			} else {
+				field.removeAttribute('aria-invalid');
+				field.removeAttribute('aria-describedby');
+			}
+		}
+
+		function showError(field, reason, preview = false, source = null) {
+			const notice = errors.get(field);
+			setError(field, notice.dataset[messages[reason]], preview);
+			form.dispatchEvent(new CustomEvent('cff-payment-settings-invalid', {
+				bubbles: true,
+				detail: {action: preview ? 'preview' : 'save', field, reason, source}
+			}));
+			const workspace = form.closest('.cff-form-builder-backend');
+			if (!workspace.cffOpenSettingsTarget || !workspace.cffOpenSettingsTarget('#' + notice.id, false)) {
+				if ($('#metabox_form_structure').hasClass('fullscreen')) shrinkBuilder();
+				payment.classList.remove('cff-metabox-closed');
+				payment.classList.add('cff-metabox-opened');
+				notice.scrollIntoView({block: 'center'});
+			}
+			const select2 = field === checksum && field.nextElementSibling;
+			const focusTarget = select2 && select2.matches('.select2') && select2.querySelector('.select2-search__field');
+			requestAnimationFrame(function(){
+				(focusTarget || field).focus({preventScroll: true});
+			});
+		}
+
+		function updateRequirements() {
+			const enabled = gateways.querySelector('.cff-metabox.cff-payment-gateway-enabled');
+			const mode = form.elements.check_request_cost.value;
+			checksum.required = !!enabled && mode === '1';
+			equation.required = !!enabled && mode === '2';
+			errors.forEach(function(notice, field){
+				if (!field.required && field.classList.contains('cff-settings-hint-red')) setError(field, '');
+			});
+		}
+
+		function equationPayload() {
+			return $.param({
+				action: 'cff_validate_request_cost_equation',
+				_cpcff_nonce: form.elements._cpcff_nonce.value,
+				cp_calculatedfieldsf_id: form.elements.cp_calculatedfieldsf_id.value,
+				form_structure: form.elements.form_structure.value,
+				request_cost: form.elements.request_cost.value,
+				request_cost_equation: equation.value
+			});
+		}
+
+		function paymentSettingsComplete(preview, source) {
+			updateRequirements();
+			if (checksum.required && !checksum.selectedOptions.length) {
+				showError(checksum, 'required', preview, source);
+				return false;
+			}
+			if (equation.required && !equation.value.trim()) {
+				showError(equation, 'required', preview, source);
+				return false;
+			}
+			return true;
+		}
+
+		function closePreview(popup) {
+			popup.close();
+			delete window.cff_form_preview_window;
+		}
+
+		function submitPreview(popup, source) {
+			if (popup.closed) return;
+
+			const target = form.getAttribute('target');
+			const marker = $('<input type="hidden" name="preview" value="1">').appendTo(form);
+			const event = $.Event('submit');
+			form.setAttribute('target', 'cff_form_preview_window');
+			try {
+				$(form).trigger(event, [popup, source]);
+			} finally {
+				marker.remove();
+				if (target === null) form.removeAttribute('target');
+				else form.setAttribute('target', target);
+			}
+			if (!event.isDefaultPrevented()) {
+				$.fbuilder.formWasModified = false;
+				popup.focus();
+			} else if (!checkingEquation) {
+				closePreview(popup);
+			}
+		}
+
+		$.fbuilder.preview = function(source){
+			if (startingPreview || checkingEquation || !paymentSettingsComplete(true, source)) return;
+
+			if (window.cff_form_preview_window) closePreview(window.cff_form_preview_window);
+			const width = screen.width * 0.8;
+			const height = screen.height * 0.7;
+			const left = (screen.width - width) / 2;
+			const top = (screen.height - height) / 2;
+			const popup = window.open('', 'cff_form_preview_window', 'resizeable,scrollbars,width=' + width + ',height=' + height + ',left=' + left + ',top=' + top);
+			if (!popup) return;
+
+			window.cff_form_preview_window = popup;
+			startingPreview = true;
+			setTimeout(function(){
+				startingPreview = false;
+				submitPreview(popup, source);
+			}, 500);
+		};
+
+		updateRequirements();
+		new MutationObserver(updateRequirements).observe(gateways, {subtree: true, attributes: true, attributeFilter: ['class']});
+		$(form).on('change', '[name="check_request_cost"]', updateRequirements);
+		$(form).on('input change', '#request_cost_sum, #request_cost_equation', function(){
+			setError(this, '');
+		});
+		form.addEventListener('invalid', function(event){
+			if (!errors.has(event.target)) return;
+			event.preventDefault();
+			showError(event.target, 'required');
+		}, true);
+
+		$(form).on('submit', function(event, previewWindow, previewSource){
+			const preview = !!previewWindow;
+			const submitter = event.originalEvent && event.originalEvent.submitter;
+			const source = preview ? previewSource : submitter;
+			if (startingPreview || checkingEquation || !paymentSettingsComplete(preview, source)) return false;
+			if (equation.required) {
+				const payload = equationPayload();
+				if (validatedPayload !== payload) {
+					checkingEquation = true;
+					function afterValidation(response) {
+						checkingEquation = false;
+						if (previewWindow && previewWindow.closed) return;
+						updateRequirements();
+						if (equation.required && payload === equationPayload()) {
+							if (!response || response.success !== true || response.data !== true) {
+								if (previewWindow) closePreview(previewWindow);
+								showError(equation, response && response.success === true ? 'invalid-equation' : 'validation-unavailable', preview, source);
+								return;
+							}
+							validatedPayload = payload;
+						}
+						if (previewWindow) submitPreview(previewWindow, source);
+						else form.requestSubmit(submitter || undefined);
+						validatedPayload = undefined;
+					}
+					$.ajax({url: ajaxurl, type: 'POST', data: payload, dataType: 'json', timeout: 15000})
+						.done(afterValidation).fail(function(){ afterValidation(null); });
+					return false;
+				}
+			}
+			if (!previewWindow) $.fbuilder.delete_form_preview_window();
+		});
+	})();
 
 	$( '.cff-metabox .hndle' ).on( 'click', function(){
 		var e = $( this ).closest('.cff-metabox');

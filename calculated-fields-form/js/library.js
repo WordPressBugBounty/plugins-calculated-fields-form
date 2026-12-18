@@ -379,6 +379,7 @@ jQuery(function () {
         $('.cff-form-library-active-category').removeClass('cff-form-library-active-category').removeAttr('aria-current');
         $(me).addClass('cff-form-library-active-category').attr('aria-current', 'true');
         formsByText();
+        $('.cff-form-library-main').scrollTop(0);
     };
 
 	function displayAIGenerator(me) {

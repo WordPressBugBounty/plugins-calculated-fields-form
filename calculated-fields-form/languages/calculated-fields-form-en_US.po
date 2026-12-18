@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-17 01:41+0100\n"
-"PO-Revision-Date: 2026-12-17 01:42+0100\n"
+"POT-Creation-Date: 2026-12-18 12:22+0100\n"
+"PO-Revision-Date: 2026-12-18 12:22+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -29,21 +29,21 @@ msgstr ""
 
 #: addons/stripe.checkout.addon.php:97 addons/stripe.checkout.addon.php:208
 #: addons/stripe.checkout.addon.php:224 addons/stripe.checkout.addon.php:240
-#: inc/cpcff_admin_int.inc.php:460 inc/cpcff_admin_int.inc.php:797
-#: inc/cpcff_admin_int.inc.php:989 inc/cpcff_admin_int.inc.php:1001
-#: inc/cpcff_admin_int.inc.php:1129 pagebuilders/divi/divi4/divi.pb.php:70
+#: inc/cpcff_admin_int.inc.php:460 inc/cpcff_admin_int.inc.php:805
+#: inc/cpcff_admin_int.inc.php:997 inc/cpcff_admin_int.inc.php:1009
+#: inc/cpcff_admin_int.inc.php:1137 pagebuilders/divi/divi4/divi.pb.php:70
 msgid "No"
 msgstr ""
 
 #: addons/stripe.checkout.addon.php:98 addons/stripe.checkout.addon.php:211
 #: addons/stripe.checkout.addon.php:227 addons/stripe.checkout.addon.php:243
-#: inc/cpcff_admin_int.inc.php:455 inc/cpcff_admin_int.inc.php:798
-#: inc/cpcff_admin_int.inc.php:984 inc/cpcff_admin_int.inc.php:1006
-#: inc/cpcff_admin_int.inc.php:1128 pagebuilders/divi/divi4/divi.pb.php:71
+#: inc/cpcff_admin_int.inc.php:455 inc/cpcff_admin_int.inc.php:806
+#: inc/cpcff_admin_int.inc.php:992 inc/cpcff_admin_int.inc.php:1014
+#: inc/cpcff_admin_int.inc.php:1136 pagebuilders/divi/divi4/divi.pb.php:71
 msgid "Yes"
 msgstr ""
 
-#: addons/stripe.checkout.addon.php:100 inc/cpcff_admin_int.inc.php:800
+#: addons/stripe.checkout.addon.php:100 inc/cpcff_admin_int.inc.php:808
 msgid ""
 "Note: When \"multiple\" payment methods are active, a radio button appears "
 "in the form for selection."
@@ -116,7 +116,7 @@ msgid ""
 msgstr ""
 
 #: addons/stripe.checkout.addon.php:265 inc/cpcff_admin_int.inc.php:44
-#: inc/cpcff_admin_int.inc.php:772 inc/cpcff_admin_int_list.inc.php:905
+#: inc/cpcff_admin_int.inc.php:780 inc/cpcff_admin_int_list.inc.php:905
 #: inc/cpcff_main.inc.php:265
 msgid "Upgrade"
 msgstr ""
@@ -135,8 +135,8 @@ msgstr ""
 
 #: addons/stripe.checkout.addon.php:293 inc/cpcff_admin_int.inc.php:515
 #: inc/cpcff_admin_int.inc.php:576 inc/cpcff_admin_int.inc.php:636
-#: inc/cpcff_admin_int.inc.php:942 inc/cpcff_admin_int.inc.php:1070
-#: inc/cpcff_admin_int.inc.php:1114 inc/cpcff_admin_int.inc.php:1172
+#: inc/cpcff_admin_int.inc.php:950 inc/cpcff_admin_int.inc.php:1078
+#: inc/cpcff_admin_int.inc.php:1122 inc/cpcff_admin_int.inc.php:1180
 msgid "Up to form structure"
 msgstr ""
 
@@ -144,49 +144,49 @@ msgstr ""
 msgid "The add-on adds support for Stripe Checkout payments"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:221
+#: cp_calculatedfieldsf_free.php:222
 msgid "Form Preview"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:263
+#: cp_calculatedfieldsf_free.php:264
 msgid ""
 "You are submitting the form too quickly, or with invalid data, and are being "
 "identified as a spam bot. Please take more time to fill the form."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:289
+#: cp_calculatedfieldsf_free.php:290
 msgid "Form submissions are currently disabled."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:573 cp_calculatedfieldsf_free.php:591
+#: cp_calculatedfieldsf_free.php:574 cp_calculatedfieldsf_free.php:592
 msgid "The"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:573
+#: cp_calculatedfieldsf_free.php:574
 msgid "value is invalid"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:591
+#: cp_calculatedfieldsf_free.php:592
 msgid "is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:777
+#: cp_calculatedfieldsf_free.php:778
 msgid "The form is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:861
+#: cp_calculatedfieldsf_free.php:862
 msgid "Error saving data! Please try again."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:863
+#: cp_calculatedfieldsf_free.php:864
 msgid "Error debug information: "
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:918
+#: cp_calculatedfieldsf_free.php:919
 msgid "Failed security check"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:963
+#: cp_calculatedfieldsf_free.php:987
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the database structure. Please, go to the plugins "
@@ -195,7 +195,7 @@ msgid ""
 "please <a href=\"https://cff.dwbooster.com/contact-us\">contact us</a></div>"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:975
+#: cp_calculatedfieldsf_free.php:999
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the form structure. Please, try to save the data "
@@ -993,17 +993,17 @@ msgid "Preview"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:200 inc/cpcff_admin_int.inc.php:369
-msgid "Saves the form's structure only, and opens a preview windows"
+msgid "Saves the form's structure and settings and opens a preview window"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:201 inc/cpcff_admin_int.inc.php:368
-#: inc/cpcff_admin_int.inc.php:387 inc/cpcff_admin_int.inc.php:1085
-#: inc/cpcff_admin_int.inc.php:1187
+#: inc/cpcff_admin_int.inc.php:387 inc/cpcff_admin_int.inc.php:1093
+#: inc/cpcff_admin_int.inc.php:1195
 msgid "Save Changes"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:201 inc/cpcff_admin_int.inc.php:368
-#: inc/cpcff_admin_int.inc.php:1085
+#: inc/cpcff_admin_int.inc.php:1093
 msgid "Saves the form's structure and settings"
 msgstr ""
 
@@ -1097,7 +1097,7 @@ msgid "Validation Texts"
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:416 inc/cpcff_admin_int.inc.php:417
-#: inc/cpcff_admin_int.inc.php:644
+#: inc/cpcff_admin_int.inc.php:647
 msgid "Payment Settings"
 msgstr ""
 
@@ -1239,100 +1239,139 @@ msgstr ""
 msgid "Form Processing"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:648
+#: inc/cpcff_admin_int.inc.php:644
+msgid "Changes weren’t saved"
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:645
+msgid "Preview wasn’t opened"
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:646
+msgid "Preview saves your changes first."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:651
 msgid "Request cost"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:661
+#: inc/cpcff_admin_int.inc.php:664
 msgid "Trust whatever comes from the browser"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:662
+#: inc/cpcff_admin_int.inc.php:665
 msgid "Discouraged"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:668
+#: inc/cpcff_admin_int.inc.php:671
 msgid "It is recommended to set a value for the"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:668 inc/cpcff_admin_int.inc.php:751
-#: inc/cpcff_admin_int.inc.php:846
+#: inc/cpcff_admin_int.inc.php:671 inc/cpcff_admin_int.inc.php:759
+#: inc/cpcff_admin_int.inc.php:854
 msgid "Base amount"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:668
+#: inc/cpcff_admin_int.inc.php:671
 msgid ""
 "attribute to ensure that the amount payable never falls below that value."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:669
+#: inc/cpcff_admin_int.inc.php:672
 msgid ""
 "Enable a price check when the price depends on form fields. A base amount "
 "sets a minimum; it does not verify the calculated price."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:676
+#: inc/cpcff_admin_int.inc.php:679
 msgid "Verify against a checksum"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:684
+#: inc/cpcff_admin_int.inc.php:687
 msgid "Recalculate on the server"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:684
+#: inc/cpcff_admin_int.inc.php:687
 msgid "It overwrites the value sent by the browser"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:692
+#: inc/cpcff_admin_int.inc.php:695
 msgid ""
 "The request cost value is validated by the sum of the selected fields. All "
 "selected fields must be numeric, and be submitted with the form. The sum "
 "must be less than or equal to the request cost value."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:702
+#: inc/cpcff_admin_int.inc.php:698
+msgid ""
+"A payment method is enabled and Verify against a checksum is selected. "
+"Select at least one field to sum."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:701
+msgid "Fields to sum"
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:709
 msgid ""
 "The price is recalculated using a server-side equation. The price sent by "
 "the browser is overwritten by the server-side equation's result. All fields "
 "that are included in the equation must be submitted with the form."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:705
+#: inc/cpcff_admin_int.inc.php:712
 msgid "Pay attention:"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:706
+#: inc/cpcff_admin_int.inc.php:713
 msgid ""
-"If the server-side equation is empty, the price sent by the browser is "
-"accepted without recalculation, subject to the Base amount minimum. A "
-"nonempty invalid equation rejects the submission."
-msgstr ""
-
-#: inc/cpcff_admin_int.inc.php:710
-msgid ""
-"The equation is not valid. Submissions are rejected until you save a valid "
-"equation or explicitly clear it to accept the browser price."
-msgstr ""
-
-#: inc/cpcff_admin_int.inc.php:732
-msgid "Enter the equation"
+"A server-side equation is required when a payment method is enabled and this "
+"mode is selected."
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:735
-msgid "e.g."
+msgid ""
+"A payment method is enabled and Recalculate on the server is selected. Enter "
+"a server-side equation."
 msgstr ""
 
 #: inc/cpcff_admin_int.inc.php:736
+msgid ""
+"Recalculate on the server requires a valid server-side equation. Correct the "
+"equation and try again."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:737
+msgid "The equation could not be validated. Please try again."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:738
+msgid "The server-side equation is invalid."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:740
+msgid "Server-side equation"
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:740
+msgid "Enter the equation"
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:743
+msgid "e.g."
+msgstr ""
+
+#: inc/cpcff_admin_int.inc.php:744
 msgid "Save and Validate Equation"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:739
+#: inc/cpcff_admin_int.inc.php:747
 msgid ""
 "Some fields used in the equation do not exist in the form, their values are "
 "not submitted, or they are not numeric."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:743
+#: inc/cpcff_admin_int.inc.php:751
 msgid ""
 "Calculated fields, data-source fields, dynamic hidden fields, and read-only "
 "number, currency, text or slider fields cannot be independently recalculated "
@@ -1343,102 +1382,102 @@ msgid ""
 "server. Affected fields (including min/max dependencies):"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:752
+#: inc/cpcff_admin_int.inc.php:760
 msgid ""
 "Minimum amount to charge. If the final price is lesser than this number, the "
 "base amount will be applied."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:756
+#: inc/cpcff_admin_int.inc.php:764
 msgid "Currency"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:758
+#: inc/cpcff_admin_int.inc.php:766
 msgid "United States dollar"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:758
+#: inc/cpcff_admin_int.inc.php:766
 msgid "Pound sterling"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:758
+#: inc/cpcff_admin_int.inc.php:766
 msgid "Currency Codes"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:762
+#: inc/cpcff_admin_int.inc.php:770
 msgid "Product name"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:767
+#: inc/cpcff_admin_int.inc.php:775
 msgid "Discount Codes"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:770
+#: inc/cpcff_admin_int.inc.php:778
 msgid ""
 "Discount coupon management is an advanced feature available in the "
 "commercial version of the plugin."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:777
+#: inc/cpcff_admin_int.inc.php:785
 msgid "When should be sent the notification-confirmation emails?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:779
+#: inc/cpcff_admin_int.inc.php:787
 msgid "When paid: AFTER receiving the payment notification"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:780
+#: inc/cpcff_admin_int.inc.php:788
 msgid "Always: BEFORE receiving the payment notification"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:787
+#: inc/cpcff_admin_int.inc.php:795
 msgid "Payment Methods"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:794
+#: inc/cpcff_admin_int.inc.php:802
 msgid "Enable \"Pay Later\" option?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:802
+#: inc/cpcff_admin_int.inc.php:810
 msgid ""
 "Label for the \"<strong>Pay later</strong>\" option (for optional payments)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:846
+#: inc/cpcff_admin_int.inc.php:854
 msgid "Please enter a valid"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:846
+#: inc/cpcff_admin_int.inc.php:854
 msgid ""
 "in the attribute above to ensure that the payment amount is greater than "
 "zero."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:855
+#: inc/cpcff_admin_int.inc.php:863
 msgid "It is recommended to check the request cost on the server: "
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:856
+#: inc/cpcff_admin_int.inc.php:864
 msgid "verify it against a checksum"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:857
+#: inc/cpcff_admin_int.inc.php:865
 msgid "of the selected fields, or "
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:858
+#: inc/cpcff_admin_int.inc.php:866
 msgid "recalculate the amount with a server-side equation"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:864
+#: inc/cpcff_admin_int.inc.php:872
 msgid "Please select the fields to sum for the amount validation."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:869
+#: inc/cpcff_admin_int.inc.php:877
 msgid "Please enter the equation to recalculate the amount on the server."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:894
+#: inc/cpcff_admin_int.inc.php:902
 msgid ""
 "Turn your forms into powerful revenue engines. Calculated Fields Form "
 "integrates seamlessly with the world's leading payment gateways - PayPal, "
@@ -1449,183 +1488,183 @@ msgid ""
 "faster than ever."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:898
+#: inc/cpcff_admin_int.inc.php:906
 msgid "Payment Gateways:"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:902
+#: inc/cpcff_admin_int.inc.php:910
 msgid "PayPal Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:902
+#: inc/cpcff_admin_int.inc.php:910
 msgid "Global online payments with digital wallet support"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:904
+#: inc/cpcff_admin_int.inc.php:912
 msgid "PayPal Pro Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:904
+#: inc/cpcff_admin_int.inc.php:912
 msgid "Direct credit card processing via the PayPal API"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:906
+#: inc/cpcff_admin_int.inc.php:914
 msgid "Stripe Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:906
+#: inc/cpcff_admin_int.inc.php:914
 msgid "Modern payment platform for online businesses"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:908
+#: inc/cpcff_admin_int.inc.php:916
 msgid "Square Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:908
+#: inc/cpcff_admin_int.inc.php:916
 msgid "All-in-one payments for in-person and online sales"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:910
+#: inc/cpcff_admin_int.inc.php:918
 msgid "Authorize.Net Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:910
+#: inc/cpcff_admin_int.inc.php:918
 msgid "Established gateway for credit card acceptance"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:912
+#: inc/cpcff_admin_int.inc.php:920
 msgid "Revolut Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:912
+#: inc/cpcff_admin_int.inc.php:920
 msgid "Digital banking payments for global online businesses"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:914
+#: inc/cpcff_admin_int.inc.php:922
 msgid "Skrill Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:914
+#: inc/cpcff_admin_int.inc.php:922
 msgid "Digital wallet for instant online payments and transfers"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:916
+#: inc/cpcff_admin_int.inc.php:924
 msgid "iDeal TargetPay Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:916
+#: inc/cpcff_admin_int.inc.php:924
 msgid "Dutch iDEAL payments through the TargetPay processor"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:918
+#: inc/cpcff_admin_int.inc.php:926
 msgid "Mollie (iDeal) Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:918
+#: inc/cpcff_admin_int.inc.php:926
 msgid "Multi-method European gateway with iDEAL support"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:920
+#: inc/cpcff_admin_int.inc.php:928
 msgid "RedSys Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:920
+#: inc/cpcff_admin_int.inc.php:928
 msgid "Spanish gateway for cards and local payment methods"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:922
+#: inc/cpcff_admin_int.inc.php:930
 msgid "RedSys Bizum Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:922
+#: inc/cpcff_admin_int.inc.php:930
 msgid "Instant mobile bank payments via RedSys in Spain"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:924
+#: inc/cpcff_admin_int.inc.php:932
 msgid "Paycomet Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:924
+#: inc/cpcff_admin_int.inc.php:932
 msgid "Spanish gateway with fraud prevention and tokenization"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:926
+#: inc/cpcff_admin_int.inc.php:934
 msgid "Opayo Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:926
+#: inc/cpcff_admin_int.inc.php:934
 msgid "UK payment gateway for online merchants (formerly SagePay)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:928
+#: inc/cpcff_admin_int.inc.php:936
 msgid "Sage Payment Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:928
+#: inc/cpcff_admin_int.inc.php:936
 msgid "Secure UK gateway for online credit card processing"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:930
+#: inc/cpcff_admin_int.inc.php:938
 msgid "PayTM Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:930
+#: inc/cpcff_admin_int.inc.php:938
 msgid "Leading Indian digital payments and mobile wallet platform"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:932
+#: inc/cpcff_admin_int.inc.php:940
 msgid "eWay Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:932
+#: inc/cpcff_admin_int.inc.php:940
 msgid "Australian online gateway for global card processing"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:934
+#: inc/cpcff_admin_int.inc.php:942
 msgid "Payrexx Integration"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:934
+#: inc/cpcff_admin_int.inc.php:942
 msgid "Swiss all-in-one payment solution for online businesses"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:936
+#: inc/cpcff_admin_int.inc.php:944
 msgid "(All Payment Gateways supported by WooCommerce)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:936
+#: inc/cpcff_admin_int.inc.php:944
 msgid "Delegate payment processing to WooCommerce"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:947
+#: inc/cpcff_admin_int.inc.php:955
 msgid "Form Processing / Email Settings"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:951
+#: inc/cpcff_admin_int.inc.php:959
 msgid "\"From\" email"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:954
+#: inc/cpcff_admin_int.inc.php:962
 msgid ""
 "This email is required if the \"From fixed email address\" option is "
 "selected, or it is enabled the email copy to the user."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:958
+#: inc/cpcff_admin_int.inc.php:966
 msgid "Destination emails (comma separated)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:961
+#: inc/cpcff_admin_int.inc.php:969
 msgid ""
 "If you do not want to receive emails, please leave the \"destination\" "
 "attribute blank."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:965
+#: inc/cpcff_admin_int.inc.php:973
 msgid "Reply-To (comma separated)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:968
+#: inc/cpcff_admin_int.inc.php:976
 msgid ""
 "Please enter the email fields' tags separated by commas (e.g., "
 "<%fieldname1%>,<%fieldname2%>). If the attribute is left empty, the plugin "
@@ -1633,52 +1672,52 @@ msgid ""
 "attribute in the \"Email Copy to User\" section."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:972
+#: inc/cpcff_admin_int.inc.php:980
 msgid "Email subject"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:976
+#: inc/cpcff_admin_int.inc.php:984
 msgid "Include additional information?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:990
+#: inc/cpcff_admin_int.inc.php:998
 msgid ""
 "If the \"No\" option is selected the plugin won't capture the IP address of "
 "users."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:994
+#: inc/cpcff_admin_int.inc.php:1002
 msgid "Attach uploaded files?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1011
+#: inc/cpcff_admin_int.inc.php:1019
 msgid "Email format?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1019
+#: inc/cpcff_admin_int.inc.php:1027
 msgid "Plain Text (default)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1024
+#: inc/cpcff_admin_int.inc.php:1032
 msgid "HTML (use html in the textarea below)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1029 inc/cpcff_admin_int_list.inc.php:292
+#: inc/cpcff_admin_int.inc.php:1037 inc/cpcff_admin_int_list.inc.php:292
 #: inc/cpcff_admin_int_message_list.inc.php:557
 msgid "Message"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1034
+#: inc/cpcff_admin_int.inc.php:1042
 msgid ""
 "In case to select HTML in the Email Format, use <strong>&lt;br&gt;</strong> "
 "tags for the changes of lines."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1035
+#: inc/cpcff_admin_int.inc.php:1043
 msgid "AI Email Generation"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1039
+#: inc/cpcff_admin_int.inc.php:1047
 msgid ""
 "The plugin replaces the <%INFO%> tag in the email content with a summary of "
 "the information collected by the form. However, you can customize the email "
@@ -1687,24 +1726,24 @@ msgid ""
 "visiting the link:"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1039
+#: inc/cpcff_admin_int.inc.php:1047
 msgid "Fields and informative tags"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1044
+#: inc/cpcff_admin_int.inc.php:1052
 msgid "Attach static file"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1047
+#: inc/cpcff_admin_int.inc.php:1055
 msgid "Select file"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1048
+#: inc/cpcff_admin_int.inc.php:1056
 msgid ""
 "Enter the path to a static file you wish to attach to the notification email."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1057
+#: inc/cpcff_admin_int.inc.php:1065
 #, php-format
 msgid ""
 "If you or your users are not receiving notification emails, they may be "
@@ -1713,17 +1752,17 @@ msgid ""
 "hosting provider's SMTP server. This will ensure reliable email delivery."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1075
+#: inc/cpcff_admin_int.inc.php:1083
 msgid "Note"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1077
+#: inc/cpcff_admin_int.inc.php:1085
 msgid ""
 "To display the form in a post/page, enter your shortcode in the post/page "
 "content:"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1079
+#: inc/cpcff_admin_int.inc.php:1087
 msgid ""
 "The CFF plugin implements widgets and blocks to allow inserting the form "
 "visually with the most popular page builders such as Gutenberg Editor, "
@@ -1731,49 +1770,49 @@ msgid ""
 "Divi, and for the other page builders insert the shortcode directly."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1088 inc/cpcff_admin_int.inc.php:1190
+#: inc/cpcff_admin_int.inc.php:1096 inc/cpcff_admin_int.inc.php:1198
 #: inc/cpcff_admin_int_list.inc.php:905
 msgid "Request Custom Modifications"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1088 inc/cpcff_admin_int.inc.php:1190
+#: inc/cpcff_admin_int.inc.php:1096 inc/cpcff_admin_int.inc.php:1198
 #: inc/cpcff_admin_int_list.inc.php:905 inc/cpcff_main.inc.php:266
 msgid "Help"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1091
+#: inc/cpcff_admin_int.inc.php:1099
 msgid "- Empty Area -"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1097
+#: inc/cpcff_admin_int.inc.php:1105
 #: inc/cpcff_admin_int_message_list.inc.php:441
 msgid "Premium Features"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1098
+#: inc/cpcff_admin_int.inc.php:1106
 msgid "Unlock the Full Power of Calculated Fields Form"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1100
+#: inc/cpcff_admin_int.inc.php:1108
 #, php-format
 msgid ""
 "Get %slifetime updates%s, notification emails, payment gateways, and "
 "advanced data exports with a single one-time payment."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1103
+#: inc/cpcff_admin_int.inc.php:1111
 msgid "Go Professional"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1104
+#: inc/cpcff_admin_int.inc.php:1112
 msgid "Try the trial version"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1110
+#: inc/cpcff_admin_int.inc.php:1118
 msgid "Email Copy to User (Pro)"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1113
+#: inc/cpcff_admin_int.inc.php:1121
 msgid ""
 "Deliver a polished experience the moment visitors submit. Email Copy to User "
 "sends a personalized confirmation straight to their inbox - with every "
@@ -1782,77 +1821,77 @@ msgid ""
 "templates."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1119
+#: inc/cpcff_admin_int.inc.php:1127
 msgid "Captcha Verification"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1124
+#: inc/cpcff_admin_int.inc.php:1132
 msgid "Use Captcha Verification?"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1137
+#: inc/cpcff_admin_int.inc.php:1145
 msgid ""
 "This captcha is a challenge-response test that asks the user to solve a "
 "simple arithmetic problem."
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1145
+#: inc/cpcff_admin_int.inc.php:1153
 msgid "Simple, one digit operands: a + b = c"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1146
+#: inc/cpcff_admin_int.inc.php:1154
 msgid "Medium, two digit operands: ab + cd = ef"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1147
+#: inc/cpcff_admin_int.inc.php:1155
 msgid "Advanced, three digit operands: abc + def = ghi"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1154
+#: inc/cpcff_admin_int.inc.php:1162
 msgid "CAPTCHA Protection Options:"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1158
+#: inc/cpcff_admin_int.inc.php:1166
 msgid "Classic Captcha"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1158
+#: inc/cpcff_admin_int.inc.php:1166
 msgid "Built-in image and text challenges to verify human visitors"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1160
+#: inc/cpcff_admin_int.inc.php:1168
 msgid "reCaptcha"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1160
+#: inc/cpcff_admin_int.inc.php:1168
 msgid "Google's invisible or checkbox challenge with advanced risk analysis"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1162
+#: inc/cpcff_admin_int.inc.php:1170
 msgid "Turnstile"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1162
+#: inc/cpcff_admin_int.inc.php:1170
 msgid "Cloudflare's privacy-first, puzzle-free human verification"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1164
+#: inc/cpcff_admin_int.inc.php:1172
 msgid "hCaptcha"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1164
+#: inc/cpcff_admin_int.inc.php:1172
 msgid "Privacy-focused challenge with strong bot protection"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1166
+#: inc/cpcff_admin_int.inc.php:1174
 msgid "CleanTalk"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1166
+#: inc/cpcff_admin_int.inc.php:1174
 msgid "Cloud-based spam shield filtering bots and abuse silently"
 msgstr ""
 
-#: inc/cpcff_admin_int.inc.php:1179
+#: inc/cpcff_admin_int.inc.php:1187
 msgid "<h2>Add-Ons - Complementary Plugin Settings:</h2><hr />"
 msgstr ""
 
@@ -3569,7 +3608,7 @@ msgid ""
 "email functionality."
 msgstr ""
 
-#: inc/cpcff_form.inc.php:608
+#: inc/cpcff_form.inc.php:619
 msgid ""
 "Settings were not saved. The server-side equation is invalid or exceeds its "
 "limits. Use only supported numeric expressions and form fields, or leave it "

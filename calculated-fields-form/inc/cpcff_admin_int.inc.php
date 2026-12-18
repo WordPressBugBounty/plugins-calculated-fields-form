@@ -197,8 +197,8 @@ if ( $cff_modern_builder ) {
                             endif;
                             ?>
                             <input type="button" name="cff_fields_list" class="button-secondary" value="<?php print wp_is_mobile() ? '&#9776;' : esc_attr__('Fields List', 'calculated-fields-form'); ?>" title="<?php esc_attr_e('Fields List', 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.printFields();" />
-                            <input type="button" name="previewbtn" id="previewbtn2" class="button-primary" value="<?php esc_attr_e('Preview', 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.preview( this );" title="<?php esc_attr_e("Saves the form's structure only, and opens a preview windows", 'calculated-fields-form'); ?>" />
-							<input type="submit" name="save" class="button-secondary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.delete_form_preview_window(); this.form.action = this.form.action.replace(/#.*$/, '') + '#cpformconf';" />
+                            <input type="button" name="previewbtn" id="previewbtn2" class="button-primary" value="<?php esc_attr_e('Preview', 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.preview( this );" title="<?php esc_attr_e("Saves the form's structure and settings and opens a preview window", 'calculated-fields-form'); ?>" />
+							<input type="submit" name="save" class="button-secondary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" onclick="this.form.action = this.form.action.replace(/#.*$/, '') + '#cpformconf';" />
                             &nbsp;|&nbsp;
                             <input type="button" name="cff_ai_assistant" class="button cff-ai-assistant" value="<?php esc_attr_e('AI Assistant', 'calculated-fields-form'); ?>" onclick="if('cff_ai_assistant_open' in window) cff_ai_assistant_open();" style="float:none;" />
                             <div class="cff-form-builder-extend-shrink">
@@ -365,8 +365,8 @@ if ( $cff_modern_builder ) {
                 </div>
             </div>
             <p class="cff-save-controls-frame">
-                <input type="submit" name="save" id="save2" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.delete_form_preview_window();" />
-                <input type="button" name="previewbtn" id="previewbtn" class="button-primary" value="<?php esc_attr_e('Preview', 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.preview( this );" title="<?php esc_attr_e("Saves the form's structure only, and opens a preview windows", 'calculated-fields-form'); ?>" />
+                <input type="submit" name="save" id="save2" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" />
+                <input type="button" name="previewbtn" id="previewbtn" class="button-primary" value="<?php esc_attr_e('Preview', 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.preview( this );" title="<?php esc_attr_e("Saves the form's structure and settings and opens a preview window", 'calculated-fields-form'); ?>" />
                 <?php
                 if (get_option('CP_CALCULATEDFIELDSF_DISABLE_REVISIONS', CP_CALCULATEDFIELDSF_DISABLE_REVISIONS) == 0) :
                 ?>
@@ -385,7 +385,7 @@ if ( $cff_modern_builder ) {
                 <div class="cff-website-icon"></div>
                 <div class="cff-popup-icon">
                     <div class="cff-popup-bubble"><?php esc_html_e('Save Changes', 'calculated-fields-form'); ?></div>
-                    <button name="save" type="submit" onclick="this.form.action+=cff_getScrollForURL();fbuilderjQuery.fbuilder.delete_form_preview_window();">
+                    <button name="save" type="submit" onclick="this.form.action+=cff_getScrollForURL();">
                         <?php include plugin_dir_path(__FILE__) . '../images/icons/save.svg'; ?>
                     </button>
                 </div>
@@ -640,7 +640,10 @@ if ( $cff_modern_builder ) {
             <h2><?php esc_html_e('Form Processing', 'calculated-fields-form'); ?>:</h2>
             <hr />
 
-			<div id="metabox_payment_settings" class="postbox cff-metabox <?php print esc_attr($cpcff_main->metabox_status('metabox_payment_settings')); ?>" style="position:relative;">
+			<div id="metabox_payment_settings" class="postbox cff-metabox <?php print esc_attr($cpcff_main->metabox_status('metabox_payment_settings')); ?>" style="position:relative;"
+				data-save-error-title="<?php esc_attr_e( 'Changes weren’t saved', 'calculated-fields-form' ); ?>"
+				data-preview-error-title="<?php esc_attr_e( 'Preview wasn’t opened', 'calculated-fields-form' ); ?>"
+				data-preview-error-context="<?php esc_attr_e( 'Preview saves your changes first.', 'calculated-fields-form' ); ?>">
                 <h3 class='hndle' style="padding:5px;"><span><?php esc_html_e('Payment Settings', 'calculated-fields-form'); ?></span></h3>
                 <div class="inside">
 					<table class="form-table">
@@ -691,7 +694,11 @@ if ( $cff_modern_builder ) {
 											<p>
 												<?php esc_html_e( 'The request cost value is validated by the sum of the selected fields. All selected fields must be numeric, and be submitted with the form. The sum must be less than or equal to the request cost value.', 'calculated-fields-form' ); ?>
 											</p>
-											<select name="request_cost_sum[]" id="request_cost_sum" def="<?php echo esc_attr($form_obj->get_option('request_cost_sum', '')); ?>" style="width: 100%;" multiple></select>
+											<div id="request_cost_sum_error" class="notice notice-error inline cff-price-validation-notice" role="alert" style="display:none"
+												data-required-message="<?php esc_attr_e( 'A payment method is enabled and Verify against a checksum is selected. Select at least one field to sum.', 'calculated-fields-form' ); ?>">
+												<p><strong></strong><span></span></p>
+											</div>
+											<select name="request_cost_sum[]" id="request_cost_sum" def="<?php echo esc_attr($form_obj->get_option('request_cost_sum', '')); ?>" aria-label="<?php esc_attr_e( 'Fields to sum', 'calculated-fields-form' ); ?>" style="width: 100%;" multiple></select>
 										</div>
 
 										<div id="request_cost_equation_contanier" style="width:100%;display: <?php echo ($check_request_cost === 2 ? 'block' : 'none'); ?>">
@@ -703,13 +710,8 @@ if ( $cff_modern_builder ) {
 											</p>
 											<p id="request_cost_equation_empty_notice"><?php
 											print '<b>' . esc_html__('Pay attention:', 'calculated-fields-form') . '</b> ';
-											esc_html_e( 'If the server-side equation is empty, the price sent by the browser is accepted without recalculation, subject to the Base amount minimum. A nonempty invalid equation rejects the submission.', 'calculated-fields-form' );
+											esc_html_e( 'A server-side equation is required when a payment method is enabled and this mode is selected.', 'calculated-fields-form' );
 											?></p>
-											<p id="request_cost_equation_invalid_warning" style="display:<?php echo ($is_cost_equation_invalid ? 'block' : 'none'); ?>" >
-											<?php
-												esc_html_e( 'The equation is not valid. Submissions are rejected until you save a valid equation or explicitly clear it to accept the browser price.', 'calculated-fields-form' );
-											?>
-											</p>
 											<div class="cff-server-side-equation-controls">
 												<button type="button" value="+" class="button-secondary">+</button>
 												<button type="button" value="-" class="button-secondary">-</button>
@@ -729,11 +731,17 @@ if ( $cff_modern_builder ) {
 												<button type="button" value="PREC(" class="button-secondary">PREC</button>
 												<button type="button" value="IF(" class="button-secondary">IF</button>
 											</div>
-											<textarea name="request_cost_equation" id="request_cost_equation" style="width: 100%;margin-bottom:10px;" class="<?php echo ($is_cost_equation_invalid ? 'cff-settings-hint-red' : '');?>" placeholder="<?php esc_attr_e('Enter the equation' , 'calculated-fields-form'); ?>"><?php
+											<div id="request_cost_equation_invalid_warning" style="display:<?php echo ($is_cost_equation_invalid ? 'block' : 'none'); ?>" class="notice notice-error inline cff-price-validation-notice" role="alert"
+												data-required-message="<?php esc_attr_e( 'A payment method is enabled and Recalculate on the server is selected. Enter a server-side equation.', 'calculated-fields-form' ); ?>"
+												data-invalid-message="<?php esc_attr_e( 'Recalculate on the server requires a valid server-side equation. Correct the equation and try again.', 'calculated-fields-form' ); ?>"
+												data-request-error="<?php esc_attr_e( 'The equation could not be validated. Please try again.', 'calculated-fields-form' ); ?>">
+												<p><strong></strong><span><?php esc_html_e( 'The server-side equation is invalid.', 'calculated-fields-form' ); ?></span></p>
+											</div>
+											<textarea name="request_cost_equation" id="request_cost_equation" style="width: 100%;margin-bottom:10px;" class="<?php echo ($is_cost_equation_invalid ? 'cff-settings-hint-red' : '');?>" aria-label="<?php esc_attr_e( 'Server-side equation', 'calculated-fields-form' ); ?>" placeholder="<?php esc_attr_e('Enter the equation' , 'calculated-fields-form'); ?>"><?php
 												print esc_textarea( $form_obj->get_option('request_cost_equation', '') );
 											?></textarea>
 											<div><b><?php esc_html_e('e.g.', 'calculated-fields-form'); ?></b> <i>fieldname1+fieldname2</i></div>
-											<button type="submit" name="request_cost_equation_validate" class="button-secondary" style="margin-top:10px;" onclick="this.form.action=this.form.action.split('#')[0]+'#request_cost_validation_container';fbuilderjQuery.fbuilder.delete_form_preview_window();"><?php esc_html_e( 'Save and Validate Equation', 'calculated-fields-form' ); ?></button>
+											<button type="submit" name="request_cost_equation_validate" class="button-secondary" style="margin-top:10px;" onclick="this.form.action=this.form.action.split('#')[0]+'#request_cost_validation_container';"><?php esc_html_e( 'Save and Validate Equation', 'calculated-fields-form' ); ?></button>
 										</div>
 										<p id="request_cost_validation_danger" role="status" style="display:none">
 											<?php esc_html_e( 'Some fields used in the equation do not exist in the form, their values are not submitted, or they are not numeric.', 'calculated-fields-form' ); ?>
@@ -823,15 +831,15 @@ if ( $cff_modern_builder ) {
 										let eq = $('#request_cost_equation'),
 											s = $(this).val(),
 											p = eq.caret(),
-											v = eq.val(),
-											nv;
+											v = eq.val();
 
 										eq.val(v.substr(0,p)+s+v.substr(p));
 										eq.caret(p+s.length);
+										eq[0].dispatchEvent(new Event('input', {bubbles: true}));
 									});
 									$(document).on('change', '#request_cost_sum', function(){
 										let v = $(this).val(), d = '';
-										if(v.length)  d = v.join(',');
+										if(v && v.length)  d = v.join(',');
 										$(this).attr('def', d);
 									});
 									$(document).on('change', '[name="enable_pay_later"]', function(){
@@ -859,7 +867,7 @@ if ( $cff_modern_builder ) {
 												?></p>';
 											}
 											if(
-												(check_price === 1 && $('[name="request_cost_sum[]"]').val().length == 0)
+												(check_price === 1 && !($('[name="request_cost_sum[]"]').val() || []).length)
 											) {
 												mssg += '<p><?php echo esc_js(__( 'Please select the fields to sum for the amount validation.', 'calculated-fields-form' )); ?></p>';
 											}
@@ -1082,7 +1090,7 @@ if ( $cff_modern_builder ) {
             </div>
 
             <p class="submit">
-                <input type="submit" name="save" id="save1" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" onclick="fbuilderjQuery.fbuilder.delete_form_preview_window();" />
+                <input type="submit" name="save" id="save1" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="<?php esc_attr_e("Saves the form's structure and settings", 'calculated-fields-form'); ?>" />
             </p>
 
             [<a href="https://cff.dwbooster.com/customization" target="_blank"><?php esc_html_e('Request Custom Modifications', 'calculated-fields-form'); ?></a>] | [<a href="https://wordpress.org/support/plugin/calculated-fields-form#new-post" target="_blank"><?php esc_html_e('Help', 'calculated-fields-form'); ?></a>]
@@ -1184,7 +1192,7 @@ if ( $cff_modern_builder ) {
         </div>
 
         <p class="submit">
-            <input type="submit" name="save" id="save" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="Saves the form's structure and settings" onclick="fbuilderjQuery.fbuilder.delete_form_preview_window();" />
+            <input type="submit" name="save" id="save" class="button-primary" value="<?php esc_attr_e('Save Changes', 'calculated-fields-form'); ?>" title="Saves the form's structure and settings" />
         </p>
 
         [<a href="https://cff.dwbooster.com/customization" target="_blank"><?php esc_html_e('Request Custom Modifications', 'calculated-fields-form'); ?></a>] | [<a href="https://wordpress.org/support/plugin/calculated-fields-form#new-post" target="_blank"><?php esc_html_e('Help', 'calculated-fields-form'); ?></a>]

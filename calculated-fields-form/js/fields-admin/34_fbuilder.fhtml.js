@@ -88,21 +88,22 @@
 								});
 							}
 
-							$('.cff-editor-extend-shrink, #cff-fullscreen-shrink').on('click', function(){
-                                let e = $(this).closest('.cff-editor-container'),
-                                c = e.closest('.ctrlsColumn');
-								e.toggleClass('fullscreen');
-                                let tab = $('.ctrlsColumn #tabs-2');
-								if(e.hasClass('fullscreen')) {
-                                    tab.css('overflow-y', 'hidden');
-                                    c.css('z-index', 99991);
-                                } else {
-                                    tab.css('overflow-y', 'auto');
-                                    c.css('z-index', 999);
-                                    if ('lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
-                                }
-                                try { editor.codemirror.refresh(); } catch(err) {console.log(err);}
+							const container = $('#sContent').closest('.cff-editor-container');
+							function setFullscreen(fullscreen) {
+								container.toggleClass('fullscreen', fullscreen);
+								container.closest('#tabs-2').css('overflow-y', fullscreen ? 'hidden' : 'auto');
+								container.closest('.ctrlsColumn').css('z-index', fullscreen ? 99991 : 999);
+								if (!fullscreen && 'lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
+								try { editor.codemirror.refresh(); } catch(err) {console.log(err);}
+							}
+							container.find('.cff-editor-extend-shrink, #cff-fullscreen-shrink').on('click', function(){
+								setFullscreen(!container.hasClass('fullscreen'));
 							});
+							container.closest('form')
+								.off('cff-payment-settings-invalid.cffHtmlEditor')
+								.on('cff-payment-settings-invalid.cffHtmlEditor', function(){
+									if (container[0].isConnected && container.hasClass('fullscreen')) setFullscreen(false);
+								});
 
 						}, 10);
 					}
