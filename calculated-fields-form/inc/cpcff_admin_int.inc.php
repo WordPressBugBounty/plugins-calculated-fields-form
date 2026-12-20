@@ -743,6 +743,9 @@ if ( $cff_modern_builder ) {
 											<div><b><?php esc_html_e('e.g.', 'calculated-fields-form'); ?></b> <i>fieldname1+fieldname2</i></div>
 											<button type="submit" name="request_cost_equation_validate" class="button-secondary" style="margin-top:10px;" onclick="this.form.action=this.form.action.split('#')[0]+'#request_cost_validation_container';"><?php esc_html_e( 'Save and Validate Equation', 'calculated-fields-form' ); ?></button>
 										</div>
+										<p class="cff-settings-hint-yellow">
+											<?php echo wp_kses( __( 'If you use <strong>Number</strong> or <strong>Currency</strong> fields in the <strong>checksum</strong> or <strong>server-side equation</strong>, we recommend setting <strong>Min</strong> to <strong>0</strong> or higher in those fields\' settings. This prevents users from entering negative values that could affect the final price.', 'calculated-fields-form' ), array( 'strong' => array() ) ); ?>
+										</p>
 										<p id="request_cost_validation_danger" role="status" style="display:none">
 											<?php esc_html_e( 'Some fields used in the equation do not exist in the form, their values are not submitted, or they are not numeric.', 'calculated-fields-form' ); ?>
 											<strong class="cff-price-validation-fields"></strong>

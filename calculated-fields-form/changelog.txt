@@ -1,5 +1,12 @@
 == Changelog ==
 
+= 5.6.1.4 =
+
+* Payment forms now reject negative totals calculated on the server and explain why the payment cannot continue.
+* Added guidance in Payment Settings on using minimum values to prevent negative entries in Number and Currency fields from lowering the total. Thanks to Masduki.
+* Price checks now use the form’s default number format when a Number field has no format set.
+* Payment forms now show a clear message when a payment cannot proceed because the selected price check is incomplete. Thanks to Animesh Gaurav, WPScan and Jetpack.
+
 = 5.6.1.3 =
 
 * Improved payment settings validation when saving or previewing a form. Both form builders now explain what needs to be corrected and take you to the relevant setting. Thanks to Aditya Merchant, and WPScan and Jetpack team for the report.

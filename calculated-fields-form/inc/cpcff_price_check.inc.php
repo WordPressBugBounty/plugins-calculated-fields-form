@@ -391,6 +391,28 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		}
 
 		/**
+		 * Resolves the request cost before it is stored or passed to a payment gateway.
+		 */
+		public static function get_payable_price( $price, $base_amount )
+		{
+			$price = self::check_price( $price );
+
+			if ( self::$enabled && self::$mode === 2 && $price < 0 ) {
+				/**
+				 * Checks whether a payment gateway is enabled for the form.
+				 *
+				 * @param bool $enabled Whether any gateway is enabled. Preserve true from earlier callbacks.
+				 * @param int  $form_id The submitted form ID.
+				 */
+				if ( apply_filters( 'cpcff_has_active_payment_gateway', false, self::$form_obj->get_id() ) ) {
+					self::fail( esc_html__( 'The calculated payment amount is negative. Payment cannot continue.', 'calculated-fields-form' ) );
+				}
+			}
+
+			return max( $price, $base_amount );
+		}
+
+		/**
 		 * Describes how every declared field was verified.
 		 *
 		 * @return array Map of fieldname => array( 'value', 'source', 'constrained' ).
@@ -440,9 +462,9 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		/**
 		 * Reports the failure and stops the request.
 		 */
-		private static function fail()
+		private static function fail( $message = null )
 		{
-			$message = self::error_message();
+			$message = $message ?? self::error_message();
 
 			if ( self::OUTPUT_JSON === self::$error_output )
 			{
@@ -808,21 +830,23 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 			if( $raw === '' ) return 0.0;
 			$type = strtolower((string) $field->ftype);
 			if (in_array($type, array('ftext', 'ftextds', 'fhidden', 'fhiddends'), true)) return self::parsed_value($raw);
-			if (($field->dformat ?? '') === 'digits' && preg_match('/[^\d]/', $raw)) return false;
+			$is_number = in_array($type, array('fnumber', 'fnumberds'), true);
+			// Match the Number controls' default when the saved field omits dformat.
+			$number_format = $is_number && ! property_exists( $field, 'dformat' ) ? 'digits' : ( $field->dformat ?? '' );
+			if ($number_format === 'digits' && preg_match('/[^\d]/', $raw)) return false;
 			$currency = in_array($type, array('fcurrency', 'fcurrencyds'), true);
 			$prefix = $currency ? ($field->currencySymbol ?? '') : ($field->prefix ?? '');
 			$suffix = $currency ? ($field->currencyText ?? '') : ($field->postfix ?? $field->suffix ?? '');
 			$grouping = (string) ($field->groupingsymbol ?? $field->thousandSeparator ?? ',');
 			$decimal = (string) ($field->decimalsymbol ?? $field->decimalSymbol ?? $field->centSeparator ?? '.');
-			$is_number = in_array($type, array('fnumber', 'fnumberds'), true);
-			$format = ($currency || $is_number) && (!empty($field->formatDynamically) || ($field->dformat ?? '') === 'percent');
+			$format = ($currency || $is_number) && (!empty($field->formatDynamically) || $number_format === 'percent');
 			if (!$format) {
 				foreach (array($prefix, $suffix) as $affix) { if ($affix !== '') $raw = str_replace($affix, '', $raw); }
 			}
 			$value = self::browser_number($raw, $grouping, $decimal);
 			if ($value !== false && $format && !empty($field->twoDecimals)) $value = self::round_browser_cents($value);
 			if ($value !== false && $currency && $format && !empty($field->noCents)) $value = $value < 0 ? ceil($value) : floor($value);
-			if ($value !== false && ($field->dformat ?? '') === 'percent') $value /= 100;
+			if ($value !== false && $number_format === 'percent') $value /= 100;
 			return $value;
 		}
 

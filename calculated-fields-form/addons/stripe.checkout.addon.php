@@ -82,11 +82,15 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 			}
 
 			$cpcff_main = CPCFF_MAIN::instance();
+			$price_check_error = $enabled ? $this->get_price_check_configuration_error( $cpcff_main->get_form( $form_id ) ) : '';
 			?>
 			<div id="metabox_stripe_checkout_addon_form_settings" class="postbox cff-add-on-settings <?php print esc_attr( __CLASS__ );
 			print ! empty( $enabled ) ? ' cff-payment-gateway-enabled ' : '';
 			?> cff-metabox <?php print esc_attr( $cpcff_main->metabox_status( 'metabox_stripe_checkout_addon_form_settings', 'close' ) ); ?>" >
 				<h3 class='hndle' style="padding:5px;"><span><?php print esc_html( $this->name ); ?></span></h3>
+				<?php if ( '' !== $price_check_error ) { ?>
+					<div class="notice notice-error inline" role="alert"><p><?php echo esc_html( $price_check_error ); ?></p></div>
+				<?php } ?>
 				<div class="inside">
 					<input type="hidden" name="cpcff_stripe_checkout_id" value="1" />
 					<table class="form-table">
@@ -375,6 +379,9 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 
 			add_action( 'init', array( $this, 'stripe_check_payment' ), 1 );
 
+			add_filter( 'cpcff_has_active_payment_gateway', function ( $enabled, $form_id ) {
+				return $enabled || ! empty( $this->get_form_settings( $form_id )->enabled );
+			}, 10, 2 );
 			add_filter( 'cpcff_the_form', array( $this, 'insert_payment_fields' ), 99, 2 );
 
 			if ( is_admin() ) {
@@ -526,11 +533,7 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 		 * Inserts banks and Check if the Optional is enabled in the form, and inserts radiobutton
 		 */
 		public function insert_payment_fields( $form_code, $id ) {
-			global $wpdb;
-
-			$row = $wpdb->get_row(
-				$wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . $this->form_table . ' WHERE formid=%d', $id )
-			);
+			$row = $this->get_form_settings( $id );
 
 			if ( empty( $row ) || ! $row->enabled || strpos( $form_code, 'vt="' . $this->addonID . '"' ) !== false ) {
 				return $form_code;
@@ -552,12 +555,24 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 			return $form_code;
 		} // End insert_payment_fields
 
-		public function before_insert( &$params, &$str, $fields ) {
-			global $wpdb;
+		private function get_price_check_configuration_error( $form_obj ) {
+			$mode = (int) $form_obj->get_option( 'check_request_cost', 0 );
+			if ( 1 === $mode ) {
+				$fields = $form_obj->get_option( 'request_cost_sum', '' );
+				if ( array() === $fields || ( is_string( $fields ) && '' === trim( $fields ) ) ) {
+					return __( 'Stripe Checkout is blocked for this form. Select at least one field for the checksum in Payment Settings and save your changes.', 'calculated-fields-form' );
+				}
+			} elseif ( 2 === $mode ) {
+				$equation = $form_obj->get_option( 'request_cost_equation', '' );
+				if ( is_string( $equation ) && '' === trim( $equation ) ) {
+					return __( 'Stripe Checkout is blocked for this form. Enter a server-side equation in Payment Settings and save your changes.', 'calculated-fields-form' );
+				}
+			}
+			return '';
+		}
 
-			$row = $wpdb->get_row(
-				$wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . $this->form_table . ' WHERE formid=%d', $params['formid'] )
-			);
+		public function before_insert( &$params, &$str, $fields ) {
+			$row = $this->get_form_settings( $params['formid'] );
 
 			$payment_option = ( isset( $_POST['bccf_payment_option_paypal'] ) ? sanitize_text_field( wp_unslash( $_POST['bccf_payment_option_paypal'] ) ) : $this->addonID );
 
@@ -566,6 +581,13 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 				$row->enabled &&
 				$payment_option == $this->addonID
 			) {
+				if ( '' !== $this->get_price_check_configuration_error( $this->_cpcff_main->get_form( $params['formid'] ) ) ) {
+					wp_die(
+						'<p class="cff-error-message">' . esc_html__( 'Stripe Checkout is unavailable for this form. Please contact the site owner.', 'calculated-fields-form' ) . '</p>',
+						'',
+						array( 'response' => 400, 'back_link' => true )
+					);
+				}
 				$params["payment_option"] = $this->name;
 			}
 		} // End before_insert
@@ -574,11 +596,7 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 		 * Redirect to Stripe to proceed with the payment
 		 */
 		public function stripe_redirect( $params ) {
-			global $wpdb;
-
-			$row = $wpdb->get_row(
-				$wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . $this->form_table . ' WHERE formid=%d', $params['formid'] )
-			);
+			$row = $this->get_form_settings( $params['formid'] );
 
 			$payment_option = ( isset( $_POST['bccf_payment_option_paypal'] ) ? sanitize_text_field( wp_unslash( $_POST['bccf_payment_option_paypal'] ) ) : $this->addonID );
 
@@ -894,6 +912,14 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 				);
 			}
 		} // End import_form
+
+		private function get_form_settings( $form_id )
+		{
+			global $wpdb;
+			return $wpdb->get_row(
+				$wpdb->prepare( 'SELECT * FROM ' . $wpdb->prefix . $this->form_table . ' WHERE formid=%d', $form_id )
+			);
+		}
 
 	} // End Class
 

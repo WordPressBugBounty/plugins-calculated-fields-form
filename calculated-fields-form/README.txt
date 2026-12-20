@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.3
+Stable tag: 5.6.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,13 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.1.4 =
+
+* Payment forms now reject negative totals calculated on the server and explain why the payment cannot continue.
+* Added guidance in Payment Settings on using minimum values to prevent negative entries in Number and Currency fields from lowering the total. Thanks to Masduki.
+* Price checks now use the form’s default number format when a Number field has no format set.
+* Payment forms now show a clear message when a payment cannot proceed because the selected price check is incomplete. Thanks to Animesh Gaurav, WPScan and Jetpack.
+
 = 5.6.1.3 =
 
 * Improved payment settings validation when saving or previewing a form. Both form builders now explain what needs to be corrected and take you to the relevant setting. Thanks to Aditya Merchant, and WPScan and Jetpack team for the report.
@@ -501,9 +508,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 = 5.6.1.0 =
 
 * Fixes an issue that prevented the forms from being displayed when the site sends more than one Content-Security-Policy header.
-
-= 5.6.0.9 =
-
-* Improves the layout of the Entries screen.
-* Turns email addresses in form submissions into clickable email links. In browsers with the Prompt API enabled, such as Chrome, users can draft replies using the browser’s local AI model.
-* Keeps the selected subsection open in Settings, Payments, and Add-ons after saving the form settings.

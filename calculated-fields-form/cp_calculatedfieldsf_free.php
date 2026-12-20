@@ -3,7 +3,7 @@
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.3
+ * Version: 5.6.1.4
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.3' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.4' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -820,11 +820,7 @@ function cp_calculated_fields_form_check_posted_data() {
 					$paypal_base_amount = preg_replace('/[^\d\.\,]/', '', $form_obj->get_option('paypal_base_amount', 0));
 					$paypal_base_amount = str_replace($find_arr, $replace_arr, $paypal_base_amount);
 
-					if ( CPCFF_PRICE_CHECK::is_enabled( $form_obj ) ) {
-						CPCFF_PRICE_CHECK::validate_pending();
-						$price = CPCFF_PRICE_CHECK::check_price( $price );
-					}
-					$price = max($price, $paypal_base_amount);
+					$price = CPCFF_PRICE_CHECK::get_payable_price( $price, $paypal_base_amount );
 
 					$params["final_price"] = $price;
 					$params["final_price_formatted"] = $prefix . (is_numeric($price) ? number_format($price, 2, $find_arr[1], $find_arr[0]) : $price) . $suffix;
