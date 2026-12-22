@@ -3,7 +3,7 @@
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.4
+ * Version: 5.6.1.5
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.4' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.5' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -799,12 +799,14 @@ function cp_calculated_fields_form_check_posted_data() {
 							if (!empty($price_item->suffix)) $suffix = $price_item->suffix;
 							if (isset($price_item->groupingsymbol)) $find_arr[0] = $price_item->groupingsymbol;
 							if (isset($price_item->decimalsymbol)) $find_arr[1] = $price_item->decimalsymbol;
-						} elseif ($price_item->ftype == 'fcurrency') {
+						} elseif ($price_item->ftype == 'fcurrency' || $price_item->ftype == 'fcurrencyds') {
 							if (!empty($price_item->currencySymbol)) $prefix = $price_item->currencySymbol;
 							if (!empty($price_item->currencyText)) $suffix = $price_item->currencyText;
 							if (isset($price_item->thousandSeparator)) $find_arr[0] = $price_item->thousandSeparator;
 							if (isset($price_item->centSeparator)) $find_arr[1] = $price_item->centSeparator;
 						} elseif ($price_item->ftype == 'fnumber' || $price_item->ftype == 'fnumberds') {
+							$prefix = $price_item->prefix ?? '';
+							$suffix = ( $price_item->dformat ?? '' ) === 'percent' ? '%' : ( $price_item->postfix ?? '' );
 							if (isset($price_item->thousandSeparator)) $find_arr[0] = $price_item->thousandSeparator;
 							if (isset($price_item->decimalSymbol)) $find_arr[1] = $price_item->decimalSymbol;
 						} elseif ($price_item->ftype == 'fslider') {
@@ -814,8 +816,7 @@ function cp_calculated_fields_form_check_posted_data() {
 					}
 
 					$price = ! empty( $params[ $request_cost ] ) && is_scalar( $params[ $request_cost ] ) ? $params[ $request_cost ] : 0;
-					$price = preg_replace(array('/^' . preg_quote($prefix) . '/', '/' . preg_quote($suffix) . '$/', '/[^\d\.\,]/'), '', $price);
-					$price = str_replace($find_arr, $replace_arr, $price);
+					$price = CPCFF_PRICE_CHECK::normalize_submitted_price( $price, $prefix, $suffix, $find_arr );
 					$price = apply_filters('cpcff_price', $price, $params);
 					$paypal_base_amount = preg_replace('/[^\d\.\,]/', '', $form_obj->get_option('paypal_base_amount', 0));
 					$paypal_base_amount = str_replace($find_arr, $replace_arr, $paypal_base_amount);

@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.4
+Stable tag: 5.6.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.1.5 =
+
+* Fixed an issue in Stripe Checkout that could send duplicate email notifications or repeat actions when the same payment was confirmed again. Thanks to Gunawan Firmansyah for reporting it.
+* Modified the module thats normalize the final price.
+
 = 5.6.1.4 =
 
 * Payment forms now reject negative totals calculated on the server and explain why the payment cannot continue.
@@ -504,7 +509,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 * Improved the form creation module with a modern, refreshed design.
 * Improved the email reply module in the Entries section.
-
-= 5.6.1.0 =
-
-* Fixes an issue that prevented the forms from being displayed when the site sends more than one Content-Security-Policy header.

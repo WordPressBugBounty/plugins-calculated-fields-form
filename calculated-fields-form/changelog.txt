@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 5.6.1.5 =
+
+* Fixed an issue in Stripe Checkout that could send duplicate email notifications or repeat actions when the same payment was confirmed again. Thanks to Gunawan Firmansyah for reporting it.
+* Modified the module thats normalize the final price.
+
 = 5.6.1.4 =
 
 * Payment forms now reject negative totals calculated on the server and explain why the payment cannot continue.

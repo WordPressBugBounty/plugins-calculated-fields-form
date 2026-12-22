@@ -391,25 +391,51 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		}
 
 		/**
+		 * Normalize the amount using the payment field's displayed format.
+		 */
+		public static function normalize_submitted_price( $price, $prefix = '', $suffix = '', $separators = array( ',', '.' ) )
+		{
+			$price = trim( (string) $price );
+			if ( $prefix !== '' && strpos( $price, $prefix ) === 0 ) {
+				$price = substr( $price, strlen( $prefix ) );
+			} elseif ( $prefix !== '' && strpos( $price, '-' . $prefix ) === 0 ) {
+				$price = '-' . substr( $price, 1 + strlen( $prefix ) );
+			}
+
+			if ( $suffix !== '' && substr( $price, -strlen( $suffix ) ) === $suffix ) {
+				$price = substr( $price, 0, -strlen( $suffix ) );
+			}
+
+			$price = str_replace( "\u{2212}", '-', trim( $price ) );
+			$sign = strpos( $price, '-' ) === 0 ? '-' : '';
+			return $sign . str_replace( $separators, array( '', '.' ), substr( $price, strlen( $sign ) ) );
+		}
+
+		/**
+		 * Reject an invalid or negative payment before applying a minimum or committing a discount.
+		 */
+		public static function validate_payment_amount( $price, $form_id, $error_output = null )
+		{
+			if ( ! apply_filters( 'cpcff_has_active_payment_gateway', false, $form_id ) ) return;
+
+			if ( ! is_numeric( $price ) || ! is_finite( (float) $price ) ) {
+				self::fail( esc_html__( 'Invalid payment amount.', 'calculated-fields-form' ), $error_output );
+			}
+
+			if ( (float) $price < 0 ) {
+				self::fail( esc_html__( 'The calculated payment amount is negative. Payment cannot continue.', 'calculated-fields-form' ), $error_output );
+			}
+		}
+
+		/**
 		 * Resolves the request cost before it is stored or passed to a payment gateway.
 		 */
 		public static function get_payable_price( $price, $base_amount )
 		{
 			$price = self::check_price( $price );
+			self::validate_payment_amount( $price, self::$form_obj->get_id() );
 
-			if ( self::$enabled && self::$mode === 2 && $price < 0 ) {
-				/**
-				 * Checks whether a payment gateway is enabled for the form.
-				 *
-				 * @param bool $enabled Whether any gateway is enabled. Preserve true from earlier callbacks.
-				 * @param int  $form_id The submitted form ID.
-				 */
-				if ( apply_filters( 'cpcff_has_active_payment_gateway', false, self::$form_obj->get_id() ) ) {
-					self::fail( esc_html__( 'The calculated payment amount is negative. Payment cannot continue.', 'calculated-fields-form' ) );
-				}
-			}
-
-			return max( $price, $base_amount );
+			return max( is_numeric( $price ) && is_finite( (float) $price ) ? $price : 0, $base_amount );
 		}
 
 		/**
@@ -462,11 +488,11 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		/**
 		 * Reports the failure and stops the request.
 		 */
-		private static function fail( $message = null )
+		private static function fail( $message = null, $error_output = null )
 		{
 			$message = $message ?? self::error_message();
 
-			if ( self::OUTPUT_JSON === self::$error_output )
+			if ( self::OUTPUT_JSON === ( $error_output ?? self::$error_output ) )
 			{
 				echo json_encode( array( 'error' => $message ) );
 				exit;

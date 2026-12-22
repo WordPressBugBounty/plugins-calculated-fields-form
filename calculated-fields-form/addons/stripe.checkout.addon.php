@@ -798,11 +798,13 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 							$args = array( 'paid' => 1 );
 							if ( isset( $object['id'] ) ) $args['txn_id'] = $object['id'];
 
-							CPCFF_SUBMISSIONS::update( $itemnumber,  $args );
-							do_action( 'cpcff_payment_processed', $params );
+							$confirmed = false !== CPCFF_SUBMISSIONS::update( $itemnumber, $args, 0 );
+							if ( $confirmed ) {
+								do_action( 'cpcff_payment_processed', $params );
+							}
 
 							$form_obj = CPCFF_SUBMISSIONS::get_form( $itemnumber );
-							if ( $form_obj->get_option( 'paypal_notiemails', '0' ) != '1' ) {
+							if ( $confirmed && $form_obj->get_option( 'paypal_notiemails', '0' ) != '1' ) {
 								$this->_cpcff_main->send_mails( $itemnumber );
 							}
 
