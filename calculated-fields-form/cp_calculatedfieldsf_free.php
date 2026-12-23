@@ -3,7 +3,7 @@
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.5
+ * Version: 5.6.1.7
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.5' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.7' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -305,9 +305,6 @@ function cp_calculated_fields_form_check_posted_data() {
 					// grab posted data
 					//---------------------------
 					$buffer = '';
-					$passwords_to_delete = [];
-					$passwords_to_hash   = [];
-					$passwords_to_plain  = [];
 					$count_of_non_empty_fields = 0;
 
 					foreach ($form_data[0] as $item) {
@@ -467,7 +464,7 @@ function cp_calculated_fields_form_check_posted_data() {
 
 					}; // END --> $preprocess_repeater_matrix
 
-					$process_field = function ($current_field, $value, &$summary, &$list) use ($sequence, &$passwords_to_delete, &$passwords_to_hash, &$passwords_to_plain, &$count_of_non_empty_fields, &$process_files_field) {
+					$process_field = function ($current_field, $value, &$summary, &$list) use ($sequence, &$count_of_non_empty_fields, &$process_files_field) {
 						$fieldname = $current_field->name;
 						$_title = property_exists($current_field, 'title') ? CPCFF_AUXILIARY::sanitize($current_field->title) : '';
 						$ftype = '';
@@ -475,7 +472,7 @@ function cp_calculated_fields_form_check_posted_data() {
 						// Sanitize the values based on their settings and type.
 						if (
 							property_exists($current_field, 'ftype') &&
-							! empty($value)
+							(! empty($value) || 'fpassword' === strtolower($current_field->ftype))
 						) {
 							$invalid_format = false;
 
@@ -512,13 +509,7 @@ function cp_calculated_fields_form_check_posted_data() {
 
 								switch ($ftype) {
 									case 'fpassword':
-										if (! property_exists($current_field, 'store') || $current_field->store == 'plain') {
-											if ($value !== '') $passwords_to_plain[] = $current_field->name;
-										} else if ($current_field->store == 'no') {
-											$passwords_to_delete[] = $current_field->name;
-										} else if ($current_field->store == 'hash') {
-											if ($value !== '') $passwords_to_hash[] = $current_field->name;
-										}
+										$invalid_format = ! is_string($value);
 										break;
 									case 'femail':
 									case 'femailds':
@@ -842,6 +833,8 @@ function cp_calculated_fields_form_check_posted_data() {
                         return false;
                     }
 
+                    CPCFF_SUBMISSIONS::apply_password_storage( $params, $fields );
+
                     // insert into database
                     //---------------------------------
                     $item_number = CPCFF_SUBMISSIONS::insert(
@@ -873,30 +866,6 @@ function cp_calculated_fields_form_check_posted_data() {
 					 * To the function is passed an array with submitted data.
 					 */
 					do_action_ref_array( 'cpcff_free_process_data', array(&$params) );
-
-                    $update_entry_by_password_handling = false;
-					foreach ( $passwords_to_delete as $password_to_delete ) {
-						unset( $params[ $password_to_delete ] );
-                        $update_entry_by_password_handling = true;
-					}
-
-					foreach ( $passwords_to_hash as $password_to_hash ) {
-						if ( ! empty( $params[ $password_to_hash ] ) ) {
-							$params[ $password_to_hash ] = wp_hash_password( $params[ $password_to_hash ] );
-                            $update_entry_by_password_handling = true;
-						}
-					}
-
-					foreach ( $passwords_to_plain as $password_to_plain ) {
-						if ( ! empty( $params[ $password_to_plain ] ) ) {
-							$params[ $password_to_plain ] = sanitize_text_field( $params[ $password_to_plain ] );
-                            $update_entry_by_password_handling = true;
-						}
-					}
-
-                    if ($update_entry_by_password_handling) {
-                        CPCFF_SUBMISSIONS::update($params['itemnumber'], ['paypal_post' => $params]);
-                    }
 
                     $cpcff_main->send_mails( $params['itemnumber'] );
 

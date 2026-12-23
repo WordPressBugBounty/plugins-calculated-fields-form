@@ -1,5 +1,15 @@
 == Changelog ==
 
+= 5.6.1.7 =
+
+* Modifies the module that processes password fields to ensure they are never stored in the database when the form creator disables storage. Thanks to kta1kri for the report.
+
+= 5.6.1.6 =
+
+* Improved the equation evaluation module in Calculated Fields. Thanks to kta1kri for the report.
+* Updated payment validation for older forms. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Added support for scrolling directly to a specific settings section from an admin link.
+
 = 5.6.1.5 =
 
 * Fixed an issue in Stripe Checkout that could send duplicate email notifications or repeat actions when the same payment was confirmed again. Thanks to Gunawan Firmansyah for reporting it.

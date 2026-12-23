@@ -2858,6 +2858,24 @@
 		}
 	);
 
+	document.getElementById('cpformconf')?.addEventListener('formdata', function(event) {
+		const data = event.formData;
+		if (!data.has('form_structure')) return;
+
+		const editorNames = new Set();
+		const settingsNames = new Set();
+		for (const control of this.elements) {
+			if (!control.name) continue;
+			if (control.closest('#tabs-2, #tabs-3')) editorNames.add(control.name);
+			else settingsNames.add(control.name);
+		}
+
+		// Field and form editor values already travel in form_structure.
+		for (const name of editorNames) {
+			if (!settingsNames.has(name)) data.delete(name);
+		}
+	});
+
 	function shrinkBuilder() {
 		$('#metabox_form_structure').removeClass('fullscreen');
 		if ('lockToBuilder' in $.fbuilder) $.fbuilder.lockToBuilder();
@@ -3100,12 +3118,16 @@
 
 	// Redirect to the admin list sections
 	function cff_jump_to_section() {
-		if ( /cp_calculated_fields_form_sub_addons/i.test(document.location.search) ) {
-			$('#metabox_addons_area')[0].scrollIntoView();
-		} else if ( /cp_calculated_fields_form_sub_troubleshoots_settings/i.test(document.location.search) ) {
-			$('#metabox_troubleshoot_area')[0].scrollIntoView();
-		} else if ( /cp_calculated_fields_form_sub_import_export/i.test(document.location.search) ) {
-			$('#metabox_import_export_area')[0].scrollIntoView();
+		const scrollToSection = function( sectionId ) {
+			const section = document.getElementById( sectionId );
+			if ( !section ) return;
+
+			const bookmark = document.getElementById( window.location.hash.slice(1) );
+			( bookmark && section.contains(bookmark) ? bookmark : section ).scrollIntoView();
+		};
+
+		if ( /cp_calculated_fields_form_sub_troubleshoots_settings/i.test(document.location.search) ) {
+			scrollToSection('metabox_troubleshoot_area');
 		}
 		$( '#cff-ai-assistant-container' ).draggable({ handle: ".cff-ai-assistan-title", containment: "window",  drag: function(evt, ui) {
 			ui.position.top = Math.max(35, ui.position.top);

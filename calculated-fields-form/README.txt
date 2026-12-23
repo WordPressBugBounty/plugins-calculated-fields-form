@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.5
+Stable tag: 5.6.1.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -478,6 +478,16 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.1.7 =
+
+* Modifies the module that processes password fields to ensure they are never stored in the database when the form creator disables storage. Thanks to kta1kri for the report.
+
+= 5.6.1.6 =
+
+* Improved the equation evaluation module in Calculated Fields. Thanks to kta1kri for the report.
+* Updated payment validation for older forms. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Added support for scrolling directly to a specific settings section from an admin link.
+
 = 5.6.1.5 =
 
 * Fixed an issue in Stripe Checkout that could send duplicate email notifications or repeat actions when the same payment was confirmed again. Thanks to Gunawan Firmansyah for reporting it.
@@ -496,16 +506,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Fixed unexpected scroll jumps when switching template categories on the Create New Form screen.
 * Improved button icon contrast on hover in the Fields tab of the modern form builder.
 * Fixed a display issue where a payment field could overlap the More menu.
-
-= 5.6.1.2 =
-
-* Added a dashboard widget for faster access to form submissions.
-* Added PDF file deletion controls to the PDF Generator settings (Platinum plugin distribution).
-* Improved the form builder.
-* Kept links visible in the entries list even when entries are collapsed.
-* Fixed a minor issue in the AI Assistant.
-
-= 5.6.1.1 =
-
-* Improved the form creation module with a modern, refreshed design.
-* Improved the email reply module in the Entries section.

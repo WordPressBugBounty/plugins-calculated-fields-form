@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-20 00:52+0100\n"
-"PO-Revision-Date: 2026-12-20 00:53+0100\n"
+"POT-Creation-Date: 2026-12-22 23:32+0100\n"
+"PO-Revision-Date: 2026-12-22 23:32+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -191,19 +191,19 @@ msgstr ""
 msgid "The form is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:858
+#: cp_calculatedfieldsf_free.php:859
 msgid "Error saving data! Please try again."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:860
+#: cp_calculatedfieldsf_free.php:861
 msgid "Error debug information: "
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:915
+#: cp_calculatedfieldsf_free.php:916
 msgid "Failed security check"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:983
+#: cp_calculatedfieldsf_free.php:984
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the database structure. Please, go to the plugins "
@@ -212,7 +212,7 @@ msgid ""
 "please <a href=\"https://cff.dwbooster.com/contact-us\">contact us</a></div>"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:995
+#: cp_calculatedfieldsf_free.php:996
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the form structure. Please, try to save the data "
@@ -4101,15 +4101,19 @@ msgstr ""
 msgid "Edit form"
 msgstr ""
 
-#: inc/cpcff_price_check.inc.php:408
+#: inc/cpcff_price_check.inc.php:422
+msgid "Invalid payment amount."
+msgstr ""
+
+#: inc/cpcff_price_check.inc.php:426
 msgid "The calculated payment amount is negative. Payment cannot continue."
 msgstr ""
 
-#: inc/cpcff_price_check.inc.php:446
+#: inc/cpcff_price_check.inc.php:472
 msgid "The submitted price could not be validated."
 msgstr ""
 
-#: inc/cpcff_price_check.inc.php:479
+#: inc/cpcff_price_check.inc.php:505
 msgid "Back to the form"
 msgstr ""
 

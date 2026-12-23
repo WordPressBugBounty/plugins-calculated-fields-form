@@ -654,7 +654,7 @@ if ( $cff_modern_builder ) {
 									<select name="request_cost" id="request_cost" def="<?php echo esc_attr($form_obj->get_option('request_cost', '')); ?>" style="width:100%;"></select>
 
 									<?php
-										$check_request_cost = (int) $form_obj->get_option('check_request_cost', 0);
+										$check_request_cost = (int) $form_obj->get_option('check_request_cost', 2);
 									?>
 									<div style="margin-top:10px;">
                         				<label style="display:block;margin-bottom:10px;">

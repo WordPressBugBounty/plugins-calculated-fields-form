@@ -381,7 +381,7 @@
 						if($('#'+e.name).data('manually') == 1) return __ME__;
 
 						var	_match,
-							field_regexp = new RegExp('(fieldname\\d+'+suffix+')(_[cr]b\\d+)?(\\|[rnvq])?([\\D\\b])','ig');
+							field_regexp = new RegExp('(fieldname\\d+'+suffix+')(_[cr]b\\d+)?(\\|[rnvq])?([\\D\\b])|\\b__ME__\\b','ig');
 
 						$.fbuilder['currentFormId'] = $.fbuilder['forms'][suffix].formId;
 
@@ -392,6 +392,13 @@
 						while (_match = field_regexp.exec(original))
 						{
 							out += original.substring(lastIndex, _match.index);
+
+							if (!_match[1]) {
+								out += _match[0] === '__ME__' ? __ME__ : _match[0];
+								lastIndex = field_regexp.lastIndex;
+								continue;
+							}
+
 							var field = $.fbuilder['forms'][suffix].getItem(_match[1]),
 								v = '',
 								r;
@@ -416,7 +423,7 @@
 						eq = out;
 						try
 						{
-							eq = eq.replace(/^\(/, '').replace(/\)$/, '').replace(/\b__ME__\b/g, __ME__);
+							eq = eq.replace(/^\(/, '').replace(/\)$/, '');
 							var r;
 							try {
 								if ($.fbuilder['isEvalBlocked']()) throw new EvalError("*");

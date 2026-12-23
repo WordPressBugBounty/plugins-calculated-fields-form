@@ -556,7 +556,7 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 		} // End insert_payment_fields
 
 		private function get_price_check_configuration_error( $form_obj ) {
-			$mode = (int) $form_obj->get_option( 'check_request_cost', 0 );
+			$mode = (int) $form_obj->get_option( 'check_request_cost', 2 );
 			if ( 1 === $mode ) {
 				$fields = $form_obj->get_option( 'request_cost_sum', '' );
 				if ( array() === $fields || ( is_string( $fields ) && '' === trim( $fields ) ) ) {

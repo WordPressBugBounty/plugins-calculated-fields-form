@@ -136,6 +136,34 @@ if(!class_exists('CPCFF_SUBMISSIONS'))
 		} // End get_form
 
 		/**
+		 * Applies the configured storage mode to password fields, including repeater rows.
+		 */
+		static public function apply_password_storage( array &$values, array $fields ) {
+			foreach ( $values as $name => $value ) {
+				$type = strtolower( $fields[ $name ]->ftype ?? '' );
+				if ( 'fpassword' === $type ) {
+					$mode = $fields[ $name ]->store ?? 'plain';
+					if ( ! is_string( $value ) ) {
+						unset( $values[ $name ] );
+					} elseif ( 'plain' === $mode ) {
+						$values[ $name ] = sanitize_text_field( $value );
+					} elseif ( 'hash' === $mode ) {
+						$values[ $name ] = '' === $value ? '' : wp_hash_password( $value );
+					} else {
+						unset( $values[ $name ] );
+					}
+				} elseif ( 'frepeater' === $type && is_array( $value ) ) {
+					foreach ( $values[ $name ] as &$row ) {
+						if ( is_array( $row ) ) {
+							self::apply_password_storage( $row, $fields );
+						}
+					}
+					unset( $row );
+				}
+			}
+		}
+
+		/**
 		 * Inserts the submission in the database.
 		 *
 		 * @param array, associative array with the submission data.
