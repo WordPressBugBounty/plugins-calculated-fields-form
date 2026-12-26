@@ -482,7 +482,11 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
                     )
                 )
 			) {
-				if ( $option == 'check_request_cost' && ! isset( $this->_settings['extra']['check_request_cost'] ) ) {
+				if (
+					$option == 'check_request_cost' &&
+					! isset( $this->_settings['extra']['check_request_cost'] ) &&
+					! empty( $this->_settings['extra']['request_cost_check_by_sum'] )
+				) {
 					$option = 'request_cost_check_by_sum'; // Backward compatibility
 				}
 

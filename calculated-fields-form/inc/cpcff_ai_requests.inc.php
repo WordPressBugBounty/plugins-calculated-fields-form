@@ -169,14 +169,26 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 								'ai-assistant'    => true,
 								'max_tokens'      => 128000
 							],
+							'claude-opus-5-6' => [
+								'title'           => esc_html__('Claude Opus 5.6', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 128000
+							],
 							'claude-opus-5-5' => [
-								'title'           => esc_html__('Claude Opus 5.5 (Most Capable)', 'calculated-fields-form'),
+								'title'           => esc_html__('Claude Opus 5.5', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 128000
+							],
+							'claude-sonnet-5-6' => [
+								'title'           => esc_html__('Claude Sonnet 5.6', 'calculated-fields-form'),
 								'form-generation' => true,
 								'ai-assistant'    => true,
 								'max_tokens'      => 128000
 							],
 							'claude-sonnet-5-5' => [
-								'title'           => esc_html__('Claude Sonnet 5.5 (Recommended)', 'calculated-fields-form'),
+								'title'           => esc_html__('Claude Sonnet 5.5', 'calculated-fields-form'),
 								'form-generation' => true,
 								'ai-assistant'    => true,
 								'max_tokens'      => 128000
@@ -266,6 +278,12 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 								'ai-assistant'    => true,
 								'max_tokens'      => 64000
 							],
+							'gemini-helium' => [
+								'title'           => esc_html__('Gemini Helium (Fast and Efficient)', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 64000
+							],
 							'gemini-4-hydrogen' => [
 								'title'           => esc_html__('Gemini 4 Hydrogen (Balanced)', 'calculated-fields-form'),
 								'form-generation' => true,
@@ -309,6 +327,12 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 								'ai-assistant'    => true,
 								'max_tokens'      => 64000
 							],
+							'MiniMax-M4-Highspeed' => [
+								'title'           => esc_html__('MiniMax M4 Highspeed (Pay-as-you-go)', 'calculated-fields-form'),
+								'form-generation' => true,
+								'ai-assistant'    => true,
+								'max_tokens'      => 64000
+							],
 							'MiniMax-M3.1-Flash' => [
 								'title'           => esc_html__('MiniMax M3.1 Flash (Advanced Coding)', 'calculated-fields-form'),
 								'form-generation' => true,
@@ -317,6 +341,12 @@ if ( ! class_exists( 'CPCFF_AI_REQUESTS' ) ) {
 							],
                             'MiniMax-M3' => [
                                 'title'           => esc_html__('MiniMax M3', 'calculated-fields-form'),
+                                'form-generation' => true,
+                                'ai-assistant'    => true,
+                                'max_tokens'      => 64000
+                            ],
+                            'DeepSeek-Flash' => [
+                                'title'           => esc_html__('DeepSeek V4.1 Flash (Hosted by MiniMax)', 'calculated-fields-form'),
                                 'form-generation' => true,
                                 'ai-assistant'    => true,
                                 'max_tokens'      => 64000

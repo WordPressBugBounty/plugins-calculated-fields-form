@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.7
+Stable tag: 5.6.1.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -477,6 +477,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 17. WebHook add-on and its integration with Zapier
 
 == Changelog ==
+
+= 5.6.1.8 =
+
+* Ignores the fallback settings in the price verification module. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Updates the list of supported modules.
 
 = 5.6.1.7 =
 

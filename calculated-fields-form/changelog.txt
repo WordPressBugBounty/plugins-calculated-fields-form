@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 5.6.1.8 =
+
+* Ignores the fallback settings in the price verification module. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Updates the list of supported modules.
+
 = 5.6.1.7 =
 
 * Modifies the module that processes password fields to ensure they are never stored in the database when the form creator disables storage. Thanks to kta1kri for the report.

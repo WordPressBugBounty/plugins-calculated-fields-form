@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-22 23:32+0100\n"
-"PO-Revision-Date: 2026-12-22 23:32+0100\n"
+"POT-Creation-Date: 2026-12-26 15:09+0100\n"
+"PO-Revision-Date: 2026-12-26 15:09+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -175,35 +175,35 @@ msgstr ""
 msgid "Form submissions are currently disabled."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:574 cp_calculatedfieldsf_free.php:592
+#: cp_calculatedfieldsf_free.php:565 cp_calculatedfieldsf_free.php:583
 msgid "The"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:574
+#: cp_calculatedfieldsf_free.php:565
 msgid "value is invalid"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:592
+#: cp_calculatedfieldsf_free.php:583
 msgid "is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:778
+#: cp_calculatedfieldsf_free.php:769
 msgid "The form is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:859
+#: cp_calculatedfieldsf_free.php:852
 msgid "Error saving data! Please try again."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:861
+#: cp_calculatedfieldsf_free.php:854
 msgid "Error debug information: "
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:916
+#: cp_calculatedfieldsf_free.php:885
 msgid "Failed security check"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:984
+#: cp_calculatedfieldsf_free.php:953
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the database structure. Please, go to the plugins "
@@ -212,7 +212,7 @@ msgid ""
 "please <a href=\"https://cff.dwbooster.com/contact-us\">contact us</a></div>"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:996
+#: cp_calculatedfieldsf_free.php:965
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the form structure. Please, try to save the data "
@@ -3069,178 +3069,198 @@ msgid "Claude Fable 5.2 (Most Powerful)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:173
-msgid "Claude Opus 5.5 (Most Capable)"
+msgid "Claude Opus 5.6"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:179
-msgid "Claude Sonnet 5.5 (Recommended)"
+msgid "Claude Opus 5.5"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:185
-msgid "Claude Haiku 5.5 (Fast)"
+msgid "Claude Sonnet 5.6"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:191
-msgid "Claude Fable 5.1 (Legacy)"
+msgid "Claude Sonnet 5.5"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:197
-msgid "Claude Fable 5 (Legacy)"
+msgid "Claude Haiku 5.5 (Fast)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:203
-msgid "Claude Opus 5 (Legacy)"
+msgid "Claude Fable 5.1 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:209
-msgid "Claude Sonnet 5 (Legacy)"
+msgid "Claude Fable 5 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:215
-msgid "Claude Opus 4.8 (Legacy)"
+msgid "Claude Opus 5 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:221
-msgid "Claude Opus 4.7 (Legacy)"
+msgid "Claude Sonnet 5 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:227
-msgid "Claude Opus 4.6 (Legacy)"
+msgid "Claude Opus 4.8 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:233
-msgid "Claude Sonnet 4.6 (Legacy)"
+msgid "Claude Opus 4.7 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:239
-msgid "Claude Opus 4.5 (Deprecated)"
+msgid "Claude Opus 4.6 (Legacy)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:245
+msgid "Claude Sonnet 4.6 (Legacy)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:251
+msgid "Claude Opus 4.5 (Deprecated)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:257
 msgid "Claude Haiku 4.5 (Legacy)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:253
+#: inc/cpcff_ai_requests.inc.php:265
 msgid "Google (Gemini)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:258
+#: inc/cpcff_ai_requests.inc.php:270
 msgid "Gemini 4 Carbon (Most Powerful)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:264
+#: inc/cpcff_ai_requests.inc.php:276
 msgid "Gemini 4 Neon (Fast Advanced Reasoning)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:270
-msgid "Gemini 4 Hydrogen (Balanced)"
-msgstr ""
-
-#: inc/cpcff_ai_requests.inc.php:276
-msgid "Gemini 3.8 Flash (Previous Generation)"
-msgstr ""
-
 #: inc/cpcff_ai_requests.inc.php:282
-msgid "Gemini 3.6 Flash"
+msgid "Gemini Helium (Fast and Efficient)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:288
-msgid "Gemini 3.5 Flash-Lite (Fast and Efficient)"
+msgid "Gemini 4 Hydrogen (Balanced)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:294
+msgid "Gemini 3.8 Flash (Previous Generation)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:300
+msgid "Gemini 3.6 Flash"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:306
+msgid "Gemini 3.5 Flash-Lite (Fast and Efficient)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:312
 msgid "Gemini 3.1 Flash-Lite (Lowest Cost)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:302
+#: inc/cpcff_ai_requests.inc.php:320
 msgid "MiniMax"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:307
+#: inc/cpcff_ai_requests.inc.php:325
 msgid "MiniMax M4 (Most Capable)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:313
+#: inc/cpcff_ai_requests.inc.php:331
+msgid "MiniMax M4 Highspeed (Pay-as-you-go)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:337
 msgid "MiniMax M3.1 Flash (Advanced Coding)"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:319
+#: inc/cpcff_ai_requests.inc.php:343
 msgid "MiniMax M3"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:327
-msgid "Kimi (Moonshot AI)"
-msgstr ""
-
-#: inc/cpcff_ai_requests.inc.php:332
-msgid "Kimi K3.1 Pro (Latest)"
-msgstr ""
-
-#: inc/cpcff_ai_requests.inc.php:338
-msgid "Kimi K3.1 Pro Highspeed (Fast)"
-msgstr ""
-
-#: inc/cpcff_ai_requests.inc.php:344
-msgid "Kimi K3"
-msgstr ""
-
-#: inc/cpcff_ai_requests.inc.php:352
-msgid "DeepSeek"
+#: inc/cpcff_ai_requests.inc.php:349
+msgid "DeepSeek V4.1 Flash (Hosted by MiniMax)"
 msgstr ""
 
 #: inc/cpcff_ai_requests.inc.php:357
+msgid "Kimi (Moonshot AI)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:362
+msgid "Kimi K3.1 Pro (Latest)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:368
+msgid "Kimi K3.1 Pro Highspeed (Fast)"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:374
+msgid "Kimi K3"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:382
+msgid "DeepSeek"
+msgstr ""
+
+#: inc/cpcff_ai_requests.inc.php:387
 msgid "DeepSeek V4.1 Flash"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:363
+#: inc/cpcff_ai_requests.inc.php:393
 msgid "DeepSeek V4 Pro"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:384
+#: inc/cpcff_ai_requests.inc.php:414
 msgid "WordPress AI Connector"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:523
+#: inc/cpcff_ai_requests.inc.php:553
 msgid "Unknown provider"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:549 inc/cpcff_ai_requests.inc.php:552
+#: inc/cpcff_ai_requests.inc.php:579 inc/cpcff_ai_requests.inc.php:582
 msgid "WordPress AI inference is not available"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:636
+#: inc/cpcff_ai_requests.inc.php:666
 msgid "Invalid OpenAI response"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:663
+#: inc/cpcff_ai_requests.inc.php:693
 msgid "OpenAI refused the request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:680
+#: inc/cpcff_ai_requests.inc.php:710
 msgid "OpenAI response was not completed: "
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:722
+#: inc/cpcff_ai_requests.inc.php:752
 msgid "Failed OpenAI request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:794
+#: inc/cpcff_ai_requests.inc.php:824
 msgid "Failed Gemini request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:859
+#: inc/cpcff_ai_requests.inc.php:889
 msgid "Failed MiniMax request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:938
+#: inc/cpcff_ai_requests.inc.php:968
 msgid "Failed Claude request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:1003
+#: inc/cpcff_ai_requests.inc.php:1033
 msgid "Failed Kimi request"
 msgstr ""
 
-#: inc/cpcff_ai_requests.inc.php:1068
+#: inc/cpcff_ai_requests.inc.php:1098
 msgid "Failed DeepSeek request"
 msgstr ""
 
@@ -3634,7 +3654,7 @@ msgid ""
 "email functionality."
 msgstr ""
 
-#: inc/cpcff_form.inc.php:619
+#: inc/cpcff_form.inc.php:623
 msgid ""
 "Settings were not saved. The server-side equation is invalid or exceeds its "
 "limits. Use only supported numeric expressions and form fields, or leave it "
