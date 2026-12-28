@@ -209,7 +209,21 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
 				if ( is_dir( $dirname ) ) {
 					if ( ! file_exists( $dirname . '/.htaccess' ) ) {
 						try {
-							file_put_contents( $dirname . '/.htaccess', 'Options -Indexes' );
+							file_put_contents(
+								$dirname . '/.htaccess',
+								implode(
+									"\n",
+									array(
+										'Options -Indexes',
+										'<IfModule mod_headers.c>',
+										'    <FilesMatch "(?i)\.(?:html?|xhtml?|shtml?|svgz?|xml|xsl|xslt|css|m?js)$">',
+										'        Header always set Content-Disposition "attachment" "expr=%{REQUEST_FILENAME} =~ m#/calculated-fields-form/uploads/#"',
+										'        Header always set X-Content-Type-Options "nosniff" "expr=%{REQUEST_FILENAME} =~ m#/calculated-fields-form/uploads/#"',
+										'    </FilesMatch>',
+										'</IfModule>',
+									)
+								)
+							);
 						} catch ( Exception $err ) {}
 					}
 				}
@@ -629,6 +643,26 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
             return $decrypted !== false ? $decrypted : $encrypted;
         } // End decrypt
 
+		public static function get_public_upload_mimes()
+		{
+			return array_diff(
+				get_allowed_mime_types(),
+				array(
+					'text/html',
+					'application/xhtml+xml',
+					'image/svg+xml',
+					'text/xml',
+					'application/xml',
+					'text/xsl',
+					'application/xslt+xml',
+					'text/css',
+					'text/javascript',
+					'application/javascript',
+					'application/x-javascript',
+				)
+			);
+		}
+
 		/**
 		 * Checks if the uploaded file is supported by WordPress and it is not a dangerous  file.
 		 *
@@ -799,7 +833,13 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
 			};
 
 			$filetmp  = $file['tmp_name'];
-			if ( ! file_exists( $filetmp ) ) {
+			$mimes    = self::get_public_upload_mimes();
+			if ( empty( $mimes ) || ! file_exists( $filetmp ) ) {
+				return false;
+			}
+
+			$filetype_data = wp_check_filetype_and_ext($filetmp, $file['name'], $mimes);
+			if (empty($filetype_data['ext']) || empty($filetype_data['type'])) {
 				return false;
 			}
 
@@ -807,24 +847,23 @@ if ( ! class_exists( 'CPCFF_AUXILIARY' ) ) {
 				false === ( $filetype = $get_extension_from_mime( $filetmp ) ) &&
 				false === ( $filetype = $get_extension_from_content( $filetmp ) )
 			) {
-
-				$filename = $file['name'];
-				// Get file info
-				$filetype_data = wp_check_filetype( basename( $filename ), null );
 				$filetype = $filetype_data['ext'];
 			}
 
 			// Excluding dangerous files.
 			if (
-				empty( $filetype ) ||
-				in_array(
-					$filetype,
-					['php', 'asp', 'aspx', 'cgi', 'pl', 'perl', 'py', 'exe', 'sh', 'bat', 'cmd', 'vbs', 'ps1', 'js', 'jar', 'msi', 'deb', 'rpm', 'apk', 'bin']
+				empty($filetype) ||
+				array_intersect(
+					array(
+						$filetype,
+						strtolower(pathinfo($file['name'], PATHINFO_EXTENSION)),
+						strtolower($filetype_data['ext']),
+					),
+					array(
+						'php', 'asp', 'aspx', 'cgi', 'pl', 'perl', 'py', 'exe', 'sh', 'bat', 'cmd', 'vbs',  'ps1', 'js', 'jar', 'msi', 'deb', 'rpm', 'apk', 'bin', 'htm', 'html', 'xhtml', 'svg', 'svgz', 'xml', 'xsl', 'xslt', 'css',
+					)
 				) ||
-				(
-					! empty( $allowed ) &&
-					! in_array( $filetype, $allowed )
-				)
+				(! empty($allowed) && ! in_array($filetype, $allowed))
 			) {
 				return false;
 			}

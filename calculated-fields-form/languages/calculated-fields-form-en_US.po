@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-12-26 15:09+0100\n"
-"PO-Revision-Date: 2026-12-26 15:09+0100\n"
+"POT-Creation-Date: 2026-12-28 03:56+0100\n"
+"PO-Revision-Date: 2026-12-28 03:56+0100\n"
 "Last-Translator: CodePeople\n"
 "Language-Team: \n"
 "Language: en_US\n"
@@ -165,45 +165,45 @@ msgstr ""
 msgid "Form Preview"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:264
+#: cp_calculatedfieldsf_free.php:267
 msgid ""
 "You are submitting the form too quickly, or with invalid data, and are being "
 "identified as a spam bot. Please take more time to fill the form."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:290
+#: cp_calculatedfieldsf_free.php:293
 msgid "Form submissions are currently disabled."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:565 cp_calculatedfieldsf_free.php:583
+#: cp_calculatedfieldsf_free.php:568 cp_calculatedfieldsf_free.php:586
 msgid "The"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:565
+#: cp_calculatedfieldsf_free.php:568
 msgid "value is invalid"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:583
+#: cp_calculatedfieldsf_free.php:586
 msgid "is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:769
+#: cp_calculatedfieldsf_free.php:782
 msgid "The form is empty"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:852
+#: cp_calculatedfieldsf_free.php:865
 msgid "Error saving data! Please try again."
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:854
+#: cp_calculatedfieldsf_free.php:867
 msgid "Error debug information: "
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:885
+#: cp_calculatedfieldsf_free.php:898
 msgid "Failed security check"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:953
+#: cp_calculatedfieldsf_free.php:966
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the database structure. Please, go to the plugins "
@@ -212,7 +212,7 @@ msgid ""
 "please <a href=\"https://cff.dwbooster.com/contact-us\">contact us</a></div>"
 msgstr ""
 
-#: cp_calculatedfieldsf_free.php:965
+#: cp_calculatedfieldsf_free.php:978
 msgid ""
 "<div class=\"error-text\">The data cannot be stored in database because has "
 "occurred an error with the form structure. Please, try to save the data "
@@ -622,7 +622,7 @@ msgid "Invalid response from AI model."
 msgstr ""
 
 #: inc/cpcff_admin_ai_entry_searcher.inc.php:506
-#: inc/cpcff_connector_api.inc.php:705
+#: inc/cpcff_connector_api.inc.php:709
 msgid "The email_address parameter must be a valid e-mail address."
 msgstr ""
 
@@ -1954,7 +1954,7 @@ msgstr ""
 msgid "Troubleshoot settings updated"
 msgstr ""
 
-#: inc/cpcff_admin_int_list.inc.php:256 inc/cpcff_connector_api.inc.php:141
+#: inc/cpcff_admin_int_list.inc.php:256 inc/cpcff_connector_api.inc.php:142
 #: inc/cpcff_page_builders.inc.php:270
 #: pagebuilders/beaverbuilder/cff/cff/cff.php:9
 #: pagebuilders/beaverbuilder/cff/cff/cff.php:11
@@ -2520,12 +2520,12 @@ msgstr ""
 
 #: inc/cpcff_admin_int_message_list.inc.php:357
 #: inc/cpcff_admin_int_message_list.inc.php:359
-#: inc/cpcff_auxiliary.inc.php:1317 inc/cpcff_widgets.inc.php:144
+#: inc/cpcff_auxiliary.inc.php:1356 inc/cpcff_widgets.inc.php:144
 msgid "Paid"
 msgstr ""
 
 #: inc/cpcff_admin_int_message_list.inc.php:362
-#: inc/cpcff_auxiliary.inc.php:1317 inc/cpcff_widgets.inc.php:144
+#: inc/cpcff_auxiliary.inc.php:1356 inc/cpcff_widgets.inc.php:144
 msgid "Not Paid"
 msgstr ""
 
@@ -2910,67 +2910,262 @@ msgstr ""
 msgid "Expected a JSON object."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:30
-msgid "You do not have permission to use this feature."
+#: inc/cpcff_agent_form_edit.inc.php:21
+msgid "List CFF forms"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:115
-#: inc/cpcff_agent_form_preview.inc.php:242
-#: inc/cpcff_agent_form_preview.inc.php:274
-#: inc/cpcff_agent_form_preview.inc.php:301
-msgid "Invalid form structure."
+#: inc/cpcff_agent_form_edit.inc.php:22
+msgid ""
+"Find existing forms by name, title, description or category. Ask the user to "
+"select a form ID when several forms match or when the match is partial or "
+"based on description."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:125
-#: inc/cpcff_agent_form_preview.inc.php:179
-msgid "CFF Form Preview"
+#: inc/cpcff_agent_form_edit.inc.php:35
+msgid "Read a CFF form for editing"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:169
-msgid "Preview from external agent"
+#: inc/cpcff_agent_form_edit.inc.php:36
+msgid ""
+"Read the current saved form and its revision at the start of every new "
+"change request, including after the user saves a preview. Use this JSON "
+"structure as the starting point for the edit. Keep existing field names and "
+"unrelated settings. Existing data source configurations are preserved on the "
+"server when omitted."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:172
-msgid "Cancel"
+#: inc/cpcff_agent_form_edit.inc.php:40
+msgid "Propose CFF form changes"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:173
-msgid "Use this form"
+#: inc/cpcff_agent_form_edit.inc.php:41
+msgid ""
+"Propose an updated JSON structure for an existing form. Pass it as a JSON "
+"string using the structure returned by cff/get-form-for-edit and its "
+"revision. Change only what the user requested. The form title is in the form "
+"settings, outside the fields array. Call this tool again for each new change "
+"request. Use cff/check-preview on the returned URL before giving it to the "
+"user. If it is unavailable or stale, read the current form and prepare a new "
+"proposal. Relay any revisions notice. The proposal is read-only until the "
+"user signs in to confirm."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:213
+#: inc/cpcff_agent_form_edit.inc.php:48
+msgid "List CFF form revisions"
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:49
+msgid ""
+"List available revision IDs and dates for a form. Ask the user which "
+"revision to review for restoration."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:53
+msgid "Propose restoring a CFF form revision"
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:54
+msgid ""
+"Prepare a preview URL for the selected revision. Use cff/check-preview on "
+"the URL before giving it to the user. If it is unavailable or stale, check "
+"the available revisions and create a fresh proposal for the requested "
+"revision. Relay any revisions notice. The user must sign in to confirm the "
+"restoration."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:83
+msgid "You do not have permission to edit CFF forms."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:201
+msgid "Could not store the form proposal."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:221
+msgid "The form changed. Read the current form and prepare a fresh proposal."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:230
+msgid "This revision is unavailable for the selected form."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:234
+msgid "The selected revision changed. Prepare a fresh proposal."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:266
+msgid ""
+"The proposal changes content that the form builder would sanitize. Review "
+"those changes in the form builder."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:311
+msgid ""
+"Changing data source configuration requires the site administrator "
+"capability."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:467
+msgid "The selected form does not exist."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:476
+msgid ""
+"Form revisions are disabled. Accepting will enable them for this site before "
+"saving."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:515
+msgid "This proposal is unavailable or has expired."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:541 inc/cpcff_agent_form_edit.inc.php:614
+#: inc/cpcff_agent_form_preview.inc.php:268
 msgid "Method not allowed."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:222
+#: inc/cpcff_agent_form_edit.inc.php:562
+#, php-format
+msgid "Revision %1$d - %2$s"
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:565
+#, php-format
+msgid ""
+"Custom fields preserved: %s. These fields are omitted from this preview."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:569
+msgid "Data sources are disabled in this preview."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:621
+msgid ""
+"The confirmation is invalid or has expired. Open the review link to confirm "
+"again."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:642
+msgid "The form confirmation could not be started."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:644
+msgid "Another confirmation is in progress. Try again from the review page."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:658
+msgid "Form revisions could not be enabled."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:662
+msgid "Form revisions were enabled, but the form could not be saved."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:662
+msgid "The form could not be saved."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:677
+msgid "The reviewed form changes were saved."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:685
+msgid "The supplied argument is invalid."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:689
+msgid "This saved form structure cannot be edited safely."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:693
+msgid "The proposed values are already saved."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:697
+msgid "The saved forms could not be read."
+msgstr ""
+
+#: inc/cpcff_agent_form_edit.inc.php:711
+msgid "CFF - Agent Form Review"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:25
+msgid "Check CFF preview availability"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:26
+msgid ""
+"Check a CFF creation or edit preview URL immediately before showing it to "
+"the user. If it is unavailable or stale, prepare a new preview. For an edit, "
+"read the current form with cff/get-form-for-edit first. A new change request "
+"always needs a new proposal."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:51
+msgid "Use the preview URL returned by this site."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:78
+msgid "You do not have permission to use this feature."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:163
+#: inc/cpcff_agent_form_preview.inc.php:309
+#: inc/cpcff_agent_form_preview.inc.php:341
+#: inc/cpcff_agent_form_preview.inc.php:368
+msgid "Invalid form structure."
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:173
+#: inc/cpcff_agent_form_preview.inc.php:234
+msgid "CFF Form Preview"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:221
+msgid "Preview from external agent"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:224
+msgid "Cancel"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:225
+msgid "Use this form"
+msgstr ""
+
+#: inc/cpcff_agent_form_preview.inc.php:282
 msgid "Preview not found or expired."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:257
-#: inc/cpcff_agent_form_preview.inc.php:288
+#: inc/cpcff_agent_form_preview.inc.php:324
+#: inc/cpcff_agent_form_preview.inc.php:355
 msgid "Missing token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:264
+#: inc/cpcff_agent_form_preview.inc.php:331
 msgid "Invalid token."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:269
-#: inc/cpcff_agent_form_preview.inc.php:295
+#: inc/cpcff_agent_form_preview.inc.php:336
+#: inc/cpcff_agent_form_preview.inc.php:362
 msgid "Preview not found or expired. Ask your agent to issue a fresh one."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:304
+#: inc/cpcff_agent_form_preview.inc.php:371
 msgid "Untitled form"
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:316
-#: inc/cpcff_agent_form_preview.inc.php:326
+#: inc/cpcff_agent_form_preview.inc.php:383
+#: inc/cpcff_agent_form_preview.inc.php:393
 msgid "Failed to create the form."
 msgstr ""
 
-#: inc/cpcff_agent_form_preview.inc.php:353
+#: inc/cpcff_agent_form_preview.inc.php:420
 msgid "CFF - Agent Preview"
+msgstr ""
+
+#: inc/cpcff_agent_form_schema.inc.php:218
+msgid "The resulting form does not satisfy the saved-form schema."
 msgstr ""
 
 #: inc/cpcff_agent_form_texts.inc.php:85
@@ -3397,15 +3592,15 @@ msgid ""
 "settings."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:142
+#: inc/cpcff_connector_api.inc.php:143
 msgid "Abilities related to the Calculated Fields Form plugin."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:186
+#: inc/cpcff_connector_api.inc.php:189
 msgid "Get Form Entries"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:188
+#: inc/cpcff_connector_api.inc.php:191
 msgid ""
 "Retrieves form submission entries recorded by Calculated Fields Form. "
 "Supports optional filtering by form ID(s), date range, payment status, and "
@@ -3413,125 +3608,125 @@ msgid ""
 "all submitted field values."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:207
+#: inc/cpcff_connector_api.inc.php:210
 msgid ""
 "A single form ID (integer) or a comma-separated list of form IDs (string, "
 "e.g. \"3,7,12\") whose entries should be returned. Omit to retrieve entries "
 "from all forms."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:217
+#: inc/cpcff_connector_api.inc.php:220
 msgid ""
 "A text with the complete or partial form name (string, e.g. \"contact "
 "form\") whose entries should be returned. Omit to retrieve entries from all "
 "forms."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:227
+#: inc/cpcff_connector_api.inc.php:230
 msgid ""
 "Unix timestamp (inclusive). Only entries created on or after this date-time "
 "are returned."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:236
+#: inc/cpcff_connector_api.inc.php:239
 msgid ""
 "Unix timestamp (inclusive). Only entries created on or before this date-time "
 "are returned."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:246
+#: inc/cpcff_connector_api.inc.php:249
 msgid ""
 "Filter by payment status. Pass 1 to retrieve only paid entries; pass 0 to "
 "retrieve only unpaid/pending entries. Omit to retrieve all entries "
 "regardless of payment status."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:257
+#: inc/cpcff_connector_api.inc.php:260
 msgid ""
 "Filter entries by the e-mail address that was used as the notification "
 "recipient when the entry was submitted."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:268
+#: inc/cpcff_connector_api.inc.php:271
 msgid ""
 "REQUIRED. Max entries to return (1-100). If the response has exactly this "
 "many entries, the agent MUST paginate by calling again with a higher "
 "\"offset\" until the response has fewer than \"limit\" entries."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:279
+#: inc/cpcff_connector_api.inc.php:282
 msgid ""
 "REQUIRED. Number of entries to skip. Use 0 for the first page, then limit, "
 "then 2*limit, etc."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:292
+#: inc/cpcff_connector_api.inc.php:295
 msgid "Array of matching form entries, ordered by entry date descending."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:309
+#: inc/cpcff_connector_api.inc.php:312
 msgid "Unique entry identifier."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:314
+#: inc/cpcff_connector_api.inc.php:317
 msgid "Identifier of the form this entry belongs to."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:319
+#: inc/cpcff_connector_api.inc.php:322
 msgid "Name of the form."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:324
+#: inc/cpcff_connector_api.inc.php:327
 msgid "IP address of the visitor who submitted the form."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:329
+#: inc/cpcff_connector_api.inc.php:332
 msgid "Unix timestamp of when the entry was created."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:334
+#: inc/cpcff_connector_api.inc.php:337
 msgid "Notification e-mail address."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:339
+#: inc/cpcff_connector_api.inc.php:342
 msgid "Caculated price."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:345
+#: inc/cpcff_connector_api.inc.php:348
 msgid "1 if paid, 0 if unpaid or not applicable."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:350
+#: inc/cpcff_connector_api.inc.php:353
 msgid "Field-level submission data."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:360
+#: inc/cpcff_connector_api.inc.php:363
 msgid "Unique field identifier (e.g. fieldname1)."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:365
+#: inc/cpcff_connector_api.inc.php:368
 msgid "Human-readable field label."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:370
+#: inc/cpcff_connector_api.inc.php:373
 msgid "Concise field label."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:375
+#: inc/cpcff_connector_api.inc.php:378
 msgid ""
 "Submitted value(s). Scalar for most fields; array for checkboxes and multi-"
 "selects."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:380
+#: inc/cpcff_connector_api.inc.php:383
 msgid "Publicly accessible file URLs (only for file-upload fields)."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:440
+#: inc/cpcff_connector_api.inc.php:443
 msgid "Create WordPress form via CFF plugin"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:442
+#: inc/cpcff_connector_api.inc.php:445
 msgid ""
 "Returns the prompt, schema URL and instructions for creating a Calculated "
 "Fields Form. Provide field_types with exact CFF field identifiers to receive "
@@ -3539,62 +3734,63 @@ msgid ""
 "cff/issue-preview-url."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:454
+#: inc/cpcff_connector_api.inc.php:457
 msgid "Optional list of exact, case-sensitive CFF field type identifiers."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:507
+#: inc/cpcff_connector_api.inc.php:510
 msgid "Issue CFF form preview URL"
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:509
+#: inc/cpcff_connector_api.inc.php:512
 msgid ""
 "Checks the draft format before storing it and returns one preview_url. Pass "
 "optional control_texts and error_texts to customize form labels and "
 "messages. Open it without signing in to inspect the draft, or open it in a "
 "signed-in WordPress browser with form editing permissions to review and save "
-"it. The same link can be opened repeatedly for 30 minutes from creation, or "
-"until the draft is saved."
+"it. The link expires after 30 minutes or as soon as the draft is saved. Use "
+"cff/check-preview immediately before giving the URL to the user. If "
+"unavailable, issue a fresh preview for the draft."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:523
+#: inc/cpcff_connector_api.inc.php:527
 msgid ""
 "JSON-encoded [fields_array, settings_array] structure produced by the agent."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:527
+#: inc/cpcff_connector_api.inc.php:531
 msgid "Display name the admin will see on the preview page."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:539
+#: inc/cpcff_connector_api.inc.php:543
 msgid "Shared draft preview URL for the agent and the user."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:543
+#: inc/cpcff_connector_api.inc.php:547
 msgid "Seconds until the preview URL expires."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:583
+#: inc/cpcff_connector_api.inc.php:587
 msgid "You do not have permission to access Calculated Fields Form entries."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:728
+#: inc/cpcff_connector_api.inc.php:732
 msgid "The \"limit\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:735
+#: inc/cpcff_connector_api.inc.php:739
 msgid "The \"offset\" parameter is required."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:746
+#: inc/cpcff_connector_api.inc.php:750
 msgid "The \"limit\" parameter must be an integer between 1 and 100."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:753
+#: inc/cpcff_connector_api.inc.php:757
 msgid "The \"offset\" parameter must be a non-negative integer."
 msgstr ""
 
-#: inc/cpcff_connector_api.inc.php:786
+#: inc/cpcff_connector_api.inc.php:790
 msgid "A database error occurred while retrieving form entries."
 msgstr ""
 

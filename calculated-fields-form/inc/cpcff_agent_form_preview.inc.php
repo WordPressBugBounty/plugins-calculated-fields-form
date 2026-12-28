@@ -20,6 +20,54 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			);
 		}
 
+		public static function register_status_ability( $category ) {
+			wp_register_ability( 'cff/check-preview', array(
+				'label' => __( 'Check CFF preview availability', 'calculated-fields-form' ),
+				'description' => __( 'Check a CFF creation or edit preview URL immediately before showing it to the user. If it is unavailable or stale, prepare a new preview. For an edit, read the current form with cff/get-form-for-edit first. A new change request always needs a new proposal.', 'calculated-fields-form' ),
+				'category' => $category,
+				'input_schema' => array(
+					'type' => 'object',
+					'properties' => array( 'preview_url' => array( 'type' => 'string', 'minLength' => 1 ) ),
+					'required' => array( 'preview_url' ),
+					'additionalProperties' => false,
+				),
+				'permission_callback' => array( 'CPCFF_AGENT_FORM_EDIT', 'check_permission' ),
+				'execute_callback' => array( self::class, 'check_preview' ),
+				'meta' => array(
+					'annotations' => array( 'readonly' => true, 'destructive' => false, 'idempotent' => true ),
+					'show_in_mcp' => true,
+					'show_in_rest' => false,
+				),
+			) );
+		}
+
+		public static function check_preview( $input ) {
+			$url = $input['preview_url'];
+			parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $query );
+			$token = $query['token'] ?? null;
+
+			// Check links issued by this site without making a network request.
+			if ( ! is_string( $token ) || ! preg_match( '/\A[a-z0-9]{32}\z/', $token ) || $url !== self::public_preview_url( $token ) ) {
+				return new WP_Error( 'cff/invalid-preview-url', __( 'Use the preview URL returned by this site.', 'calculated-fields-form' ), array( 'status' => 400 ) );
+			}
+
+			$data = self::load_from_transient( $token );
+			$expires_at = $data['expires_at'] ?? 0;
+			if ( null === $data ) $expires_at = CPCFF_AGENT_FORM_EDIT::preview_expiration( $token );
+
+			if ( is_wp_error( $expires_at ) ) {
+				$code = $expires_at->get_error_code();
+				if ( 'cff/edit-proposal-not-found' === $code ) return array( 'status' => 'unavailable', 'expires_in' => 0 );
+				if ( in_array( $code, array( 'cff/form-not-found', 'cff/form-revision-conflict', 'cff/revision-not-found', 'cff/no-changes' ), true ) ) {
+					return array( 'status' => 'stale', 'expires_in' => 0 );
+				}
+				return $expires_at;
+			}
+
+			$remaining = max( 0, $expires_at - time() );
+			return array( 'status' => $remaining > 0 ? 'available' : 'unavailable', 'expires_in' => $remaining );
+		}
+
 		private static function can_edit() {
 			return current_user_can( apply_filters( 'cpcff_forms_edition_capability', 'manage_options' ) );
 		}
@@ -46,12 +94,12 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			return $data;
 		}
 
-		private static function read_structure_from_transient_data( $data ) {
+		private static function read_structure_from_transient_data( $data, $allow_empty_fields = false ) {
 			$structure = json_decode( $data['structure'] );
 			if (
 				! is_array( $structure ) ||
 				! is_array( $structure[0] ?? null ) ||
-				empty( $structure[0] ) ||
+				( ! $allow_empty_fields && empty( $structure[0] ) ) ||
 				! is_array( $structure[1] ?? null ) ||
 				! is_object( $structure[1][0] ?? null ) ||
 				! get_object_vars( $structure[1][0] )
@@ -85,7 +133,7 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 		}
 
-		public static function build_preview_html( $structure, $form_name, $token, $embedded = false, $text_options = array() ) {
+		public static function build_preview_html( $structure, $form_name, $token, $embedded = false, $text_options = array(), $approval = array() ) {
 			$is_approval = null !== $token;
 			if ( ! $is_approval ) {
 				$preserve_symbols = static function ( $unfiltered_html, $property ) {
@@ -156,14 +204,18 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 					.cff-agent-frame-info strong { font-size: 14px; margin-right: 12px; }
 					.cff-agent-frame-info span { font-size: 12px; opacity: 0.85; }
 					.cff-agent-frame-actions { display: flex; gap: 8px; }
+					.cff-agent-preview-notice { margin: 8px 20px 0; padding: 8px 12px; background: #fff; border-inline-start: 4px solid #dba617; }
 				</style>
 			</head>
 			<body class="cff-agent-preview<?php if ( $is_approval ) echo ' cff-agent-preview-approval'; ?><?php if ( $embedded ) echo ' cff-agent-preview-embedded'; ?>">
 				<?php if ( $is_approval ) : ?>
 				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="cff-agent-frame">
-					<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_ACTION ); ?>">
+					<input type="hidden" name="action" value="<?php echo esc_attr( $approval['action'] ?? self::SAVE_ACTION ); ?>">
 					<input type="hidden" name="token" value="<?php echo esc_attr( $token ); ?>">
-					<?php wp_nonce_field( 'cff_agent_save', '_cpcff_nonce' ); ?>
+					<?php if ( isset( $approval['enable_revisions'] ) ) : ?>
+						<input type="hidden" name="enable_revisions" value="<?php echo esc_attr( $approval['enable_revisions'] ); ?>">
+					<?php endif; ?>
+					<?php wp_nonce_field( $approval['nonce_action'] ?? 'cff_agent_save', '_cpcff_nonce', empty( $approval ) ); ?>
 					<div class="cff-agent-frame-info">
 						<strong><?php echo esc_html( $form_name ); ?></strong>
 						<span><?php esc_html_e( 'Preview from external agent', 'calculated-fields-form' ); ?></span>
@@ -173,9 +225,12 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 						<button type="submit" class="button-primary"><?php esc_html_e( 'Use this form', 'calculated-fields-form' ); ?></button>
 					</div>
 				</form>
+				<?php foreach ( $approval['notices'] ?? array() as $notice ) : ?>
+					<p class="cff-agent-preview-notice"><?php echo esc_html( $notice ); ?></p>
+				<?php endforeach; ?>
 				<iframe
 					class="cff-agent-preview-iframe"
-					src="<?php echo esc_url( add_query_arg( self::EMBED_QUERY, '1', self::public_preview_url( $token ) ) ); ?>"
+					src="<?php echo esc_url( $approval['frame_url'] ?? add_query_arg( self::EMBED_QUERY, '1', self::public_preview_url( $token ) ) ); ?>"
 					title="<?php esc_attr_e( 'CFF Form Preview', 'calculated-fields-form' ); ?>"
 					sandbox="allow-scripts"
 				></iframe>
@@ -215,6 +270,11 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 
 			$token = wp_unslash( $_GET['token'] ?? '' );
 			$data  = self::load_from_transient( $token );
+			$is_edit = false;
+			if ( null === $data && ! $legacy_ajax && class_exists( 'CPCFF_AGENT_FORM_EDIT' ) ) {
+				$data = CPCFF_AGENT_FORM_EDIT::get_public_preview( $token );
+				$is_edit = null !== $data;
+			}
 			$embedded    = ! $legacy_ajax && '1' === ( $_GET[ self::EMBED_QUERY ] ?? '' );
 			$can_approve = is_user_logged_in() && self::can_edit();
 			// Drafts issued before public previews were enabled remain private to editors.
@@ -228,16 +288,23 @@ if ( ! class_exists( 'CPCFF_AGENT_FORM_PREVIEW' ) ) :
 			}
 
 			if ( ! $embedded && $can_approve ) {
-				wp_safe_redirect( add_query_arg(
+				$approval_url = $is_edit ? CPCFF_AGENT_FORM_EDIT::approval_url( $token ) : add_query_arg(
 					array( 'page' => self::PREVIEW_SLUG, 'token' => $token ),
 					admin_url( 'admin.php' )
-				) );
-				exit;
+				);
+				if ( null !== $approval_url ) {
+					wp_safe_redirect( $approval_url );
+					exit;
+				}
 			}
 
-			header( 'Content-Security-Policy: sandbox allow-scripts', false );
+			$policy = 'sandbox allow-scripts';
+			if ( $is_edit ) {
+				$policy .= "; default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; frame-src 'none'; base-uri 'none'";
+			}
+			header( 'Content-Security-Policy: ' . $policy, false );
 			wp_set_current_user( 0 );
-			$structure = self::read_structure_from_transient_data( $data );
+			$structure = self::read_structure_from_transient_data( $data, $is_edit );
 			if ( null === $structure ) {
 				wp_die( esc_html__( 'Invalid form structure.', 'calculated-fields-form' ), '', array( 'response' => 400 ) );
 			}

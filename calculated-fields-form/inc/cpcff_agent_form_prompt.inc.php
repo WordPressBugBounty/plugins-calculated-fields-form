@@ -52,7 +52,7 @@ PROMPT;
 3. Check the generated form against the schema. Call cff/issue-preview-url with a human-readable form_name and pass structure directly as the JSON array [fields_array, [settings_object]]. Let the MCP client serialize the request. If the client requires a string, serialize the array once or pass existing valid JSON text unchanged. The schema describes how to generate a form. The tool checks the draft structure, field identifiers and advanced CSS shape before creating the preview. If the tool reports an error, fix the indicated problem before retrying.
    To customize native labels or messages, pass optional control_texts and error_texts alongside structure, using the keys in text_schema. Include only the values you want to change.
 4. Inspect preview_url using the browser or HTTP tools already available in the session. The same URL can be reopened for up to 30 minutes after creation. If the preview reveals a concrete issue with the requested design or behavior, correct that issue and verify the revision.
-5. Once the preview meets the request, give the user preview_url as a clickable link. They open it in their signed-in WordPress browser and click "Use this form" to save. Create supporting files only if the user asks for them.
+5. Once the preview meets the request, call cff/check-preview immediately before sharing preview_url. If it is unavailable, submit the current draft again with cff/issue-preview-url and check the new link. Give the user the available preview_url as a clickable link. They open it in their signed-in WordPress browser and click "Use this form" to save. Create supporting files only if the user asks for them.
 INSTR;
 
 		public static function get_template() {

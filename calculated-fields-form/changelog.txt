@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 5.6.1.9 =
+
+* Added MCP support for editing existing forms and restoring previous versions, with a preview before saving.
+* Improved file upload validation and strengthened nonce protection for forms. Special thanks to Fernando Bortotti (FreeBSD Brasil) and Patchstack.
+
 = 5.6.1.8 =
 
 * Ignores the fallback settings in the price verification module. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.

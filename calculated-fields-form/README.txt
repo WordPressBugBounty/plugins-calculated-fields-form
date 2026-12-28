@@ -4,7 +4,7 @@ Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.8
+Stable tag: 5.6.1.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ No. Despite its name, Calculated Fields Form is a complete, general-purpose Word
 * **AI-powered form generator** — describe what the form should do in plain language and the plugin builds the complete form structure for you
 * **AI Assistant inside the form builder** — refine calculation equations, form design, generate lists of choices, and generate notification emails with natural-language prompts, directly in the equation editor and email settings
 * **AI-powered entries search** — filter form submissions using natural language across the entries database, with semantic matching instead of simple text search
-* **AI agents via MCP (Model Context Protocol)** — connect external AI agents such as Claude Code, OpenCode, and Codex to build new forms and generate submission reports directly from the agent's interface
+* **AI agents via MCP (Model Context Protocol)** — connect Claude Code, OpenCode, Codex, and other compatible agents to create and edit forms, restore previous versions, and generate submission reports.
 * **4.9/5 rating** with over 960 verified reviews on WordPress.org
 * **40,000+ active installations**
 * **Compatible with all major page builders** — Gutenberg, Elementor, Divi, Beaver Builder, WPBakery, SiteOrigin
@@ -116,7 +116,7 @@ For any other editor, use the shortcode to insert forms anywhere:
 * Form version control to recover previous versions.
 
 > **Free vs. Commercial Versions**
-> The free version includes the complete visual form builder, notification emails to the site owner, Stripe Checkout (for one-time payments), calculation operations, conditional logic, design customization, multi-column layout, submission storage on the website for review, Math CAPTCHA for spam protection, Akismet integration for advanced spam filtering, AI-powered form generation with an integrated AI Assistant for equations and emails, AI-powered entries search, MCP integration for external AI agents such as Claude Code and OpenCode, a Repeater container for dynamic row-based data, and a Map location picker powered by OpenStreetMap.
+> The free version includes the complete visual form builder, notification emails to the site owner, Stripe Checkout (for one-time payments), calculation operations, conditional logic, design customization, multi-column layout, submission storage on the website for review, Math CAPTCHA for spam protection, Akismet integration for advanced spam filtering, AI-powered form generation with an integrated AI Assistant for equations and emails, AI-powered entries search, MCP support for creating and editing forms, a Repeater container for dynamic row-based data, and a Map location picker powered by OpenStreetMap.
 > The commercial versions (Professional, Developer, and Platinum) add Math and Classic CAPTCHA options alongside the free Math CAPTCHA, additional payment gateways (Stripe (additional integrations, including subscriptions), PayPal, PayPal Pro, Revolut, Authorize.Net, Skrill, and many others), confirmation emails to users, advanced data source controls, financial and distance operation modules, chart generation, CRM integrations, PDF generation, e-signatures, and more.
 > All commercial versions are available as a **one-time purchase** with **lifetime access** to plugin updates. Visit https://cff.dwbooster.com/download for details.
 
@@ -299,6 +299,12 @@ To insert a form into any page, post, or template, use the form's unique shortco
 
 == Frequently Asked Questions ==
 
+= How do I edit an existing form with an AI agent? =
+
+On WordPress 6.9 or later, open **Calculated Fields Form > All Forms**, click **Using AI Agents**, and follow the setup instructions for your agent. If it is already connected, you can keep the same setup.
+
+Ask the agent to find a form by title or category, or give it the form ID. For example, "Change the title shown on form 12 to Request a Quote." Open the preview to review the change, then use the WordPress account connected to your agent to save it. You can also ask to preview and restore an earlier version of the form.
+
 = Is Calculated Fields Form only for forms with mathematical calculations? =
 
 No. Despite its name, Calculated Fields Form is a complete, general-purpose WordPress form builder. It can create any type of form: contact forms, booking forms, registration forms, lead generation forms, order forms, survey forms, payment forms, and more. The "calculated fields" are an advanced optional feature — you do not need to use them to build any other kind of form.
@@ -477,6 +483,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 17. WebHook add-on and its integration with Zapier
 
 == Changelog ==
+
+= 5.6.1.9 =
+
+* Added MCP support for editing existing forms and restoring previous versions, with a preview before saving.
+* Improved file upload validation and strengthened nonce protection for forms. Special thanks to Fernando Bortotti (FreeBSD Brasil) and Patchstack.
 
 = 5.6.1.8 =
 

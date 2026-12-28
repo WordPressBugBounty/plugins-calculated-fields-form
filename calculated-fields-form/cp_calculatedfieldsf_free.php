@@ -3,7 +3,7 @@
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.8
+ * Version: 5.6.1.9
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.8' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.9' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -241,9 +241,12 @@ function cp_calculated_fields_form_check_posted_data() {
 			define( 'CP_CALCULATEDFIELDSF_ID', intval( $_POST['cp_calculatedfieldsf_id'] ) );
 
 			if (
-				! get_option( 'CP_CALCULATEDFIELDSF_NONCE', 0 ) ||
 				(
-					isset( $_POST['_cpcff_public_nonce'] ) &&
+					! is_user_logged_in() &&
+					! get_option( 'CP_CALCULATEDFIELDSF_NONCE', 0 )
+				) ||
+				(
+					is_string( $_POST['_cpcff_public_nonce'] ?? null ) &&
 					wp_verify_nonce(
 						sanitize_text_field( wp_unslash( $_POST['_cpcff_public_nonce'] ) ),
 						'cpcff_form_' . CP_CALCULATEDFIELDSF_ID . $sequence
@@ -640,6 +643,7 @@ function cp_calculated_fields_form_check_posted_data() {
 							$files_names_arr = array();
 							$files_links_arr = array();
 							$files_urls_arr  = array();
+							$upload_mimes    = CPCFF_AUXILIARY::get_public_upload_mimes();
 							for ($f = 0; $f < count($value['name']); $f++) {
 								if (!empty($value['name'][$f])) {
 									$uploaded_file = array(
@@ -650,8 +654,17 @@ function cp_calculated_fields_form_check_posted_data() {
 										'size' 		=> $value['size'][$f],
 									);
 
-									if (CPCFF_AUXILIARY::check_uploaded_file($uploaded_file, $accepted_file_extensions, $max_file_size)) {
-										$movefile = wp_handle_upload($uploaded_file, array('test_form' => false));
+									if (
+										! empty( $upload_mimes ) &&
+										CPCFF_AUXILIARY::check_uploaded_file($uploaded_file, $accepted_file_extensions, $max_file_size)
+									) {
+										$movefile = wp_handle_upload(
+											$uploaded_file,
+											array(
+												'test_form' => false,
+												'mimes'     => $upload_mimes,
+											)
+										);
 										if (empty($movefile['error'])) {
 											$files_links_arr[] = $movefile["file"];
 											$files_urls_arr[]  = $movefile["url"];
@@ -882,7 +895,7 @@ function cp_calculated_fields_form_check_posted_data() {
 					exit;
 				} // End Submission processing
 			} else {
-				esc_html_e( 'Failed security check', 'calculated-fields-form' );
+				echo '<div class="cff-error-message">' . esc_html__( 'Failed security check', 'calculated-fields-form' ) . '</div>';
 				exit;
 			}
 		}

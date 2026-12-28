@@ -31,6 +31,7 @@ if ( ! class_exists( 'CPCFF_ABILITY_API' ) ) :
 require_once __DIR__ . '/cpcff_agent_form_prompt.inc.php';
 require_once __DIR__ . '/cpcff_agent_form_abilities.inc.php';
 require_once __DIR__ . '/cpcff_agent_form_preview.inc.php';
+require_once __DIR__ . '/cpcff_agent_form_edit.inc.php';
 
 /**
  * Class CPCFF_ABILITY_API
@@ -161,6 +162,8 @@ class CPCFF_ABILITY_API {
 		$this->register_get_entries();
 		$this->register_ai_form_bootstrap();
 		$this->register_issue_preview_url();
+		CPCFF_AGENT_FORM_PREVIEW::register_status_ability( self::ABILITY_NAMESPACE );
+		CPCFF_AGENT_FORM_EDIT::register_abilities( self::ABILITY_NAMESPACE );
 
 		/*
 		 * Future abilities (e.g. calculated-fields-form/delete-entry,
@@ -510,7 +513,8 @@ class CPCFF_ABILITY_API {
 				. 'Pass optional control_texts and error_texts to customize form labels and messages. '
 				. 'Open it without signing in to inspect the draft, '
 				. 'or open it in a signed-in WordPress browser with form editing permissions to review and save it. '
-				. 'The same link can be opened repeatedly for 30 minutes from creation, or until the draft is saved.',
+				. 'The link expires after 30 minutes or as soon as the draft is saved. '
+				. 'Use cff/check-preview immediately before giving the URL to the user. If unavailable, issue a fresh preview for the draft.',
 				'calculated-fields-form'
 			),
 			'category'    => self::ABILITY_NAMESPACE,
