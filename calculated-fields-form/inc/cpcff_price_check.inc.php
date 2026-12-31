@@ -168,18 +168,18 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		 * @param object $field The field.
 		 * @param string $cost  The name of the request cost field.
 		 * @param array  $repeater_children The names of the children of the repeaters.
-		 * @return bool
+		 * @return string The validation error, or an empty string for an eligible field.
 		 */
-		private static function is_eligible_field( $name, $field, $cost, $repeater_children = array() )
+		private static function field_eligibility_error( $name, $field, $cost, $repeater_children )
 		{
-			if ( $name === $cost ) return false;
-			if ( isset( $repeater_children[ strtolower( $name ) ] ) ) return false;
+			if ( $name === $cost ) return sprintf( __( '%s is selected as Request cost and cannot be used in its own price equation.', 'calculated-fields-form' ), $name );
+			if ( isset( $repeater_children[ strtolower( $name ) ] ) ) return sprintf( __( '%s belongs to a Repeater and cannot be used in the price equation.', 'calculated-fields-form' ), $name );
 			$type = strtolower( (string) ( $field->ftype ?? '' ) );
 			$types = array_merge( self::$choice_types, array('fnumber', 'fnumberds', 'fcurrency', 'fcurrencyds', 'fcalculated', 'fslider', 'ftext', 'ftextds', 'fhidden', 'fhiddends') );
-			if ( ! in_array( $type, $types, true ) ) return false;
-			if ( ! empty( $field->exclude ) ) return false;
-			if ( $type === 'fslider' && ! empty( $field->range ) ) return false;
-			return true;
+			if ( ! in_array( $type, $types, true ) ) return sprintf( __( 'The type of %s is not supported in the price equation.', 'calculated-fields-form' ), $name );
+			if ( ! empty( $field->exclude ) ) return sprintf( __( '%s is excluded from submission and cannot be used in the server-side equation.', 'calculated-fields-form' ), $name );
+			if ( $type === 'fslider' && ! empty( $field->range ) ) return sprintf( __( '%s is a slider set to select a range. The price equation requires a single value.', 'calculated-fields-form' ), $name );
+			return '';
 		}
 
 		/**
@@ -220,35 +220,46 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		 * @param array  $fields   The fields of the form, indexed by name.
 		 * @param string $cost     The name of the request cost field.
 		 * @param object|null $form_obj Form context for programmatic operands.
+		 * @param string|null $error The reason for a failed validation.
 		 * @return bool Whether the equation can be used.
 		 */
-		public static function validate_equation( $equation, $fields = array(), $cost = '', $form_obj = null )
+		public static function validate_equation( $equation, $fields = array(), $cost = '', $form_obj = null, &$error = null )
 		{
-			$parsed = self::parse_equation( $equation, self::get_equation_operands( $form_obj ) );
+			$error = '';
+			$parsed = self::parse_equation( $equation, self::get_equation_operands( $form_obj ), $error );
 			if ( $parsed === false ) return false;
 
-			if ( self::constraint_fields( $parsed['fields'], $fields, $cost ) === false ) return false;
+			if ( self::constraint_fields( $parsed['fields'], $fields, $cost, $error ) === false ) return false;
 
-			return self::equation_static_value( $parsed['ast'] ) !== false;
+			return self::equation_static_value( $parsed['ast'], $error ) !== false;
+		}
+
+		private static function validation_error( &$error, $message )
+		{
+			$error = $message;
+			return false;
 		}
 
 		/** Validate constant arithmetic without inventing values for input-dependent terms.
 		 * Returns null for an unknown field-dependent value, false for an error, or a float.
 		 */
-		private static function equation_static_value( $ast )
+		private static function equation_static_value( $ast, &$error )
 		{
 			if ( $ast['type'] === 'field' || $ast['type'] === 'operand' ) return null;
-			if ( $ast['type'] === 'num' ) return self::eval_equation( $ast, array() );
+			if ( $ast['type'] === 'num' ) {
+				$value = self::eval_equation( $ast, array() );
+				return $value !== false ? $value : self::validation_error( $error, __( 'A number in the equation is too large to represent.', 'calculated-fields-form' ) );
+			}
 			if ( $ast['type'] === 'ternary' ) {
-				$condition = self::equation_static_value( $ast['condition'] );
+				$condition = self::equation_static_value( $ast['condition'], $error );
 				if ( $condition === false ) return false;
-				if ( $condition !== null ) return self::equation_static_value( $condition != 0 ? $ast['yes'] : $ast['no'] );
-				return self::equation_static_value( $ast['yes'] ) === false || self::equation_static_value( $ast['no'] ) === false ? false : null;
+				if ( $condition !== null ) return self::equation_static_value( $condition != 0 ? $ast['yes'] : $ast['no'], $error );
+				return self::equation_static_value( $ast['yes'], $error ) === false || self::equation_static_value( $ast['no'], $error ) === false ? false : null;
 			}
 			$children = $ast['type'] === 'call' ? $ast['args'] : ( $ast['type'] === 'unary' ? array( $ast['arg'] ) : array( $ast['left'], $ast['right'] ) );
 			$values = array();
 			foreach ( $children as $child ) {
-				$value = self::equation_static_value( $child );
+				$value = self::equation_static_value( $child, $error );
 				if ( $value === false ) return false;
 				$values[] = $value;
 				if ( $ast['type'] === 'binary' && count( $values ) === 1 && $value !== null ) {
@@ -256,14 +267,22 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 					if ( $ast['op'] === '||' && $value != 0 ) return $value;
 				}
 			}
-			if ( $ast['type'] === 'binary' && in_array( $ast['op'], array( '/', '%' ), true ) && $values[1] !== null && $values[1] == 0 ) return false;
+			if ( $ast['type'] === 'binary' && in_array( $ast['op'], array( '/', '%' ), true ) && $values[1] !== null && $values[1] == 0 ) {
+				return self::validation_error( $error, __( 'The equation tries to divide by zero.', 'calculated-fields-form' ) );
+			}
 			if ( $ast['type'] === 'call' ) {
-				if ( $ast['name'] === 'REMAINDER' && $values[1] !== null && $values[1] == 0 ) return false;
+				if ( $ast['name'] === 'REMAINDER' && $values[1] !== null && $values[1] == 0 ) {
+					return self::validation_error( $error, __( 'The divisor in REMAINDER cannot be zero.', 'calculated-fields-form' ) );
+				}
 				if ( $ast['name'] === 'PREC' && count( $values ) > 1 && $values[1] !== null ) {
 					$precision = $values[1];
-					if ( floor( $precision ) != $precision || $precision < 0 ) return false;
+					if ( floor( $precision ) != $precision || $precision < 0 ) {
+						return self::validation_error( $error, __( 'The precision in PREC must be a non-negative whole number.', 'calculated-fields-form' ) );
+					}
 					$skip_rounding = $values[0] !== null && floor( $values[0] ) == $values[0] && count( $values ) > 2 && $values[2] !== null && $values[2] != 0;
-					if ( $precision > 100 && ! $skip_rounding ) return false;
+					if ( $precision > 100 && ! $skip_rounding ) {
+						return self::validation_error( $error, __( 'The precision in PREC cannot exceed 100 when rounding is required.', 'calculated-fields-form' ) );
+					}
 				}
 			}
 			if ( in_array( null, $values, true ) ) return null;
@@ -272,7 +291,12 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 			if ( $ast['type'] === 'call' ) $ast['args'] = $nodes;
 			elseif ( $ast['type'] === 'unary' ) $ast['arg'] = $nodes[0];
 			else { $ast['left'] = $nodes[0]; $ast['right'] = $nodes[1]; }
-			return self::eval_equation( $ast, array() );
+			$value = self::eval_equation( $ast, array() );
+			if ( $value !== false ) return $value;
+			if ( $ast['type'] === 'call' && $ast['name'] === 'SQRT' ) {
+				return self::validation_error( $error, __( 'SQRT cannot take the square root of a negative number.', 'calculated-fields-form' ) );
+			}
+			return self::validation_error( $error, __( 'An operation in the equation does not produce a finite number.', 'calculated-fields-form' ) );
 		}
 
 		/**
@@ -728,18 +752,27 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		}
 
 		/** Iterative closure: each declared field is visited once, even for cyclic bounds. */
-		private static function constraint_fields( $names, $fields, $cost )
+		private static function constraint_fields( $names, $fields, $cost, &$error = null )
 		{
-			if ( ! is_array( $fields ) ) return false;
+			if ( ! is_array( $fields ) ) return self::validation_error( $error, __( 'The equation could not be checked because the form fields are invalid.', 'calculated-fields-form' ) );
 			$pending = array_values( array_unique( $names ) );
 			$seen = array_fill_keys( $pending, true );
 			$children = self::repeater_children( $fields );
 			for ( $i = 0; $i < count( $pending ); $i++ ) {
 				$name = $pending[ $i ];
-				if ( ! isset( $fields[ $name ] ) || ! self::is_eligible_field( $name, $fields[ $name ], $cost, $children ) ) return false;
+				if ( ! isset( $fields[ $name ] ) ) {
+					return self::validation_error( $error, sprintf( __( '%s is referenced by the equation or a field limit but does not exist in this form.', 'calculated-fields-form' ), $name ) );
+				}
+				$error = self::field_eligibility_error( $name, $fields[ $name ], $cost, $children );
+				if ( $error !== '' ) return false;
 				foreach ( array( 'min', 'max' ) as $property ) {
 					$bound = self::bound_definition( $fields[ $name ], $property );
-					if ( $bound === false ) return false;
+					if ( $bound === false ) {
+						$message = $property === 'min'
+							? __( 'The minimum for %s must be a finite number or a field name.', 'calculated-fields-form' )
+							: __( 'The maximum for %s must be a finite number or a field name.', 'calculated-fields-form' );
+						return self::validation_error( $error, sprintf( $message, $name ) );
+					}
 					if ( is_string( $bound ) && ! isset( $seen[ $bound ] ) ) {
 						$seen[ $bound ] = true;
 						$pending[] = $bound;
@@ -976,17 +1009,20 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		 * @return array|false array( 'ast' => array, 'fields' => array ), or false when the
 		 *                   equation does not parse.
 		 */
-		private static function parse_equation( $equation, $operands = array() )
+		private static function parse_equation( $equation, $operands = array(), &$error = null )
 		{
-			if ( ! is_string( $equation ) ) return false;
+			if ( ! is_string( $equation ) ) return self::validation_error( $error, __( 'The server-side equation must be entered as text.', 'calculated-fields-form' ) );
 			$text = $equation;
-			if ( strlen( $text ) > self::$equation_limits['length'] ) return false;
+			if ( strlen( $text ) > self::$equation_limits['length'] ) {
+				return self::validation_error( $error, sprintf( __( 'The equation exceeds the length limit of %d bytes.', 'calculated-fields-form' ), self::$equation_limits['length'] ) );
+			}
 			$position = 0;
-			$state = array( 'fields' => array(), 'nodes' => 0, 'depth' => 0, 'operands' => $operands );
+			$state = array( 'fields' => array(), 'nodes' => 0, 'depth' => 0, 'operands' => $operands, 'error' => '' );
 			$ast = self::parse_ternary( $text, $position, $state );
-			if ( $ast === false ) return false;
-			self::skip_spaces( $text, $position );
-			if ( $position !== strlen( $text ) ) return false;
+			if ( $ast !== false ) self::skip_spaces( $text, $position );
+			if ( $ast === false || $position !== strlen( $text ) ) {
+				return self::validation_error( $error, $state['error'] ?: sprintf( __( 'The equation has a syntax error at position %d.', 'calculated-fields-form' ), $position + 1 ) );
+			}
 			return array( 'ast' => $ast, 'fields' => array_keys( $state['fields'] ) );
 		}
 
@@ -1049,14 +1085,18 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		private static function make_node( &$state, $node )
 		{
 			$state['nodes']++;
-			if ( $state['nodes'] > self::$equation_limits['nodes'] ) return false;
+			if ( $state['nodes'] > self::$equation_limits['nodes'] ) {
+				return self::validation_error( $state['error'], __( 'The equation has too many terms or operations.', 'calculated-fields-form' ) );
+			}
 			return $node;
 		}
 
 		/** Bound every recursive nesting edge, not the non-recursive precedence layers. */
 		private static function parse_nested( $text, &$position, &$state, $rule )
 		{
-			if ( $state['depth'] >= self::$equation_limits['depth'] ) return false;
+			if ( $state['depth'] >= self::$equation_limits['depth'] ) {
+				return self::validation_error( $state['error'], __( 'The equation has too many levels of nesting.', 'calculated-fields-form' ) );
+			}
 			$state['depth']++;
 			switch ( $rule ) {
 				case 'power': $node = self::parse_power( $text, $position, $state ); break;
@@ -1076,7 +1116,7 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 			$position++;
 			$if_true = self::parse_nested( $text, $position, $state, 'ternary' );
 			if ( $if_true === false ) return false;
-			if ( self::peek_operator( $text, $position ) !== ':' ) return false;
+			if ( self::peek_operator( $text, $position ) !== ':' ) return self::validation_error( $state['error'], __( 'The conditional expression is missing its colon and false branch.', 'calculated-fields-form' ) );
 			$position++;
 			$if_false = self::parse_nested( $text, $position, $state, 'ternary' );
 			if ( $if_false === false ) return false;
@@ -1205,7 +1245,7 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		{
 			self::skip_spaces( $text, $position );
 			$length = strlen( $text );
-			if ( $position >= $length ) return false;
+			if ( $position >= $length ) return self::validation_error( $state['error'], __( 'The equation ends where a value or field is expected.', 'calculated-fields-form' ) );
 			$character = $text[ $position ];
 
 			if ( $character === '(' ) {
@@ -1213,7 +1253,7 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 				$expression = self::parse_nested( $text, $position, $state, 'ternary' );
 				if ( $expression === false ) return false;
 				self::skip_spaces( $text, $position );
-				if ( $position >= $length || $text[ $position ] !== ')' ) return false;
+				if ( $position >= $length || $text[ $position ] !== ')' ) return self::validation_error( $state['error'], __( 'A closing parenthesis is missing from the equation.', 'calculated-fields-form' ) );
 				$position++;
 				return $expression;
 			}
@@ -1224,7 +1264,7 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 					$number .= $text[ $position ];
 					$position++;
 				}
-				if ( ! is_numeric( $number ) ) return false;
+				if ( ! is_numeric( $number ) ) return self::validation_error( $state['error'], __( 'A number in the equation is written incorrectly. Use a single decimal point.', 'calculated-fields-form' ) );
 				return self::make_node( $state, array( 'type' => 'num', 'value' => (float) $number ) );
 			}
 
@@ -1246,10 +1286,18 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 				if ( array_key_exists( $field, $state['operands'] ) ) {
 					return self::make_node( $state, array( 'type' => 'operand', 'name' => $field ) );
 				}
-				if ( ! in_array( $upper, self::$equation_functions, true ) ) return false;
+				if ( ! in_array( $upper, self::$equation_functions, true ) ) {
+					self::skip_spaces( $text, $position );
+					$message = $position < $length && $text[ $position ] === '('
+						? __( 'The function %s is not supported in server-side equations.', 'calculated-fields-form' )
+						: __( 'The equation references an unknown name: %s.', 'calculated-fields-form' );
+					return self::validation_error( $state['error'], sprintf( $message, $name ) );
+				}
 				$arguments = self::parse_call( $text, $position, $state );
 				if ( $arguments === false ) return false;
-				if ( ! self::equation_arity( $upper, count( $arguments ) ) ) return false;
+				if ( ! self::equation_arity( $upper, count( $arguments ) ) ) {
+					return self::validation_error( $state['error'], sprintf( __( 'The function %s has the wrong number of arguments.', 'calculated-fields-form' ), $upper ) );
+				}
 				return self::make_node( $state, array( 'type' => 'call', 'name' => $upper, 'args' => $arguments ) );
 			}
 
@@ -1261,7 +1309,7 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 		{
 			self::skip_spaces( $text, $position );
 			$length = strlen( $text );
-			if ( $position >= $length || $text[ $position ] !== '(' ) return false;
+			if ( $position >= $length || $text[ $position ] !== '(' ) return self::validation_error( $state['error'], __( 'The function name must be followed by an opening parenthesis.', 'calculated-fields-form' ) );
 			$position++;
 			$arguments = array();
 			self::skip_spaces( $text, $position );
@@ -1274,10 +1322,10 @@ if(!class_exists( 'CPCFF_PRICE_CHECK' ))
 				if ( $argument === false ) return false;
 				$arguments[] = $argument;
 				self::skip_spaces( $text, $position );
-				if ( $position >= $length ) return false;
+				if ( $position >= $length ) return self::validation_error( $state['error'], __( 'A function call is missing its closing parenthesis.', 'calculated-fields-form' ) );
 				if ( $text[ $position ] === ',' ) { $position++; continue; }
 				if ( $text[ $position ] === ')' ) { $position++; return $arguments; }
-				return false;
+				return self::validation_error( $state['error'], __( 'Separate function arguments with commas and close the list with a parenthesis.', 'calculated-fields-form' ) );
 			}
 		}
 

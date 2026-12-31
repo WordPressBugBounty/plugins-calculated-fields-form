@@ -902,6 +902,8 @@ a.helpfbuilder{/* font-size:80%; */text-decoration:underline;color:#00f;cursor:p
 .cff-forms-list .cff-form-list-category-cell {min-width: 180px;}
 .cff-forms-list [type="text"]{width:100%;}
 .cff-forms-list .cff-form-list-name{font-size: 16px;}
+.cff-forms-list .cff-form-list-payment-notice{margin:3px 0 4px;color:#50575e;font-size:12px;line-height:1.5;}
+.cff-forms-list .cff-form-list-payment-notice a{text-decoration:underline;}
 .cff-forms-list .cff-form-no-name{font-style:italic;color:#999999;}
 .cff-forms-list .cff-form-list-buttons{display: flex;flex-wrap:wrap;align-items:center;gap:5px;visibility: hidden;}
 .cff-forms-list tr:hover .cff-form-list-buttons{visibility: visible;}
@@ -1375,7 +1377,6 @@ body:has(.cff-entries-backend > #dex_printable_contents) #cp_calculatedfieldsf_a
 .cff-settings-hint-red,
 #request_cost_equation:required:placeholder-shown,
 #request_cost_sum[aria-invalid="true"] + .select2 .select2-selection{border:2px solid #d9534f;}
-#request_cost_validation_danger{color:#d9534f;}
 .cff-price-validation-notice.notice.inline{margin:10px 0;}
 .cff-price-validation-notice strong:not(:empty){display:block;margin-bottom:3px;}
 #request_cost_equation_empty_notice{border: 1px dotted #888888;padding:10px;margin-top:10px;}

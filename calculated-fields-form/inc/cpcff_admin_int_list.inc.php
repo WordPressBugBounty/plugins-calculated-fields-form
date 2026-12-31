@@ -254,6 +254,7 @@ endif;
 if ( file_exists( dirname(__FILE__) . '/__countdown.php' ) ) include dirname(__FILE__) . '/__countdown.php';
 ?>
 <h1><?php esc_html_e( 'Calculated Fields Form', 'calculated-fields-form' ); ?></h1>
+<?php $form_settings_nonce = wp_create_nonce( 'cff-form-settings' ); ?>
 
 <script data-category="functional" type="text/javascript">
 var cff_metabox_nonce = '<?php print esc_js( wp_create_nonce( 'cff-metabox-status' ) ); ?>';
@@ -364,7 +365,7 @@ function cp_cloneItem(id)
 
 function cp_manageSettings(id)
 {
-	let url = 'admin.php?page=cp_calculated_fields_form&cal='+id+'&r='+Math.random()+'&_cpcff_nonce=<?php echo esc_js( wp_create_nonce( 'cff-form-settings' ) ); ?>';
+	let url = 'admin.php?page=cp_calculated_fields_form&cal='+id+'&r='+Math.random()+'&_cpcff_nonce=<?php echo esc_js( $form_settings_nonce ); ?>';
 	// ctrl was held down during the click.
 	if (window.event.ctrlKey) {
 		window.open(url, '_blank');
@@ -590,7 +591,8 @@ function cp_update_default_settings(e)
 					'category' 		=> $cff_current_form_category,
 					'search_term' 	=> $cff_search_form_term,
 					'order_by'		=> $orderby,
-                    'stats'         => true
+                    'stats'         => true,
+					'stripe_checkout_settings' => true,
 				] );
 
 				$total_pages  = ceil( count( $myrows ) / $records_per_page );
@@ -698,6 +700,7 @@ function cp_update_default_settings(e)
 					for ( $items_index = max( 0, ( $current_page - 1 ) * $records_per_page ); $items_index < min( $current_page * $records_per_page, $_rows_count ); $items_index++ ) {
 						$item = $myrows[ $items_index ];
 						$form_name = sanitize_text_field( $item->form_name );
+						$payment_settings = isset( $item->stripe_price_settings ) ? json_decode( $item->stripe_price_settings, true ) : array();
 						?>
 						<tr>
 							<td nowrap><label><input type="checkbox" name="calid[]" id="calid_<?php echo esc_attr($item->id); ?>" value="<?php echo esc_attr($item->id); ?>" />&nbsp;<?php echo esc_html($item->id); ?></label></td>
@@ -706,6 +709,18 @@ function cp_update_default_settings(e)
 								<?php
 									$form_name = trim( $form_name );
 									print '<a href="javascript:void(0);" onclick="cp_manageSettings(' . esc_attr( $item->id ) . ');" class="cff-form-list-name ' . ( empty( $form_name ) ? 'cff-form-no-name' : '' ) . '" title="' . esc_attr__( 'Build form', 'calculated-fields-form' ) . '">' . esc_html( ! empty( $form_name ) ? $form_name : __( 'No name', 'calculated-fields-form' ) ).'</a>';
+									if ( in_array( $payment_settings['check_request_cost'] ?? null, array( 0, '0' ), true ) ) {
+										$payment_settings_url = add_query_arg(
+											array( 'page' => 'cp_calculated_fields_form', 'cal' => $item->id, '_cpcff_nonce' => $form_settings_nonce ),
+											admin_url( 'admin.php' )
+										) . '#request_cost';
+										?>
+										<div class="cff-form-list-payment-notice">
+											<?php esc_html_e( 'This form has a payment gateway enabled and is set to trust the amount submitted by the browser.', 'calculated-fields-form' ); ?>
+											<a href="<?php echo esc_url( $payment_settings_url ); ?>"><?php esc_html_e( 'Review payment settings', 'calculated-fields-form' ); ?></a>
+										</div>
+										<?php
+									}
 								?>
 								<!-- Buttons -->
 								<div class="cff-form-list-buttons">

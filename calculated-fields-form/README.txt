@@ -1,10 +1,10 @@
-=== Calculated Fields Form - AI Form Builder for WordPress - Contact, Payment, Quote, Quiz & More ===
+﻿=== Calculated Fields Form - AI Form Builder for WordPress - Contact, Payment, Quote, Quiz & More ===
 Contributors: codepeople
 Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.1.9
+Stable tag: 5.6.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -484,6 +484,11 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.2.0 =
+
+* Added a notice to the forms list to help form owners review how payment amounts are determined. Thanks to Aditya Merchant for the report.
+* Improved payment field selection and made price validation messages clearer in the form builder.
+
 = 5.6.1.9 =
 
 * Added MCP support for editing existing forms and restoring previous versions, with a preview before saving.
@@ -491,7 +496,7 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 = 5.6.1.8 =
 
-* Ignores the fallback settings in the price verification module. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Ignores the fallback settings in the price verification module. Thanks to Aditya Merchant for the report.
 * Updates the list of supported modules.
 
 = 5.6.1.7 =
@@ -501,7 +506,7 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 = 5.6.1.6 =
 
 * Improved the equation evaluation module in Calculated Fields. Thanks to kta1kri for the report.
-* Updated payment validation for older forms. Thanks to Animesh Gaurav, WPScan, and Jetpack for the report.
+* Updated payment validation for older forms. Thanks to Aditya Merchant for the report.
 * Added support for scrolling directly to a specific settings section from an admin link.
 
 = 5.6.1.5 =
@@ -514,7 +519,7 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Payment forms now reject negative totals calculated on the server and explain why the payment cannot continue.
 * Added guidance in Payment Settings on using minimum values to prevent negative entries in Number and Currency fields from lowering the total. Thanks to Masduki.
 * Price checks now use the form’s default number format when a Number field has no format set.
-* Payment forms now show a clear message when a payment cannot proceed because the selected price check is incomplete. Thanks to Animesh Gaurav, WPScan and Jetpack.
+* Payment forms now show a clear message when a payment cannot proceed because the selected price check is incomplete. Thanks to Aditya Merchant for the report.
 
 = 5.6.1.3 =
 

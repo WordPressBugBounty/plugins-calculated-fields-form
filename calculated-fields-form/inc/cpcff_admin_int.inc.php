@@ -703,12 +703,16 @@ if ( $cff_modern_builder ) {
 
 										<div id="request_cost_equation_contanier" style="width:100%;display: <?php echo ($check_request_cost === 2 ? 'block' : 'none'); ?>">
 											<?php
-												$is_cost_equation_invalid = (!$form_obj->get_option('is_cost_equation_valid', false) && $form_obj->get_option('request_cost_equation', ''));
+											$saved_equation = $form_obj->get_option( 'request_cost_equation', '' );
+												$equation_error = '';
+												if ( $check_request_cost === 2 && $saved_equation !== '' && ! $form_obj->get_option( 'is_cost_equation_valid', false ) ) {
+													CPCFF_PRICE_CHECK::validate_equation( $saved_equation, $form_obj->get_fields(), $form_obj->get_option( 'request_cost', '' ), $form_obj, $equation_error );
+												}
 											?>
 											<p>
 												<?php esc_html_e( 'The price is recalculated using a server-side equation. The price sent by the browser is overwritten by the server-side equation\'s result. All fields that are included in the equation must be submitted with the form.', 'calculated-fields-form' ); ?>
 											</p>
-											<p id="request_cost_equation_empty_notice"><?php
+											<p id="request_cost_equation_empty_notice"<?php if ( $saved_equation !== '' ) echo ' hidden'; ?>><?php
 											print '<b>' . esc_html__('Pay attention:', 'calculated-fields-form') . '</b> ';
 											esc_html_e( 'A server-side equation is required when a payment method is enabled and this mode is selected.', 'calculated-fields-form' );
 											?></p>
@@ -731,24 +735,20 @@ if ( $cff_modern_builder ) {
 												<button type="button" value="PREC(" class="button-secondary">PREC</button>
 												<button type="button" value="IF(" class="button-secondary">IF</button>
 											</div>
-											<div id="request_cost_equation_invalid_warning" style="display:<?php echo ($is_cost_equation_invalid ? 'block' : 'none'); ?>" class="notice notice-error inline cff-price-validation-notice" role="alert"
+											<div id="request_cost_equation_invalid_warning" style="display:<?php echo ( $equation_error !== '' ? 'block' : 'none' ); ?>" class="notice notice-error inline cff-price-validation-notice" role="alert"
 												data-required-message="<?php esc_attr_e( 'A payment method is enabled and Recalculate on the server is selected. Enter a server-side equation.', 'calculated-fields-form' ); ?>"
 												data-invalid-message="<?php esc_attr_e( 'Recalculate on the server requires a valid server-side equation. Correct the equation and try again.', 'calculated-fields-form' ); ?>"
 												data-request-error="<?php esc_attr_e( 'The equation could not be validated. Please try again.', 'calculated-fields-form' ); ?>">
-												<p><strong></strong><span><?php esc_html_e( 'The server-side equation is invalid.', 'calculated-fields-form' ); ?></span></p>
+												<p><strong></strong><span><?php echo esc_html( $equation_error ); ?></span></p>
 											</div>
-											<textarea name="request_cost_equation" id="request_cost_equation" style="width: 100%;margin-bottom:10px;" class="<?php echo ($is_cost_equation_invalid ? 'cff-settings-hint-red' : '');?>" aria-label="<?php esc_attr_e( 'Server-side equation', 'calculated-fields-form' ); ?>" placeholder="<?php esc_attr_e('Enter the equation' , 'calculated-fields-form'); ?>"><?php
-												print esc_textarea( $form_obj->get_option('request_cost_equation', '') );
+											<textarea name="request_cost_equation" id="request_cost_equation" style="width: 100%;margin-bottom:10px;" <?php if ( $equation_error !== '' ) { ?>class="cff-settings-hint-red" aria-invalid="true" aria-describedby="request_cost_equation_invalid_warning"<?php } ?> aria-label="<?php esc_attr_e( 'Server-side equation', 'calculated-fields-form' ); ?>" placeholder="<?php esc_attr_e('Enter the equation' , 'calculated-fields-form'); ?>"><?php
+												print esc_textarea( $saved_equation );
 											?></textarea>
 											<div><b><?php esc_html_e('e.g.', 'calculated-fields-form'); ?></b> <i>fieldname1+fieldname2</i></div>
 											<button type="submit" name="request_cost_equation_validate" class="button-secondary" style="margin-top:10px;" onclick="this.form.action=this.form.action.split('#')[0]+'#request_cost_validation_container';"><?php esc_html_e( 'Save and Validate Equation', 'calculated-fields-form' ); ?></button>
 										</div>
 										<p class="cff-settings-hint-yellow">
 											<?php echo wp_kses( __( 'If you use <strong>Number</strong> or <strong>Currency</strong> fields in the <strong>checksum</strong> or <strong>server-side equation</strong>, we recommend setting <strong>Min</strong> to <strong>0</strong> or higher in those fields\' settings. This prevents users from entering negative values that could affect the final price.', 'calculated-fields-form' ), array( 'strong' => array() ) ); ?>
-										</p>
-										<p id="request_cost_validation_danger" role="status" style="display:none">
-											<?php esc_html_e( 'Some fields used in the equation do not exist in the form, their values are not submitted, or they are not numeric.', 'calculated-fields-form' ); ?>
-											<strong class="cff-price-validation-fields"></strong>
 										</p>
 										<p id="request_cost_validation_warning" role="status" style="display:none">
 											<?php esc_html_e( 'Calculated fields, data-source fields, dynamic hidden fields, and read-only number, currency, text or slider fields cannot be independently recalculated by the server. Their submitted or parsed values are accepted when included in this check; this does not guarantee authenticity. Static numeric hidden fields use their configured values instead. Numeric min/max limits, including limits from static numeric hidden fields, are enforced by the server. Affected fields (including min/max dependencies):', 'calculated-fields-form' ); ?>

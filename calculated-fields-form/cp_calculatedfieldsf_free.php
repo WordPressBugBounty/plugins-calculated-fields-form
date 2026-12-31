@@ -1,9 +1,9 @@
-<?php
+﻿<?php
 /**
  * Plugin Name: Calculated Fields Form
  * Plugin URI: https://cff.dwbooster.com
  * Description: Create forms with field values calculated based in other form field values.
- * Version: 5.6.1.9
+ * Version: 5.6.2.0
  * Text Domain: calculated-fields-form
  * Author: CodePeople
  * Author URI: https://cff.dwbooster.com
@@ -25,7 +25,7 @@ if ( ! defined( 'WP_DEBUG' ) || true != WP_DEBUG ) {
 }
 
 // Defining main constants.
-define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.1.9' );
+define( 'CP_CALCULATEDFIELDSF_VERSION', '5.6.2.0' );
 define( 'CP_CALCULATEDFIELDSF_TIMEOUT', 30 );
 define( 'CP_CALCULATEDFIELDSF_MAIN_FILE_PATH', __FILE__ );
 define( 'CP_CALCULATEDFIELDSF_BASE_PATH', dirname( CP_CALCULATEDFIELDSF_MAIN_FILE_PATH ) );
@@ -922,7 +922,9 @@ function cp_calculatedfieldsf_validate_request_cost_equation()
 	$params['form_structure'] = CPCFF_AUXILIARY::clean_bom( $params['form_structure'] );
 	$params = CPCFF_AUXILIARY::stripcslashes_recursive( $params );
 	$form = CPCFF_MAIN::instance()->get_form( absint( $params['cp_calculatedfieldsf_id'] ) );
-	wp_send_json_success( $form->validate_request_cost_equation( $params ) );
+	$error = '';
+	$valid = $form->validate_request_cost_equation( $params, $error );
+	wp_send_json_success( $valid ? true : array( 'message' => $error ) );
 }
 
 function cp_calculatedfieldsf_save_options() {

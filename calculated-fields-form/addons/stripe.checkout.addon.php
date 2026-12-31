@@ -342,6 +342,10 @@ if ( ! class_exists( 'CPCFF_Stripe_Checkout' ) ) {
 			add_action('init', function(){
 				$this->description = __( 'The add-on adds support for Stripe Checkout payments', 'calculated-fields-form' );
 			});
+			add_filter( 'cpcff_admin_forms_list_stripe_checkout_table', function () {
+				global $wpdb;
+				return $this->addon_is_active() ? $wpdb->prefix . $this->form_table : '';
+			} );
 
 			$this->set_actions();
 		} // End __construct

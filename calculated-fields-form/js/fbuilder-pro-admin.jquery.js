@@ -19,6 +19,23 @@
 	$.fbuilder['isNumeric'] = function(n){return !isNaN(parseFloat(n)) && isFinite(n);};
 
 	// Price verification settings helpers.
+	function updateRequestCostFields(fields) {
+		const select = $('#request_cost');
+		const saved = select.attr('def');
+		const selected = select.val() ?? saved;
+		const types = ['fnumber', 'fnumberds', 'fcurrency', 'fcurrencyds', 'fcalculated', 'fslider', 'fradio', 'fradiods', 'fdropdown', 'fdropdownds', 'ftext', 'ftextds', 'fhidden', 'fhiddends'];
+		const options = document.createDocumentFragment();
+		for (const field of fields) {
+			const type = String(field.ftype).toLowerCase();
+			if (field.exclude || field.ftype === 'femail' || field.ftype === 'femailds' || $.fbuilder.inRepeater(field.name)) continue;
+			if (types.indexOf(type) !== -1 || field.name === saved) {
+				const label = field.name + '(' + cff_sanitize(field.title, true) + ')';
+				options.appendChild(new Option(label, field.name, false, field.name === selected));
+			}
+		}
+		select.empty().append(options).trigger('change');
+	}
+
 	$.fbuilder.priceValidationEligible = function(item, cost) {
 		const type = String(item.ftype || '').toLowerCase();
 		const types = ['fnumber','fnumberds','fcurrency','fcurrencyds','fcalculated','fslider','fradio','fradiods','fdropdown','fdropdownds','ftext','ftextds','fhidden','fhiddends','fcheck','fcheckds'];
@@ -33,7 +50,7 @@
 		const cost = $('#request_cost').val();
 		const warnings = [];
 		const check_sum_selected_fields = selected || select.val() || [];
-		let   server_side_equation_fields = (($('#request_cost_equation').val() || '').toLowerCase().match(/fieldname\d+/g) || []).filter(function(item, index, arr) { return arr.indexOf(item) === index; });
+		const server_side_equation_fields = ($('#request_cost_equation').val() || '').toLowerCase().match(/fieldname\d+/g) || [];
 		// Validation dependencies do not become checksum contributors.
 		const validation_fields = new Set(mode === 1 ? check_sum_selected_fields : (mode === 2 ? server_side_equation_fields : []));
 		const pending = Array.from(validation_fields);
@@ -55,10 +72,6 @@
 		for (const field of fields) {
 			if (!$.fbuilder.priceValidationEligible(field, cost)) continue;
 			const check_sum_fields_chosen = check_sum_selected_fields.indexOf(field.name) !== -1;
-			const server_side_equation_fields_chosen = server_side_equation_fields.indexOf(field.name);
-			if (server_side_equation_fields_chosen !== -1) {
-    			server_side_equation_fields.splice(server_side_equation_fields_chosen, 1);
-			}
 			$('<option/>').val(field.name).text(field.name+' ('+cff_sanitize(field.title || '', true)+')').prop('selected', check_sum_fields_chosen).appendTo(select);
 			const type = String(field.ftype).toLowerCase();
 			const staticHidden = type === 'fhidden' &&
@@ -77,9 +90,6 @@
 		$('#request_cost_validation_warning .cff-price-validation-fields').text(warnings.join(', '));
 		$('#request_cost_validation_warning').toggle(mode && warnings.length > 0);
 
-		// The server side equation will fail if there are unknown fields or contain fields that won't be submitted.
-		$('#request_cost_validation_danger .cff-price-validation-fields').text(server_side_equation_fields.join(', '));
-		$('#request_cost_validation_danger').toggle(mode == 2 && server_side_equation_fields.length > 0);
 	};
 	// End price verification settings helpers.
 
@@ -1072,6 +1082,7 @@
 						$('#request_cost_sum option[value="'+args[ 'field' ]['name']+'"]').text(text);
 						if ($.fn.select2) $('#request_cost_sum').select2();
 					}
+					if (args.refreshRequestCost) updateRequestCostFields(items);
 				}
 				else if( args['form'] )
 				{
@@ -1083,9 +1094,8 @@
 						cu_user_email_field = $('#cu_user_email_field'),
 						cu_user_email_fields_list = (cu_user_email_field.val() || cu_user_email_field.attr("def") || '').split( ',' ),
 
-						cost_str = '', 		// fields list for paypal request
 						cost_sum_str = '',  // fields list for paypal request
-						request_cost = $('#request_cost').attr("def"),
+						request_cost = $('#request_cost').val() ?? $('#request_cost').attr("def"),
 						request_cost_sum = $('#request_cost_sum').attr("def"),
 
 						recurrent_str = '', // fields list for recurrent payments
@@ -1143,19 +1153,12 @@
 						}
 						else
 						{
-							const costTypes = ['fnumber', 'fnumberds', 'fcurrency', 'fcurrencyds', 'fcalculated', 'fslider', 'fradio', 'fradiods', 'fdropdown', 'fdropdownds', 'ftext', 'ftextds', 'fhidden', 'fhiddends'];
-							const ftype = String(item.ftype).toLowerCase();
 							const toExclude = item?.exclude || false;
-							const isCost = costTypes.indexOf(ftype) !== -1 || item.name == request_cost;
 							const isSum = $.fbuilder.priceValidationEligible(item, request_cost);
 
 							if (!toExclude) {
-								// Request cost fields
-								let option_text = cff_esc_attr(item.name+'('+cff_sanitize(item.title, true)+')');
-								if(isCost) {
-									cost_str += '<option value="'+cff_esc_attr(item.name)+'" '+( ( item.name == request_cost ) ? "selected" : "" )+'>'+option_text+'</option>';
-								}
 								if(isSum) {
+									const option_text = cff_esc_attr(item.name+'('+cff_sanitize(item.title, true)+')');
 									cost_sum_str += '<option value="'+cff_esc_attr(item.name)+'" '+( ( request_cost_sum.indexOf( item.name ) != -1 ) ? "selected" : "" )+'>'+option_text+'</option>';
 								}
 
@@ -1177,7 +1180,7 @@
 					cu_user_email_field.html(email_str);
 
 					// Assign the fields to the "request_cost" list
-					$('#request_cost').html(cost_str).trigger('change');
+					updateRequestCostFields(items);
 					$('#request_cost_sum').html(cost_sum_str);
 					if ($.fn.select2) $('#request_cost_sum').select2();
 
@@ -2537,7 +2540,7 @@
 				$("#sExclude").on("click", {obj: this}, function(e)
 					{
 						e.data.obj.exclude = $(this).is(':checked');
-						$.fbuilder.reloadItems( {'field': e.data.obj} );
+						$.fbuilder.reloadItems( {'field': e.data.obj, refreshRequestCost: true} );
 					});
 
 				$("#sAccept_HTML").on("click", {obj: this}, function(e)
@@ -2889,6 +2892,7 @@
 		const gateways = document.getElementById('cff-payment-gateways-accordion');
 		const checksum = document.getElementById('request_cost_sum');
 		const equation = document.getElementById('request_cost_equation');
+		const equationHint = document.getElementById('request_cost_equation_empty_notice');
 		const errors = new Map([
 			[checksum, document.getElementById('request_cost_sum_error')],
 			[equation, document.getElementById('request_cost_equation_invalid_warning')]
@@ -2917,9 +2921,9 @@
 			}
 		}
 
-		function showError(field, reason, preview = false, source = null) {
+		function showError(field, reason, preview = false, source = null, message = '') {
 			const notice = errors.get(field);
-			setError(field, notice.dataset[messages[reason]], preview);
+			setError(field, message || notice.dataset[messages[reason]], preview);
 			form.dispatchEvent(new CustomEvent('cff-payment-settings-invalid', {
 				bubbles: true,
 				detail: {action: preview ? 'preview' : 'save', field, reason, source}
@@ -2944,7 +2948,7 @@
 			checksum.required = !!enabled && mode === '1';
 			equation.required = !!enabled && mode === '2';
 			errors.forEach(function(notice, field){
-				if (!field.required && field.classList.contains('cff-settings-hint-red')) setError(field, '');
+				if (!field.required && notice.querySelector('strong').textContent) setError(field, '');
 			});
 		}
 
@@ -3023,6 +3027,7 @@
 		$(form).on('change', '[name="check_request_cost"]', updateRequirements);
 		$(form).on('input change', '#request_cost_sum, #request_cost_equation', function(){
 			setError(this, '');
+			if (this === equation) equationHint.hidden = !!equation.value.trim();
 		});
 		form.addEventListener('invalid', function(event){
 			if (!errors.has(event.target)) return;
@@ -3046,7 +3051,9 @@
 						if (equation.required && payload === equationPayload()) {
 							if (!response || response.success !== true || response.data !== true) {
 								if (previewWindow) closePreview(previewWindow);
-								showError(equation, response && response.success === true ? 'invalid-equation' : 'validation-unavailable', preview, source);
+								const checked = response && response.success === true;
+								const message = checked && response.data && typeof response.data.message === 'string' ? response.data.message : '';
+								showError(equation, checked ? 'invalid-equation' : 'validation-unavailable', preview, source, message);
 								return;
 							}
 							validatedPayload = payload;
@@ -3128,6 +3135,14 @@
 
 		if ( /cp_calculated_fields_form_sub_troubleshoots_settings/i.test(document.location.search) ) {
 			scrollToSection('metabox_troubleshoot_area');
+		}
+		if ( window.location.hash === '#request_cost' && !document.querySelector('.cff-form-builder-backend[data-cff-workspace]') ) {
+			const payment = document.getElementById('metabox_payment_settings');
+			if ( payment ) {
+				payment.classList.remove('cff-metabox-closed');
+				payment.classList.add('cff-metabox-opened');
+				scrollToSection(payment.id);
+			}
 		}
 		$( '#cff-ai-assistant-container' ).draggable({ handle: ".cff-ai-assistan-title", containment: "window",  drag: function(evt, ui) {
 			ui.position.top = Math.max(35, ui.position.top);

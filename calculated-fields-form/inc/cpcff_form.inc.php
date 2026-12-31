@@ -78,14 +78,24 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 			$include_no_form = ! empty( $args['no_form'] ) ? true : false;
             $stats           = ! empty( $args['stats'] ) ? true : false;
 
-			$rows = $wpdb->get_results(
-				'SELECT id,form_name,category' .
-				(
-					( $include_desc || $include_title ) ?
-					',form_structure' :
-					''
-				) .
-				' FROM ' . $wpdb->prefix . CP_CALCULATEDFIELDSF_FORMS_TABLE . ' WHERE 1=1 ' . ( '' != $category ? $wpdb->prepare( ' AND category=%s ', $category ) : '' ) . ( '' != $search_term ? $wpdb->prepare( ' AND (form_name LIKE %s OR form_structure LIKE %s)', '%' . $search_term . '%', '%' . $search_term . '%' ) : '' ) . ' ORDER BY ' . $orderby . ( 'id' == $orderby ? ' DESC' : ' ASC' ) );  // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$forms_table = $wpdb->prefix . CP_CALCULATEDFIELDSF_FORMS_TABLE;
+			$fields      = 'SELECT id,form_name,category' . ( $include_desc || $include_title ? ',form_structure' : '' );
+			$from        = ' FROM ' . $forms_table;
+			$where       = ' WHERE 1=1 ' . ( '' != $category ? $wpdb->prepare( ' AND category=%s ', $category ) : '' ) . ( '' != $search_term ? $wpdb->prepare( ' AND (form_name LIKE %s OR form_structure LIKE %s)', '%' . $search_term . '%', '%' . $search_term . '%' ) : '' ) . ' ORDER BY ' . $orderby . ( 'id' == $orderby ? ' DESC' : ' ASC' );
+
+			$stripe_table = ! empty( $args['stripe_checkout_settings'] ) ? apply_filters( 'cpcff_admin_forms_list_stripe_checkout_table', '' ) : '';
+			if ( is_string( $stripe_table ) && preg_match( '/\A[a-zA-Z0-9_]+\z/', $stripe_table ) ) {
+				$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+					$fields . ',CASE WHEN stripe.formid IS NOT NULL THEN extra END AS stripe_price_settings' . $from .
+					' LEFT JOIN (SELECT DISTINCT formid FROM `' . $stripe_table . '` WHERE enabled <> 0) AS stripe ON stripe.formid = ' . $forms_table . '.id' . $where
+				);
+				if ( $wpdb->last_error ) {
+					// Keep the list available if the optional add-on table cannot be read.
+					$rows = $wpdb->get_results( $fields . $from . $where ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+				}
+			} else {
+				$rows = $wpdb->get_results( $fields . $from . $where ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			}
 
 			if ( $include_no_form ) {
 				$rows = array_merge( $rows, $wpdb->get_results( 'SELECT DISTINCT formid as id, "" as form_name, "" as category, "" as form_structure FROM ' . CP_CALCULATEDFIELDSF_POSTS_TABLE_NAME . ' a WHERE NOT EXISTS (SELECT 1 FROM ' . $wpdb->prefix.CP_CALCULATEDFIELDSF_FORMS_TABLE . ' b WHERE a.formid = b.id)' ) );
@@ -113,6 +123,9 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
                 $data->title 		= '';
 				$data->description 	= '';
                 $data->stats        = isset($submissions_stats[$row->id]) ? $submissions_stats[$row->id]->stats : 0;
+				if ( isset( $row->stripe_price_settings ) ) {
+					$data->stripe_price_settings = $row->stripe_price_settings;
+				}
 
 				if ( ! property_exists( $row, 'form_structure') ) {
 					$form_structure = '';
@@ -603,13 +616,20 @@ if ( ! class_exists( 'CPCFF_FORM' ) ) {
 			return $fields;
 		}
 
-		public function validate_request_cost_equation( $params )
+		public function validate_request_cost_equation( $params, &$error = null )
 		{
 			$equation = $params['request_cost_equation'] ?? '';
-			if ( ! is_string( $equation ) || trim( $equation ) === '' ) return false;
+			if ( ! is_string( $equation ) ) {
+				$error = __( 'The server-side equation must be entered as text.', 'calculated-fields-form' );
+				return false;
+			}
+			if ( trim( $equation ) === '' ) {
+				$error = __( 'Enter a server-side equation.', 'calculated-fields-form' );
+				return false;
+			}
 			$fields = $this->posted_fields( $params );
-			return $fields !== false && CPCFF_PRICE_CHECK::validate_equation(
-				trim( $equation ), $fields, $params['request_cost'] ?? '', $this
+			return CPCFF_PRICE_CHECK::validate_equation(
+				trim( $equation ), $fields, $params['request_cost'] ?? '', $this, $error
 			);
 		}
 
