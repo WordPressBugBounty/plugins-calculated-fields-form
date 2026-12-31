@@ -1,10 +1,10 @@
-﻿=== Calculated Fields Form - AI Form Builder for WordPress - Contact, Payment, Quote, Quiz & More ===
+=== Calculated Fields Form - AI Form Builder for WordPress - Contact, Payment, Quote, Quiz & More ===
 Contributors: codepeople
 Donate link: http://cff.dwbooster.com
 Tags: form, contact form, quote form, calculator form, AI form builder
 Requires at least: 3.0.5
 Tested up to: 7.2
-Stable tag: 5.6.2.0
+Stable tag: 5.6.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -484,6 +484,10 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 
 == Changelog ==
 
+= 5.6.2.1 =
+
+* Removed BOM characters introduced by the AI code editor.
+
 = 5.6.2.0 =
 
 * Added a notice to the forms list to help form owners review how payment amounts are determined. Thanks to Aditya Merchant for the report.
@@ -520,10 +524,3 @@ Yes. Use the shortcode for results on the Thank You page. [Details](https://cff.
 * Added guidance in Payment Settings on using minimum values to prevent negative entries in Number and Currency fields from lowering the total. Thanks to Masduki.
 * Price checks now use the form’s default number format when a Number field has no format set.
 * Payment forms now show a clear message when a payment cannot proceed because the selected price check is incomplete. Thanks to Aditya Merchant for the report.
-
-= 5.6.1.3 =
-
-* Improved payment settings validation when saving or previewing a form. Both form builders now explain what needs to be corrected and take you to the relevant setting. Thanks to Aditya Merchant, and WPScan and Jetpack team for the report.
-* Fixed unexpected scroll jumps when switching template categories on the Create New Form screen.
-* Improved button icon contrast on hover in the Fields tab of the modern form builder.
-* Fixed a display issue where a payment field could overlap the More menu.

@@ -1,5 +1,9 @@
 == Changelog ==
 
+= 5.6.2.1 =
+
+* Removed BOM characters introduced by the AI code editor.
+
 = 5.6.2.0 =
 
 * Added a notice to the forms list to help form owners review how payment amounts are determined. Thanks to Aditya Merchant for the report.

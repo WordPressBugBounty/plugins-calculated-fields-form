@@ -1,4 +1,4 @@
-﻿	$.fbuilder.typeList.push(
+	$.fbuilder.typeList.push(
 		{
 			id:"fpassword",
 			name:"Password",
